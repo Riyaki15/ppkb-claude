@@ -1,0 +1,31 @@
+{
+  "name": "e2e-testing",
+  "version": "1.0.0",
+  "description": "End-to-end testing suite using Playwright for staging testing",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright test && playwright show-report",
+    "report:show": "playwright show-report",
+    "codegen": "playwright codegen",
+    "install:browsers": "playwright install --with-deps"
+  },
+  "keywords": ["playwright", "e2e", "testing"],
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@aws-sdk/client-s3": "^3.600.0",
+    "@axe-core/playwright": "^4.10.0",
+    "@faker-js/faker": "^9.0.0",
+    "dotenv": "^16.4.5",
+    "lighthouse": "^12.0.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["@playwright/test"]
+  }
+}

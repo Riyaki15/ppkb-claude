@@ -1,0 +1,66 @@
+# Dependencies & build
+node_modules/
+.DS_Store
+
+# Env file (berisi S3 credentials, basic auth, dll — JANGAN PERNAH commit)
+.env
+.env.local
+.env.*.local
+
+# .env.example TIDAK di-gitignore (sengaja tracked sbg dokumentasi)
+
+# Playwright raw artifacts (regenerable, jangan di-commit)
+# - test-results/         → e2e (default playwright.config.ts)
+# - test-results-*/       → audit (security/a11y/perf — playwright.<audit>.config.ts)
+# - playwright-report/    → e2e HTML report
+# - playwright-report-*/  → audit HTML report
+test-results/
+test-results-*/
+playwright-report/
+playwright-report-*/
+playwright/.cache/
+blob-report/
+
+# Claude Code config & state (di-install per-engineer, lokal)
+.claude/
+.ai-driven-development/
+
+# Sesi login tersimpan (storageState, berisi cookie — JANGAN PERNAH di-commit)
+tests/fixtures/.auth/
+
+# Credentials testing (berisi password — JANGAN PERNAH di-commit)
+tests/fixtures/credentials.ts
+tests/fixtures/credentials.*.ts
+
+# QA workflow output — heavy artifacts & cache (regenerable)
+# Note: pakai anchor "/" supaya HANYA match folder root, bukan tests/support/pages/
+/pages/
+results/*/*/videos/
+results/*/*/traces/
+results/*/*/screenshots/
+
+# Audit raw output (regenerable dari spec — report-nya yang tracked)
+results/*/*/lighthouse-*.json
+results/*/*/a11y-violations-*.json
+
+# Backup file dari /imp.plan re-plan (per-developer audit trail, tidak shared)
+results/*/*/*.bak
+
+# QA workflow output yang HARUS di-commit (jangan ditambah ke ignore):
+#   results/tests/*/test-report.md            — laporan e2e untuk PM/BA
+#   results/securities/*/security-report.md   — laporan security (CONFIDENTIAL)
+#   results/a11ys/*/a11y-report.md            — laporan a11y
+#   results/perfs/*/perf-report.md            — laporan perf
+#   results/regressions/*/regression-report.md — regression run history
+#   results/*/*/screenshots.json              — mapping filename → S3 URL (source of truth gambar)
+#   results/securities/_batch-*/batch-summary.md — aggregate report batch security audit
+#   results/a11ys/_batch-*/batch-summary.md      — aggregate report batch a11y audit
+#   results/perfs/_batch-*/batch-summary.md      — aggregate report batch perf audit
+#   tests/support/pages/           — Page Object Models (CODE — wajib commit)
+#   tests/support/helpers/         — helper functions (CODE — wajib commit, termasuk s3-upload.ts)
+#   tests/support/fixtures.ts      — custom Playwright fixtures (CODE — wajib commit)
+#   playwright.config.ts           — e2e config
+#   playwright.<audit>.config.ts   — audit config (security/a11y/perf — lazy-generated)
+#   .env.example                   — dokumentasi env vars (placeholder, no secret)
+#   user-guide/                    — dokumentasi end-user
+#   docs/devlogs/                  — devlog QA per branch
