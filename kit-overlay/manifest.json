@@ -1,0 +1,281 @@
+{
+  "$comment": "Daftar file overlay kit QA. 'claude' = relatif ke .claude/ (ditimpa saat install, lama dibackup). 'project' = relatif ke root project (disalin HANYA bila belum ada). 'capture_from' = sumber di project asal saat --capture bila berbeda dari target. Grup default: core, sentric, reporting.",
+  "versi": "2026.12.15",
+  "kit_dasar": "imp-qa-claude-kit (dibandingkan dengan instalasi QA_PPSN)",
+  "default_groups": [
+    "core",
+    "sentric",
+    "reporting"
+  ],
+  "groups": {
+    "core": {
+      "keterangan": "Hook Node, template 12 kolom + validator, prioritas & desain test, generator identitas, pola auth/API, OWASP 2025, WCAG 2.2, contract/load/visual, /imp.plan 2b/2c, screenshot lokal",
+      "npm": [],
+      "claude": [
+        "scripts/hook-guard.js",
+        "scripts/validate-report.js",
+        "commands/imp.plan.md",
+        "commands/imp.implement.md",
+        "commands/imp.run.md",
+        "commands/imp.report.md",
+        "commands/imp.userguide.md",
+        "skills/user-guide-template/",
+        "commands/imp.data.md",
+        "commands/imp.search.md",
+        "commands/imp.help.md",
+        "commands/imp.a11y.md",
+        "commands/imp.security.md",
+        "commands/imp.contract.md",
+        "commands/imp.visual.md",
+        "commands/imp.replan.md",
+        "commands/imp.regression.md",
+        "commands/imp.suite.plan.md",
+        "agents/qa-page-capturer.md",
+        "agents/qa-env-analyzer.md",
+        "skills/replan-dampak-sumber/",
+        "skills/test-report-template/",
+        "skills/playwright-authoring/",
+        "skills/data-factory-patterns/",
+        "skills/risk-based-prioritization/",
+        "skills/test-design-techniques/",
+        "skills/regression-report-template/",
+        "skills/a11y-testing-patterns/",
+        "skills/a11y-report-template/",
+        "skills/security-testing-patterns/",
+        "skills/security-report-template/",
+        "skills/security-pentest-guide/",
+        "skills/codebase-security-guide/",
+        "skills/logic-security-guide/",
+        "skills/dev-phase-security-guide/",
+        "skills/api-contract-testing/",
+        "skills/load-testing-patterns/",
+        "skills/visual-regression/"
+      ],
+      "project": [
+        {
+          "path": "qa-kit.config.json",
+          "from": "qa-kit.config.example.json",
+          "keterangan": "isi nilai project, lalu: node scripts/lib/kit-config.js --check"
+        },
+        {
+          "path": "scripts/lib/kit-config.js"
+        },
+        {
+          "path": "scripts/test-report/add-priority-ref.js"
+        },
+        {
+          "path": "scripts/test-report/plan-lint.js"
+        },
+        {
+          "path": "scripts/test-report/plan-apply.js"
+        },
+        {
+          "path": "scripts/test-report/keputusan.js"
+        },
+        {
+          "path": "scripts/test-report/plan-sumber.js",
+          "keterangan": "baseline sumber per test (plan-sumber.json) — /imp.plan 7g & /imp.replan"
+        },
+        {
+          "path": "scripts/test-report/replan-dampak.js",
+          "keterangan": "dampak perubahan tiket ke TC — /imp.replan"
+        },
+        {
+          "path": "scripts/sentric/tiket-butir.js",
+          "keterangan": "pecah & selaraskan butir salinan tiket (dipakai plan-sumber/replan-dampak)"
+        },
+        {
+          "path": "docs/keputusan.md",
+          "from": "docs/keputusan.example.md",
+          "keterangan": "registri keputusan PO/BA/tester — isi saat ada keputusan, cek: node scripts/test-report/keputusan.js --check"
+        },
+        {
+          "path": "docs/tiket/README.md"
+        }
+      ]
+    },
+    "sentric": {
+      "keterangan": "Jembatan Sentric: /imp.sentric (AC, centang fase, tiket bug 7 section), MILESTONE-INDEX, AC item Project Control. Butuh MCP sentric.",
+      "npm": [
+        "exceljs (hanya pc-xlsx.js)"
+      ],
+      "claude": [
+        "commands/imp.sentric.md",
+        "skills/sentric-qa-bridge/"
+      ],
+      "project": [
+        {
+          "path": "scripts/milestone-index/gen.js"
+        },
+        {
+          "path": "scripts/milestone-index/import-sentric.js"
+        },
+        {
+          "path": "scripts/milestone-index/pc-ac.js"
+        },
+        {
+          "path": "scripts/milestone-index/pc-xlsx.js"
+        },
+        {
+          "path": "scripts/milestone-index/README.md"
+        },
+        {
+          "path": "scripts/sentric/tiket-cakupan.js",
+          "keterangan": "cakupan salinan docs/tiket/ terhadap tiket yang dirujuk test-report"
+        },
+        {
+          "path": "scripts/sentric/tiket-salin.js",
+          "keterangan": "salin tiket utuh dari web Sentric (sesi login tester, butuh @playwright/test); --login sekali"
+        }
+      ]
+    },
+    "reporting": {
+      "keterangan": "Dashboard HTML (/imp.dashboard — susunan laporan per modul dari key dashboard.susunan di qa-kit.config.json, fallback per milestone), slide PPT (/imp.slide) dan urutan modul tabel devlog (skill sop-devlog-qa, scripts/devlog/susun.js), serta Laporan Hasil Pengujian formal .docx + .md untuk klien/PO (/imp.laporan) — semuanya memakai susunan yang sama — dari test-report + devlog; plus konversi user guide lengkap (/imp.merge-userguide) ke Word .docx (/imp.userguide-docx). Penulis docx bersama: scripts/lib/docx.js.",
+      "npm": [
+        "pptxgenjs (slide; juga sumber jszip untuk /imp.laporan & /imp.userguide-docx)"
+      ],
+      "claude": [
+        "commands/imp.dashboard.md",
+        "commands/imp.slide.md",
+        "commands/imp.laporan.md",
+        "commands/imp.userguide-docx.md",
+        "skills/qa-dashboard/",
+        "skills/qa-slide-report/",
+        "skills/qa-laporan-pengujian/",
+        "skills/userguide-docx/",
+        "skills/sop-devlog-qa/"
+      ],
+      "project": [
+        {
+          "path": "scripts/lib/qa-data.js"
+        },
+        {
+          "path": "scripts/dashboard/gen.js"
+        },
+        {
+          "path": "scripts/slide/gen.js"
+        },
+        {
+          "path": "scripts/devlog/susun.js"
+        },
+        {
+          "path": "scripts/laporan/gen.js"
+        },
+        {
+          "path": "scripts/lib/docx.js"
+        },
+        {
+          "path": "scripts/userguide/to-docx.js"
+        },
+        {
+          "path": "scripts/slide/narrative.json",
+          "from": "scripts/slide/narrative.example.json",
+          "keterangan": "narasi slide per project — isi sebelum /imp.slide"
+        },
+        {
+          "path": "scripts/laporan/narasi.json",
+          "from": "scripts/laporan/narasi.example.json",
+          "keterangan": "narasi formal laporan hasil pengujian per project — isi sebelum /imp.laporan"
+        }
+      ]
+    },
+    "sumber": {
+      "keterangan": "Analisa sumber data acuan (/imp.sumber): Project Control, Excel Project Controller, repo & situs prototipe UI/UX. Pola dari TKA Online — sesuaikan isinya.",
+      "npm": [
+        "exceljs"
+      ],
+      "claude": [
+        "commands/imp.sumber.md",
+        "skills/sumber-data-acuan/"
+      ],
+      "project": [
+        {
+          "path": "scripts/sumber-data/lib.js"
+        },
+        {
+          "path": "scripts/sumber-data/pc-diff.js"
+        },
+        {
+          "path": "scripts/sumber-data/ref-ids.js"
+        },
+        {
+          "path": "scripts/sumber-data/xlsx-cell-diff.js"
+        }
+      ]
+    },
+    "uat": {
+      "keterangan": "Skenario UAT level journey bisnis (/imp.uat): JSON per modul → workbook template Google Sheet (Test_Cases + Dashboard + Referensi_QA), ID stabil, tarik hasil eksekusi. Butuh key \"uat\" di qa-kit.config.json.",
+      "npm": [
+        "exceljs (merge-hasil.js — baca saja)"
+      ],
+      "claude": [
+        "commands/imp.uat.md",
+        "skills/uat-scenario-design/"
+      ],
+      "project": [
+        {
+          "path": "scripts/uat/lib.js"
+        },
+        {
+          "path": "scripts/uat/sumber.js"
+        },
+        {
+          "path": "scripts/uat/validate.js"
+        },
+        {
+          "path": "scripts/uat/build-xlsx.js"
+        },
+        {
+          "path": "scripts/uat/merge-hasil.js"
+        },
+        {
+          "path": "results/uat/template/template-uat.xlsx",
+          "keterangan": "template Google Sheet UAT bersih (Dashboard + Test_Cases); ganti dengan template tim lalu build --empty"
+        }
+      ]
+    },
+    "sso": {
+      "keterangan": "Sesi akun Pemberi Kerja SIAPkerja SSO (/imp.sso): impor sesi TKA dari login manual tester + status sesi, karena Cloudflare menolak login SSO dari browser Playwright. Skrip memakai helper project (tests/support/helpers/auth.ts: ssoSessionFile, tkaSessionEmail, SIAPKERJA_SSO_ROLES) — khusus TKA Online.",
+      "npm": [],
+      "claude": [
+        "commands/imp.sso.md",
+        "skills/sso-siapkerja-session/"
+      ],
+      "project": [
+        {
+          "path": "scripts/sso-session/import-tka-session.ts",
+          "keterangan": "pnpm sso:import --role <role> [--session/--xsrf | --cdp] · pnpm sso:status — tambahkan kedua script ke package.json"
+        }
+      ]
+    },
+    "strix": {
+      "keterangan": "Pentest AI Strix (/imp.strix, usestrix/strix): guard target staging (allowlist host, blok produksi & sistem eksternal) dari key \"strix\" di qa-kit.config.json, izin tertulis tiap run, instruksi cakupan, laporan ke security-report.md. Strix CLI + Docker + kunci LLM disiapkan tester.",
+      "npm": [],
+      "claude": [
+        "commands/imp.strix.md",
+        "skills/strix-pentest/"
+      ],
+      "project": [
+        {
+          "path": "scripts/strix/strix-scan.js",
+          "keterangan": "check | prepare | collect — isi key \"strix\" di qa-kit.config.json dan tambah strix_runs/ ke .gitignore"
+        }
+      ]
+    },
+    "memori": {
+      "keterangan": "Memori session Claude (/imp.memori): rangkum session ke auto-memory per project (keputusan, koreksi, status akun/data, jebakan teknis), daftar/cari, lint & rapikan catatan usang/ganda. Skrip hanya membaca; folder memori di luar repo.",
+      "npm": [],
+      "claude": [
+        "commands/imp.memori.md",
+        "skills/qa-memori/"
+      ],
+      "project": [
+        {
+          "path": "scripts/memori/memori.js",
+          "keterangan": "dir | list | cari | lint — read-only; QA_MEMORY_DIR untuk lokasi lain"
+        }
+      ]
+    }
+  },
+  "settings_patch": "settings.patch.json"
+}

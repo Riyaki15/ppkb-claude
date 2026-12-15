@@ -1,0 +1,81 @@
+{
+  "$comment": "Contoh narasi formal Laporan Hasil Pengujian (/imp.laporan). Salin jadi scripts/laporan/narasi.json lalu sesuaikan dengan project. Angka TIDAK ditulis di sini — dihitung scripts/laporan/gen.js.",
+  "ditinjau": "2026-01-01",
+  "nomor_dokumen": "",
+  "versi": "1.0",
+  "klasifikasi": "Terbatas — untuk <instansi klien> dan tim pengembang",
+  "pengesahan": [
+    {
+      "peran": "Disusun oleh",
+      "nama": "",
+      "jabatan": "QA Engineer"
+    },
+    {
+      "peran": "Diperiksa oleh",
+      "nama": "",
+      "jabatan": "Project Manager"
+    },
+    {
+      "peran": "Disetujui oleh",
+      "nama": "",
+      "jabatan": "Product Owner"
+    }
+  ],
+  "riwayat": [
+    {
+      "versi": "1.0",
+      "tanggal": "2026-01-01",
+      "keterangan": "Penyusunan awal laporan rangkuman hasil pengujian."
+    }
+  ],
+  "latarBelakang": "Kerangka Acuan Kerja (KAK) pengembangan aplikasi <nama aplikasi> menetapkan laporan hasil pengujian sebagai salah satu keluaran pekerjaan. Laporan ini merangkum hasil pengujian fungsional end-to-end atas seluruh rencana uji yang telah dieksekusi pada lingkungan staging, sebagai dasar penilaian kesiapan setiap modul sebelum User Acceptance Test (UAT) dan serah terima.",
+  "tujuan": [
+    "Menyajikan rekapitulasi hasil pengujian seluruh rencana uji yang telah dieksekusi, per modul dan secara keseluruhan.",
+    "Menyampaikan cacat (defect) yang ditemukan beserta status penanganannya.",
+    "Menjelaskan kasus uji yang belum lulus atau terhambat beserta penyebabnya.",
+    "Memberikan penilaian kesiapan setiap modul dan rekomendasi tindak lanjut."
+  ],
+  "diluarCakupan": [
+    "Pengujian performa dan beban — dilaporkan terpisah bila telah dilaksanakan.",
+    "Uji keamanan (VA/pentest) — dilaporkan dalam laporan audit keamanan tersendiri.",
+    "Integrasi dengan sistem produksi pihak ketiga — diuji sebatas perilaku aplikasi di lingkungan staging.",
+    "User Acceptance Test oleh pengguna — dilaksanakan terpisah."
+  ],
+  "dokumenAcuan": [
+    "Kerangka Acuan Kerja (KAK) <nama aplikasi>.",
+    "Dokumen proses bisnis.",
+    "Project Control dan tiket pengembangan (acceptance criteria per fitur).",
+    "Prototipe UI/UX.",
+    "Registri keputusan Product Owner / Business Analyst."
+  ],
+  "peranDiuji": [
+    "<Peran 1>",
+    "<Peran 2>"
+  ],
+  "sorotan": [
+    "Pengujian telah mencakup alur utama layanan <sebutkan modul utama> beserta tahap persetujuannya.",
+    "Sebagian besar cacat yang ditemukan selama pengujian telah diperbaiki oleh tim pengembang dan lulus uji ulang; sebagian temuan lain dinyatakan bukan cacat setelah keputusan Product Owner / Business Analyst.",
+    "Kasus uji yang terhambat umumnya disebabkan prasyarat data, kondisi lingkungan staging, atau integrasi eksternal yang belum tersedia — bukan kegagalan fungsi aplikasi."
+  ],
+  "penyebabBlock": [
+    "Prasyarat data belum tersedia di staging, misalnya pengajuan pada status tertentu atau dokumen yang telah terbit, sehingga skenario lanjutan tidak dapat dijalankan.",
+    "Integrasi eksternal belum tersedia atau hanya berupa simulasi di staging.",
+    "Akun pengguna dengan peran atau kondisi tertentu belum tersedia.",
+    "Aksi yang bersifat permanen pada data milik tim lain sengaja tidak dijalankan untuk menjaga integritas data uji bersama.",
+    "Fitur yang tercantum di dokumen acuan belum tersedia pada build staging saat pengujian."
+  ],
+  "risiko": [
+    "Data uji di staging tidak dapat dihapus, sehingga data uji menumpuk dan sebagian skenario bergantung pada data yang dapat berubah oleh pihak lain.",
+    "Perubahan build staging yang sering menyebabkan sebagian hasil uji perlu diperbarui; hasil dalam laporan ini berlaku untuk build pada tanggal eksekusi masing-masing rencana uji.",
+    "Batas laju (rate limit) API dan kuota harian layanan unggah/integrasi membatasi jumlah eksekusi per hari.",
+    "Beberapa perbedaan antara dokumen acuan dan aplikasi masih menunggu keputusan Product Owner; hasil uji terkait dapat berubah setelah keputusan diambil."
+  ],
+  "kesimpulan": "Secara umum aplikasi <nama aplikasi> telah memenuhi sebagian besar skenario pengujian fungsional pada modul yang telah diuji. Modul berstatus \"Siap dengan catatan\" atau \"Belum siap\" memerlukan penyelesaian cacat terbuka dan uji ulang kasus uji yang terhambat sebelum UAT.",
+  "rekomendasi": [
+    "Menyelesaikan cacat yang masih terbuka, mendahulukan cacat yang terkait kasus uji prioritas tinggi (P1), kemudian melakukan uji ulang.",
+    "Menyediakan prasyarat data dan akun uji yang diperlukan agar kasus uji yang terhambat dapat dieksekusi.",
+    "Mengambil keputusan atas perbedaan dokumen acuan dan aplikasi yang masih menunggu keputusan Product Owner.",
+    "Menyelesaikan eksekusi rencana uji yang belum dijalankan.",
+    "Melaksanakan uji performa dan uji keamanan sebagai pelengkap sebelum serah terima."
+  ]
+}

@@ -13,19 +13,27 @@
     "codegen": "playwright codegen",
     "install:browsers": "playwright install --with-deps"
   },
-  "keywords": ["playwright", "e2e", "testing"],
+  "keywords": [
+    "playwright",
+    "e2e",
+    "testing"
+  ],
   "devDependencies": {
-    "@playwright/test": "^1.48.0",
     "@aws-sdk/client-s3": "^3.600.0",
     "@axe-core/playwright": "^4.10.0",
     "@faker-js/faker": "^9.0.0",
-    "dotenv": "^16.4.5",
-    "lighthouse": "^12.0.0",
-    "tsx": "^4.19.0",
+    "@playwright/test": "^1.48.0",
     "@types/node": "^20.10.5",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "lighthouse": "^12.0.0",
+    "pptxgenjs": "^4.0.1",
+    "tsx": "^4.19.0",
     "typescript": "^5.3.3"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["@playwright/test"]
+    "onlyBuiltDependencies": [
+      "@playwright/test"
+    ]
   }
 }

@@ -64,3 +64,6 @@ results/*/*/*.bak
 #   .env.example                   — dokumentasi env vars (placeholder, no secret)
 #   user-guide/                    — dokumentasi end-user
 #   docs/devlogs/                  — devlog QA per branch
+
+# Browser profile & sesi login ad-hoc (cookie — JANGAN di-commit)
+playwright/.auth/

@@ -1,0 +1,78 @@
+{
+ "format": 1,
+ "test": "0005",
+ "tanggal": "2026-12-15",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00161Y",
+ "tiket": {
+  "00161Y": {
+   "asal": "salinan",
+   "disalin": "2026-12-15",
+   "sumber": "web",
+   "hash": "838406ab2d3b",
+   "sections": {
+    "User Story": [
+     "Sebagai peserta maupun admin LMS, saya ingin progres belajar, status Quiz, dan status kelulusan ditampilkan secara terpisah, sehingga saya dapat membedakan antara penyelesaian aktivitas pembelajaran dengan hasil evaluasi (lulus/tidak lulus) dan mengetahui hasil pengerjaan Quiz secara langsung."
+    ],
+    "Role User": [
+     "Peserta",
+     "Admin",
+     "Instruktur",
+     "Fasilitator"
+    ],
+    "Link Halaman": [
+     "Dashboard monitoring peserta LMS",
+     "Halaman detail peserta",
+     "Halaman/daftar aktivitas pembelajaran (label Quiz)"
+    ],
+    "Current Condition": [
+     "Progres belajar masih terkait dengan nilai atau status kelulusan peserta, sehingga indikator penyelesaian aktivitas dan hasil evaluasi tercampur.",
+     "Peserta yang sudah menyelesaikan seluruh aktivitas namun nilainya belum memenuhi KKM tidak menunjukkan progres 100%.",
+     "Label Quiz belum menampilkan status kelulusan (Lulus/Tidak Lulus) berdasarkan hasil nilai.",
+     "Progres belajar, status Quiz, dan status kelulusan pada Quiz belum tampil sebagai informasi terpisah pada dashboard monitoring dan detail peserta."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/d25e8b7c-4801-449b-99bf-c474701655bc.png)"
+    ],
+    "Goal / Expected Result": [
+     "Progres belajar dihitung berdasarkan penyelesaian seluruh aktivitas pembelajaran yang diwajibkan.",
+     "Jika seluruh aktivitas telah diselesaikan, progres menjadi **100%**.",
+     "Progres tidak bergantung pada nilai atau status kelulusan.",
+     "Dihitung terpisah berdasarkan hasil evaluasi dan nilai KKM.",
+     "Nilai memenuhi KKM → **Lulus**.",
+     "Nilai tidak memenuhi KKM → **Tidak Lulus**.",
+     "Nilai memenuhi KKM menampilkan label **Lulus**.",
+     "Nilai tidak memenuhi KKM menampilkan label **Tidak Lulus**.",
+     "Status ditampilkan pada label/informasi Quiz agar mudah dikenali peserta dan admin.",
+     "Quiz belum dikerjakan: tidak menampilkan status Lulus/Tidak Lulus.",
+     "Quiz masih dalam proses pengerjaan: status belum ditentukan."
+    ],
+    "Acceptance Criteria": [
+     "Peserta yang menyelesaikan seluruh aktivitas pembelajaran mendapatkan progres 100%.",
+     "Peserta dengan progres 100% tetapi nilai di bawah KKM tetap berstatus Tidak Lulus.",
+     "Peserta dengan progres 100% dan nilai memenuhi KKM berstatus Lulus.",
+     "Label Quiz menampilkan Lulus apabila nilai memenuhi KKM.",
+     "Label Quiz menampilkan Tidak Lulus apabila nilai tidak memenuhi KKM.",
+     "Quiz yang belum dikerjakan tidak menampilkan status kelulusan.",
+     "Perubahan status kelulusan tidak memengaruhi persentase progres belajar.",
+     "Dashboard monitoring dan detail peserta menampilkan informasi secara konsisten."
+    ],
+    "To Do": [
+     "Memastikan perhitungan progres belajar hanya berdasarkan penyelesaian aktivitas pembelajaran (tanpa melibatkan nilai/kelulusan).",
+     "Memastikan progres tetap 100% meskipun peserta belum memenuhi nilai kelulusan.",
+     "Menentukan status kelulusan berdasarkan nilai akhir dibandingkan KKM, terpisah dari progres.",
+     "Menambahkan label **Lulus** dan **Tidak Lulus** pada Quiz berdasarkan hasil nilai, dengan penanganan kondisi belum dikerjakan dan sedang dikerjakan.",
+     "Menampilkan progres belajar, status Quiz, dan status kelulusan sebagai informasi terpisah pada dashboard monitoring dan detail peserta.",
+     "Memastikan data progres dan status kelulusan konsisten dengan data LMS.",
+     "Melakukan pengujian sesuai contoh kondisi dan acceptance criteria."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [
+  "00162K"
+ ],
+ "keputusan_terakhir": "KEP-005",
+ "id": {}
+}

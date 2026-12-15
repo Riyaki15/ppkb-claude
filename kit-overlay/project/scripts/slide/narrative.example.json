@@ -1,0 +1,32 @@
+{
+  "ditinjau": "YYYY-MM-DD",
+  "judul": "Laporan Pengujian QA <Nama Aplikasi>",
+  "subjudul": "<Lingkup & periode>",
+  "sorotan": ["<Satu kalimat temuan/perubahan terpenting sejak laporan lalu>"],
+  "kategoriFail": {
+    "bug": {
+      "judul": "Bug aplikasi",
+      "keterangan": "Bug bernomor atau bertiket bug yang masih open",
+      "tindakLanjut": "Perbaikan Dev; laporkan yang belum bertiket",
+      "warna": "fail"
+    },
+    "temuan": {
+      "judul": "Perilaku aplikasi perlu perbaikan",
+      "keterangan": "<Ringkas jenis temuan non-bug>",
+      "tindakLanjut": "Konfirmasi PO/Dev, lalu dibuat tiket",
+      "warna": "fail"
+    },
+    "data": {
+      "judul": "Data awal ≠ dokumen acuan",
+      "keterangan": "Seed tidak sama dengan dokumen acuan / tiket",
+      "tindakLanjut": "Keputusan PO: acuan mana yang benar",
+      "warna": "amber"
+    }
+  },
+  "failTc": {},
+  "pola": [],
+  "penyebabBlock": [],
+  "kendala": [],
+  "keputusan": [],
+  "tindakLanjut": []
+}

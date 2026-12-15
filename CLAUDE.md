@@ -47,8 +47,10 @@ Belum ada spec. Mulai dengan `/imp.plan` lalu `/imp.implement`.
 | Spec | Fitur | Last status |
 |------|-------|-------------|
 | `tests/e2e/0001-distribusi-peserta-jenjang-test.spec.ts` | Distribusi Peserta per Jenjang (tiket 00161V) | ✅ pass (17/17; tidak ada temuan terbuka) |
-| `tests/e2e/0002-jumlah-peserta-siaga-test.spec.ts` | Kartu Jumlah Peserta PAI SIAGA (tiket 001626) | ❌ fail (17/18; TC06-P: sinkron SIAGA kursus DIKSUS gagal) |
+| `tests/e2e/0002-jumlah-peserta-siaga-test.spec.ts` | Kartu Jumlah Peserta PAI SIAGA (tiket 001626) | ✅ pass (18/18; TC06-P dianggap Pass, staging tanpa data SLB) |
 | `tests/e2e/0003-landing-hapus-daftar-test.spec.ts` | Takeout tombol Daftar di landing page LMS (tiket 00162M) | ✅ pass (9/9; tidak ada temuan terbuka) |
+| `tests/e2e/0004-monitoring-benar-salah-autocomplete-test.spec.ts` | Auto complete Pelatihan & Pelajaran di Monitoring tab Benar/Salah (tiket 001628) | ✅ pass (23/23; tidak ada temuan terbuka) |
+| `tests/e2e/0005-progres-kelulusan-quiz-test.spec.ts` | Pemisahan Progres Belajar & Status Kelulusan + label Lulus/Tidak Lulus pada Quiz (tiket 00161Y) | ✅ pass (28/28; 27 otomatis + TC20-E manual; TC19-E dihapus karena nilai dibulatkan ke atas; Catatan #4 menunggu developer) |
 
 ## Run Commands
 

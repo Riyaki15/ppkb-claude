@@ -1,0 +1,149 @@
+{
+  "$comment": "Konfigurasi kit QA per project (TRACKED). Isi semua nilai lalu: node scripts/lib/kit-config.js --check. URL aplikasi & tester TIDAK di sini: tetap di .ai-driven-development/qa.md (diisi /imp.setup). Contoh terisi: qa-kit.config.json di repo QA TKA Online.",
+  "versi": 1,
+  "app": {
+    "nama": "PPKB-PAI",
+    "nama_pendek": "PPKB-PAI",
+    "instansi": "Kemenag",
+    "instansi_lengkap": "Kementerian Agama",
+    "label_environment": "staging"
+  },
+  "repo": {
+    "$comment": "Kosong = diturunkan dari `git remote origin`. Isi manual hanya bila remote tidak bisa dipakai.",
+    "web_url": ""
+  },
+  "devlog": "docs/devlogs/20261214-chore-install-playwright.md",
+  "devlog_alias": [
+    {
+      "$comment": "Opsional — dipakai scripts/devlog/susun.js untuk baris 'Coverage per Fitur' yang tidak memuat nomor test. 'awalan' = teks awal sel Fitur, 'test' = NNNN. Kosongkan array bila semua baris memuat (NNNN)."
+    }
+  ],
+  "sumber": {
+    "$comment": "Opsional, grup overlay 'sumber' (/imp.sumber excel). Hapus objek ini bila tidak ada Excel Project Controller.",
+    "project_controller": "docs/dokumen/<Project Controller>.xlsx"
+  },
+  "keputusan": "docs/keputusan.md",
+  "sentric": {
+    "$comment": "HAPUS seluruh objek ini bila project tidak memakai Sentric. project_id: MCP list_projects; uiux_project_id: MCP uiux_list_projects.",
+    "host": "https://sentric.impstudio.id",
+    "project_id": "b032f257-7bcb-4aca-bb34-31b392800c80",
+    "project_nama": "PPKB PAI",
+    "uiux_project_id": "",
+    "uiux_repo": "",
+    "uiux_url": ""
+  },
+  "dokumen_acuan": [],
+  "dashboard": {
+    "$comment": "Opsional — susunan laporan hasil test di /imp.dashboard (urutan template tim). 'test' eksplisit (NNNN / NNNN-NNNN) menang, sisanya lewat 'milestone' = nama milestone Sentric (scripts/milestone-index/data/milestones.json), sisanya ke 'lainnya'. Hapus objek ini → satu grup per milestone.",
+    "lainnya": "Modul lain (di luar susunan)",
+    "sub_lain": "Lainnya",
+    "susunan": [
+      {
+        "nama": "Master Data",
+        "milestone": [
+          "Master Data"
+        ],
+        "sub": [
+          {
+            "nama": "<nama master>",
+            "test": [
+              "<NNNN>"
+            ]
+          }
+        ]
+      },
+      {
+        "nama": "<modul berikutnya>",
+        "milestone": [
+          "<nama milestone Sentric>"
+        ]
+      }
+    ]
+  },
+  "laporan_pengujian": {
+    "$comment": "/imp.laporan — Laporan Hasil Pengujian formal (.docx + .md) rangkuman seluruh test plan FINAL. Narasi formal di scripts/laporan/narasi.json; modul mengikuti dashboard.susunan.",
+    "folder": "results/laporan"
+  },
+  "strix": {
+    "$comment": "Opsional — /imp.strix (grup overlay strix). allow_hosts = host staging yang tercakup izin tertulis (exact atau *.domain); block_hosts = produksi & sistem eksternal (SSO, payment gateway, layanan pemerintah); rules = larangan khusus project untuk agen. Hapus objek ini bila tidak memakai Strix.",
+    "allow_hosts": [
+      "<fe-staging.example.com>",
+      "<be-staging.example.com>"
+    ],
+    "block_hosts": [
+      "*.<sso-pihak-ketiga>",
+      "*.<sistem-eksternal>"
+    ],
+    "prod_patterns": [
+      "prod",
+      "production"
+    ],
+    "mode_default": "standard",
+    "max_budget_usd": 10,
+    "max_turns": 300,
+    "output_dir": "results/securities",
+    "rules": [
+      "<larangan khusus project, mis. jangan Submit pengajuan>"
+    ]
+  },
+  "uat": {
+    "$comment": "Opsional — dipakai /imp.uat (grup overlay uat). test = nomor test plan (NNNN atau NNNN-NNNN); folder *-arsip dilewati. probis/prototipe = petunjuk section untuk grep. terkunci=true setelah UAT mulai dieksekusi.",
+    "judul": "Skenario UAT <Nama Aplikasi>",
+    "template": "results/uat/template/template-uat.xlsx",
+    "output": "results/uat/Skenario-UAT.xlsx",
+    "dir_skenario": "results/uat/skenario",
+    "file_hasil": "results/uat/hasil.json",
+    "file_id_lock": "results/uat/ids.lock.json",
+    "laporan": "results/uat/uat-report.md",
+    "terkunci": false,
+    "sumber_utama": {
+      "probis": "docs/<referensi-probis>.md",
+      "prototipe": "docs/<analisa-prototipe>.md",
+      "test_plan": "results/tests"
+    },
+    "sumber_umum": {
+      "probis": "§<aktor>, §<RBAC>, §<state machine>, §<ambiguitas>",
+      "prototipe": "§<peta halaman & role>, §<inkonsistensi>"
+    },
+    "persona": [
+      "Pemohon",
+      "Verifikator",
+      "Super Admin",
+      "Publik (tanpa login)"
+    ],
+    "status": [
+      "NOT EXECUTED",
+      "PASS",
+      "FAIL",
+      "BLOCK"
+    ],
+    "istilah_usang": [],
+    "modul": [
+      {
+        "no": 1,
+        "nama": "Registrasi",
+        "prefix": "UAT-REG",
+        "slug": "registrasi",
+        "test": [
+          "0001-0003"
+        ],
+        "probis": "§<registrasi>",
+        "prototipe": "§<registrasi>",
+        "sekunder": []
+      },
+      {
+        "no": 2,
+        "nama": "Pengajuan Layanan",
+        "prefix": "UAT-PGJ",
+        "slug": "pengajuan-layanan",
+        "test": [
+          "0004",
+          "0010-0015"
+        ],
+        "probis": "§<layanan>",
+        "prototipe": "§<layanan>",
+        "sekunder": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$comment": "Tambalan .claude/settings.json. 'hooks': perintah Node yang dipastikan ada di slot (event + matcher); perintah lama yang memakai python3/$CLAUDE_TOOL_INPUT di slot itu dibuang. 'session_commands': nama command yang dipastikan tercantum di pesan SessionStart 'Commands:'. Bagian lain settings.json (permissions, env, dsb.) tidak disentuh.",
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/scripts/hook-guard.js\" pre-bash",
+      "timeout": 5
+    },
+    {
+      "event": "PostToolUse",
+      "matcher": "Write|Edit",
+      "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/scripts/hook-guard.js\" post-edit",
+      "timeout": 20
+    },
+    {
+      "event": "PostToolUse",
+      "matcher": "Bash",
+      "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/scripts/hook-guard.js\" post-bash",
+      "timeout": 5
+    }
+  ],
+  "legacy_pattern": "python3|CLAUDE_TOOL_INPUT",
+  "session_commands": [
+    "/imp.contract",
+    "/imp.visual",
+    "/imp.dashboard",
+    "/imp.slide",
+    "/imp.sumber",
+    "/imp.uat",
+    "/imp.sso",
+    "/imp.strix",
+    "/imp.memori"
+  ]
+}

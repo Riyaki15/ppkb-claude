@@ -1,7 +1,8 @@
 import path from "node:path";
 import type { credentials } from "../../fixtures/credentials";
 
-export type Role = keyof typeof credentials;
+// "peserta2" has a saved session only (no entry in credentials.ts; created via save-auth-state-adhoc.ts).
+export type Role = keyof typeof credentials | "peserta2";
 
 // Session files are created manually by save-auth-state.ts (login form is behind Cloudflare Turnstile).
 export function authStatePath(role: Role): string {
