@@ -1,0 +1,60 @@
+{
+ "format": 1,
+ "test": "0007",
+ "tanggal": "2026-12-15",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00163I",
+ "tiket": {
+  "00163I": {
+   "asal": "salinan",
+   "disalin": "2026-12-15",
+   "sumber": "web",
+   "hash": "a6d9eabfaaf0",
+   "sections": {
+    "User Story": [
+     "Sebagai Admin dan Fasilitator, saya ingin menentukan Instruktur Pengajar (Instruktur Nasional, Instruktur Provinsi, dan/atau Instruktur Kabupaten/Kota) saat menambah atau mengedit kursus. Dengan begitu, tingkat instruktur yang mengajar pada setiap kursus tercatat dengan jelas."
+    ],
+    "Role User": [
+     "Admin",
+     "Fasilitator"
+    ],
+    "Link Halaman": [
+     "Halaman Tambah Kursus",
+     "Halaman Edit Kursus"
+    ],
+    "Current Condition": [
+     "Form tambah dan edit kursus belum punya field Instruktur Pengajar. Di bawah field Cakupan Wilayah, user tidak bisa menentukan tingkat instruktur yang mengajar kursus."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/207a3ea5-e21c-4868-ba2c-bd0b7d299663.png)"
+    ],
+    "Goal / Expected Result": [
+     "Field **Instruktur Pengajar** tampil tepat di bawah field **Cakupan Wilayah** pada halaman tambah dan halaman edit kursus.",
+     "Field berupa **multiple select**, jadi user bisa memilih lebih dari 1 opsi.",
+     "Pilihan yang tersedia:",
+     "Instruktur Nasional",
+     "Instruktur Provinsi",
+     "Instruktur Kabupaten/Kota",
+     "Field **wajib diisi**. Jika kosong, muncul pesan validasi dan data tidak bisa disimpan.",
+     "Pada halaman edit, nilai yang sudah tersimpan tampil terpilih sebagai default.",
+     "Nilai yang dipilih tersimpan dan tampil dengan benar setelah kursus disimpan.",
+     "Fitur berlaku untuk role Admin dan Fasilitator."
+    ],
+    "To Do": [
+     "Tambahkan penyimpanan untuk data Instruktur Pengajar. Bisa berupa kolom atau tabel relasi, karena nilainya multiple. Buat migrasi bila perlu.",
+     "Tambahkan field multiple select Instruktur Pengajar di bawah Cakupan Wilayah pada form tambah kursus.",
+     "Tambahkan field yang sama pada form edit kursus, lengkap dengan prefill nilai yang tersimpan.",
+     "Tambahkan validasi required (minimal 1 pilihan) di frontend dan backend.",
+     "Update proses simpan dan update kursus (endpoint/API) agar menerima dan menyimpan nilai multiple.",
+     "Pastikan field bisa diakses oleh role Admin dan Fasilitator.",
+     "Lakukan pengujian: tambah kursus, edit kursus, validasi kosong, pilih lebih dari satu opsi, dan prefill saat edit.",
+     "Tentukan perlakuan untuk data kursus lama yang belum punya nilai Instruktur Pengajar. Misalnya wajib diisi saat diedit berikutnya."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-011",
+ "id": {}
+}

@@ -51,6 +51,8 @@ Belum ada spec. Mulai dengan `/imp.plan` lalu `/imp.implement`.
 | `tests/e2e/0003-landing-hapus-daftar-test.spec.ts` | Takeout tombol Daftar di landing page LMS (tiket 00162M) | ✅ pass (9/9; tidak ada temuan terbuka) |
 | `tests/e2e/0004-monitoring-benar-salah-autocomplete-test.spec.ts` | Auto complete Pelatihan & Pelajaran di Monitoring tab Benar/Salah (tiket 001628) | ✅ pass (23/23; tidak ada temuan terbuka) |
 | `tests/e2e/0005-progres-kelulusan-quiz-test.spec.ts` | Pemisahan Progres Belajar & Status Kelulusan + label Lulus/Tidak Lulus pada Quiz (tiket 00161Y) | ✅ pass (28/28; 27 otomatis + TC20-E manual; TC19-E dihapus karena nilai dibulatkan ke atas; Catatan #4 menunggu developer) |
+| `tests/e2e/0006-pengguna-field-instruktur-test.spec.ts` | Field Tingkat Instruktur di Tambah Akun Instruktur & Edit Pengguna (tiket 00162X) | ⚠️ 22/23 pass; TC20-E fail (Bug #2: Nama Lengkap 300 karakter → Server Error 500, belum dilaporkan) |
+| `tests/e2e/0007-kursus-instruktur-pengajar-test.spec.ts` | Field Instruktur Pengajar di Tambah & Edit Kursus untuk Admin dan Fasilitator (tiket 00163I) | ✅ pass (24/24; label staging Pusat/Wilayah/Kabupaten, KEP-010; data uji kursus tidak bisa dihapus lewat UI) |
 
 ## Run Commands
 
