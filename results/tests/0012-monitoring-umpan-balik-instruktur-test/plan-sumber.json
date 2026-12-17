@@ -1,0 +1,54 @@
+{
+ "format": 1,
+ "test": "0012",
+ "tanggal": "2026-12-17",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00164G",
+ "tiket": {
+  "00164G": {
+   "asal": "salinan",
+   "disalin": "2026-12-17",
+   "sumber": "web",
+   "hash": "2f01a2372296",
+   "sections": {
+    "User Story": [
+     "Sebagai **Instruktur**, saya ingin hanya melihat kursus/pelatihan di Monitoring → tab Umpan Balik yang menugaskan saya sebagai instruktur pengajar dengan jenjang yang sesuai. Dengan begitu, data umpan balik yang saya lihat relevan dengan tanggung jawab saya."
+    ],
+    "Role User": [
+     "Instruktur Nasional",
+     "Instruktur Provinsi",
+     "Instruktur Kabupaten/Kota"
+    ],
+    "Link Halaman": [
+     "Monitoring → tab Umpan Balik"
+    ],
+    "Current Condition": [
+     "Role instruktur belum dibatasi menurut penugasan sebagai instruktur pengajar di Pengaturan Kursus. Daftar dan detail umpan balik belum dicocokkan dengan tingkat dan jenjang instruktur di menu Pengguna."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/40501ce9-b600-47a3-be15-e3f3f70ab880.png)"
+    ],
+    "Goal / Expected Result": [
+     "Role instruktur hanya melihat kursus/pelatihan yang menugaskannya sebagai instruktur pengajar di Pengaturan Kursus.",
+     "Mapping instruktur pengajar mengacu pada data menu Pengguna: Instruktur Nasional, Instruktur Provinsi, dan Instruktur Kabupaten/Kota.",
+     "Akses juga dicocokkan dengan jenjang instruktur di menu Pengguna. Kursus tampil hanya jika **tingkat instruktur** dan **jenjangnya** sama dengan yang ditetapkan di Pengaturan Kursus.",
+     "Contoh: kursus dengan kelompok jenjang DASMEN, jenjang SD, dan instruktur pengajar Instruktur Nasional serta Instruktur Provinsi:",
+     "Instruktur Nasional dan Instruktur Provinsi dengan jenjang SD dapat melihat kursus/pelatihan tersebut.",
+     "Instruktur dengan jenjang lain, atau yang tidak di-assign, tidak dapat melihatnya.",
+     "Kursus yang tidak sesuai mapping tidak tampil di daftar maupun detail umpan balik. Akses langsung ke detail, misalnya lewat URL, juga ditolak."
+    ],
+    "To Do": [
+     "Analisis relasi antara Pengaturan Kursus (instruktur pengajar, kelompok jenjang, jenjang) dan data Pengguna (tingkat instruktur dan jenjang).",
+     "Tambahkan filter pada query daftar umpan balik untuk role instruktur: tingkat instruktur dan jenjang harus cocok dengan penugasan di Pengaturan Kursus.",
+     "Terapkan validasi akses yang sama pada endpoint detail umpan balik. Kembalikan 403/404 jika tidak sesuai mapping.",
+     "Pastikan role selain instruktur (misalnya admin) tidak terpengaruh.",
+     "Uji skenario: sesuai mapping, jenjang berbeda, tingkat berbeda, tidak di-assign, dan akses langsung ke detail."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-018",
+ "id": {}
+}
