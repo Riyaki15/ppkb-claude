@@ -1,0 +1,1711 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\node_modules\\.pnpm\\@playwright+test@1.65.2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/0010-monitoring-pengawasan-instruktur-test.spec.ts",
+      "--project=chromium",
+      "--reporter=list,json",
+      "--workers=1"
+    ],
+    "configFile": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\playwright.config.ts",
+    "rootDir": "D:/Rizky/Folder Project/PPKB-PAI/ppkb-claude/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Rizky/Folder Project/PPKB-PAI/ppkb-claude/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/Rizky/Folder Project/PPKB-PAI/ppkb-claude/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\e2e",
+        "snapshotDir": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://ppkb-pai.internal.impstudio.id/",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "on",
+          "actionTimeout": 15000,
+          "navigationTimeout": 15000,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "ignoreHTTPSErrors": true,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "0010 Monitoring Pengawasan — tab Pengawasan role Instruktur",
+          "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+          "line": 40,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "Positive — visibilitas tab dan pelatihan",
+              "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+              "line": 51,
+              "column": 8,
+              "specs": [],
+              "suites": [
+                {
+                  "title": "Instruktur I-1 (Nasional, SD)",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 52,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC01-P Instruktur melihat dan membuka tab Pengawasan",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1101,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Login sebagai I-1 dan buka menu Monitoring",
+                                  "duration": 575
+                                },
+                                {
+                                  "title": "Tab Pengawasan tampil di deretan tab Monitoring",
+                                  "duration": 18
+                                },
+                                {
+                                  "title": "Klik tab Pengawasan",
+                                  "duration": 168
+                                },
+                                {
+                                  "title": "Dropdown Pelatihan, dropdown Kuis, dan pesan pilih pelatihan tampil",
+                                  "duration": 112
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:38.145Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-0f735--dan-membuka-tab-Pengawasan-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-c1c6605357947f98f227",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 54,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC02-P Dropdown Pelatihan hanya memuat kursus yang cocok untuk I-1",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 643,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka tab Pengawasan sebagai I-1 (Nasional, SD) dan baca dropdown Pelatihan",
+                                  "duration": 426
+                                },
+                                {
+                                  "title": "K-1, K-5, K-6 ada; K-2, K-3, K-4 tidak ada",
+                                  "duration": 2
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:43.607Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-2b3d3-kursus-yang-cocok-untuk-I-1-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-20d234bc6277761cb6a0",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 57,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC07-P Memilih pelatihan menampilkan tabel pengawasan peserta",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1011,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka tab Pengawasan sebagai I-1 dan pilih K-1 di dropdown Pelatihan",
+                                  "duration": 734
+                                },
+                                {
+                                  "title": "Header tabel lengkap",
+                                  "duration": 26
+                                },
+                                {
+                                  "title": "Minimal satu baris peserta dengan tombol Lihat Aktivitas",
+                                  "duration": 33
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:44.258Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-cf1e0-an-tabel-pengawasan-peserta-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-3cc2eab82d0775c36bcd",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 60,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC08-P Data dan filter K-1 sama dengan tab Pengawasan Admin",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1832,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Admin: buka Pengawasan K-1 dan catat header, peserta, status, opsi Kuis",
+                                  "duration": 368
+                                },
+                                {
+                                  "title": "I-1: buka Pengawasan K-1",
+                                  "duration": 729
+                                },
+                                {
+                                  "title": "Header, jumlah baris, peserta + status, dan opsi Kuis identik dengan Admin",
+                                  "duration": 114
+                                },
+                                {
+                                  "title": "Label filter memuat Pelatihan, Kuis, dan Cari peserta pada kedua role",
+                                  "duration": 26
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:45.278Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-79979-dengan-tab-Pengawasan-Admin-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-b9a4eb27efc717455e7f",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 63,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC09-P Pencarian peserta menyaring baris",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1018,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Pengawasan K-1 sebagai I-1 dan catat jumlah peserta",
+                                  "duration": 410
+                                },
+                                {
+                                  "title": "Cari peserta dengan email salah satu peserta",
+                                  "duration": 338
+                                },
+                                {
+                                  "title": "Hanya baris yang cocok tampil",
+                                  "duration": 32
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:47.125Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-d4678-ian-peserta-menyaring-baris-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-43225d9153cbdde8d350",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 66,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC10-P Lihat Aktivitas membuka rincian aktivitas peserta",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1911,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Pengawasan K-1 sebagai I-1 dan klik Lihat Aktivitas pada baris pertama",
+                                  "duration": 697
+                                },
+                                {
+                                  "title": "Rincian aktivitas memuat nama peserta, penghitung, dan kejadian",
+                                  "duration": 2
+                                },
+                                {
+                                  "title": "Isi rincian sama dengan yang dilihat Admin untuk peserta yang sama",
+                                  "duration": 981
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:48.155Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-43334-a-rincian-aktivitas-peserta-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-a9bb9ac64c8fac0be5b3",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 69,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-2 (Provinsi, SD)",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 74,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC03-P Dropdown Pelatihan memuat kursus dengan Provinsi dan jenjang SD",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 799,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka tab Pengawasan sebagai I-2 (Provinsi, SD) dan baca dropdown Pelatihan",
+                                  "duration": 583
+                                },
+                                {
+                                  "title": "K-1 dan K-2 ada; K-3, K-4, K-5, K-6 tidak ada",
+                                  "duration": 2
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:50.076Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-b76d9-gan-Provinsi-dan-jenjang-SD-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-93dfe542a8654e3246c8",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 76,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-3 (Kabupaten, SD)",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 81,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC04-P Dropdown Pelatihan memuat kursus dengan Kabupaten dan jenjang SD",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 814,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka tab Pengawasan sebagai I-3 (Kabupaten, SD) dan baca dropdown Pelatihan",
+                                  "duration": 604
+                                },
+                                {
+                                  "title": "K-2 ada; K-1, K-3, K-4, K-5, K-6 tidak ada",
+                                  "duration": 2
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:50.883Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-48dba-an-Kabupaten-dan-jenjang-SD-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-4c3e51d441c602a885ea",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 83,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-4 (Nasional, SMP)",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 88,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC05-P Dropdown Pelatihan menyaring jenjang SMP",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 802,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka tab Pengawasan sebagai I-4 (Nasional, SMP) dan baca dropdown Pelatihan",
+                                  "duration": 580
+                                },
+                                {
+                                  "title": "K-3, K-5, K-6 ada; K-1, K-2, K-4 tidak ada (jenjang SD tersaring)",
+                                  "duration": 3
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:51.705Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-f39a9-tihan-menyaring-jenjang-SMP-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-16ffd1c459825d69cc2e",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 90,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-6 (Nasional, TK-PAUD)",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 95,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC06-P Dropdown Pelatihan menyaring jenjang TK-PAUD",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 792,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka tab Pengawasan sebagai I-6 (Nasional, TK-PAUD) dan baca dropdown Pelatihan",
+                                  "duration": 587
+                                },
+                                {
+                                  "title": "K-6 (Semua) dan kursus TK-PAUD ada; K-1, K-2, K-3, K-4, K-5 tidak ada",
+                                  "duration": 5
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:52.516Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-546dc-n-menyaring-jenjang-TK-PAUD-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-f20705319b53a9d98071",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 97,
+                      "column": 7
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Negative — akses ditolak dan input berbahaya",
+              "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+              "line": 103,
+              "column": 8,
+              "specs": [],
+              "suites": [
+                {
+                  "title": "Instruktur I-5 (tanpa Tingkat)",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 104,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC11-N Instruktur tanpa Tingkat melihat tab tetapi tanpa pelatihan",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 958,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Login sebagai I-5 (tanpa Tingkat) dan buka menu Monitoring",
+                                  "duration": 270
+                                },
+                                {
+                                  "title": "Tab Pengawasan tetap tampil (KEP-018)",
+                                  "duration": 414
+                                },
+                                {
+                                  "title": "Dropdown Pelatihan tidak berisi pelatihan dan tidak ada data peserta",
+                                  "duration": 59
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:53.316Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-233b9--tab-tetapi-tanpa-pelatihan-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-d1fc91b5547cae3c78f0",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 106,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC15-N Instruktur tanpa Tingkat membuka K-1 lewat URL ditolak",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 313,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-5 (tanpa Tingkat) membuka K-1 lewat URL",
+                                  "duration": 140
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:54.282Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-e4be7-mbuka-K-1-lewat-URL-ditolak-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-aea9a683d87fb429f80f",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 109,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-1 (Nasional, SD)",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 114,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC12-N Tingkat tidak termasuk Instruktur Pengajar: K-2 lewat URL ditolak",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 321,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 (Nasional) membuka K-2 (Provinsi + Kabupaten) lewat URL",
+                                  "duration": 149
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:54.602Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-e7253-gajar-K-2-lewat-URL-ditolak-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-9391c3a250c02caf58a8",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 116,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC14-N Kursus tanpa Instruktur Pengajar (K-4) lewat URL ditolak",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 360,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 membuka K-4 (tanpa Instruktur Pengajar) lewat URL",
+                                  "duration": 177
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:54.930Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-dab82-gajar-K-4-lewat-URL-ditolak-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-47b84eb35df3197b94d9",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 119,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC18-N Instruktur membuka tab Pengawasan versi Admin ditolak",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 336,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 membuka tab Pengawasan versi Admin (/fasilitator/monitoring/) untuk K-2",
+                                  "duration": 157
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:55.296Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-c713a-gawasan-versi-Admin-ditolak-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-d2d794577c3fa784682d",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 122,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC19-N Endpoint Lihat Aktivitas ditolak untuk instruktur tidak berhak",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1415,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1: buka Pengawasan K-1 dan catat URL data Lihat Aktivitas",
+                                  "duration": 580
+                                },
+                                {
+                                  "title": "instruktur_i4: panggil URL data yang sama dengan sesinya sendiri",
+                                  "duration": 301
+                                },
+                                {
+                                  "title": "instruktur_i5: panggil URL data yang sama dengan sesinya sendiri",
+                                  "duration": 315
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:55.640Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-52f27-tuk-instruktur-tidak-berhak-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-1653bf99f783ea54320d",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 125,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC20-N Payload SQL injection pada course_id tidak menembus filter akses",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1042,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 membuka Pengawasan dengan course_id berisi payload SQL injection",
+                                  "duration": 862
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:57.063Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-57537-tidak-menembus-filter-akses-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-68e8a687f4197d9dfeaa",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 128,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC21-N Payload XSS pada kolom Cari peserta tidak dieksekusi",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 919,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Pengawasan K-1 sebagai I-1 dan cari dengan payload XSS",
+                                  "duration": 646
+                                },
+                                {
+                                  "title": "Tidak ada dialog alert, payload tidak menjadi elemen script, bukan 500",
+                                  "duration": 51
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:58.113Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-e17c4-ri-peserta-tidak-dieksekusi-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-5df460caaa7ad4082078",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 131,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-4 (Nasional, SMP)",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 136,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC13-N Jenjang tidak sesuai: K-1 lewat URL ditolak",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 366,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-4 (SMP) membuka K-1 (SD) lewat URL",
+                                  "duration": 183
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:59.039Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-317d9-esuai-K-1-lewat-URL-ditolak-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-9d6a3e3ef2ee084c8e3c",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 138,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Peserta",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 143,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC16-N Peserta membuka Monitoring Instruktur ditolak",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 320,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Peserta membuka /instruktur/monitoring/?tab=pengawasan",
+                                  "duration": 139
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:59.412Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-21834-nitoring-Instruktur-ditolak-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-4e57fa893107ee30b31f",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 145,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Tanpa login",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 150,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC17-N Pengguna anonim diarahkan ke halaman login",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1158,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Tanpa login, buka /instruktur/monitoring/?tab=pengawasan",
+                                  "duration": 759
+                                },
+                                {
+                                  "title": "Diarahkan ke halaman login dan tidak ada data pengawasan",
+                                  "duration": 48
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:01:59.740Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-73fa5--diarahkan-ke-halaman-login-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-0ef53f9ba4d8c3dcecf2",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 152,
+                      "column": 7
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Edge Case — kelompok jenjang, nilai tidak valid, dan perubahan mapping",
+              "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+              "line": 158,
+              "column": 8,
+              "specs": [],
+              "suites": [
+                {
+                  "title": "Instruktur I-1 (Nasional, SD)",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 159,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC22-E Kursus jenjang Semua tampil untuk SD dan SMP, tidak untuk Kabupaten",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 2030,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 (SD) melihat K-6",
+                                  "duration": 638
+                                },
+                                {
+                                  "title": "I-4 (SMP) melihat K-6",
+                                  "duration": 681
+                                },
+                                {
+                                  "title": "I-3 (Kabupaten) tidak melihat K-6 karena tingkat tidak cocok",
+                                  "duration": 519
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:02:00.907Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-29b0d-n-SMP-tidak-untuk-Kabupaten-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-29816fcb7b04e3ca9158",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 161,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC23-E Kursus multi-jenjang tampil untuk SD dan SMP, tidak untuk TK-PAUD",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 2150,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 (SD) melihat K-5",
+                                  "duration": 544
+                                },
+                                {
+                                  "title": "I-4 (SMP) melihat K-5",
+                                  "duration": 694
+                                },
+                                {
+                                  "title": "I-6 (TK-PAUD) tidak melihat K-5",
+                                  "duration": 700
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:02:02.947Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-4d6cc-dan-SMP-tidak-untuk-TK-PAUD-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-73889bd2ac354e27120a",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 164,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC24-E course_id tidak valid tidak menampilkan data dan bukan 500",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 437,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 membuka Pengawasan dengan course_id=00000000-0000-0000-0000-000000000000",
+                                  "duration": 152
+                                },
+                                {
+                                  "title": "I-1 membuka Pengawasan dengan course_id=abc",
+                                  "duration": 93
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:02:05.108Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-4c799-ampilkan-data-dan-bukan-500-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-07e4ebead855e101c805",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 167,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC27-E Pencarian tanpa hasil menampilkan pesan data kosong",
+                      "ok": true,
+                      "tags": [
+                        "p3"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 877,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Pengawasan K-1 sebagai I-1 dan cari teks acak",
+                                  "duration": 634
+                                },
+                                {
+                                  "title": "Tidak ada baris dan pesan data kosong tampil",
+                                  "duration": 44
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:02:05.552Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-dc06d-nampilkan-pesan-data-kosong-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-16982c650070a750a892",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 170,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Admin",
+                  "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                  "line": 175,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC25-E Mapping kursus berubah: I-1 kehilangan akses K-1 lalu pulih",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 270000,
+                          "annotations": [
+                            {
+                              "type": "slow",
+                              "location": {
+                                "file": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\support\\flows\\monitoring-pengawasan-instruktur.flows.ts",
+                                "line": 560,
+                                "column": 8
+                              }
+                            }
+                          ],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 4531,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Admin: ubah Instruktur Pengajar K-1 menjadi Provinsi saja",
+                                  "duration": 1387
+                                },
+                                {
+                                  "title": "I-1 tidak lagi melihat K-1 di dropdown dan URL langsung ditolak",
+                                  "duration": 1135
+                                },
+                                {
+                                  "title": "Admin: kembalikan K-1 ke Nasional + Provinsi",
+                                  "duration": 1064
+                                },
+                                {
+                                  "title": "I-1 melihat K-1 lagi setelah dikembalikan",
+                                  "duration": 738
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:02:06.435Z",
+                              "annotations": [
+                                {
+                                  "type": "slow",
+                                  "location": {
+                                    "file": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\support\\flows\\monitoring-pengawasan-instruktur.flows.ts",
+                                    "line": 560,
+                                    "column": 8
+                                  }
+                                }
+                              ],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-344f3-langan-akses-K-1-lalu-pulih-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-a04868f0dbfa629aa282",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 177,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC26-E Admin tetap melihat semua pelatihan di tab Pengawasan",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1250,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Admin membuka tab Pengawasan: dropdown memuat K-1 sampai K-6",
+                                  "duration": 316
+                                },
+                                {
+                                  "title": "Admin membuka K-1 dan K-2 bergantian tanpa penolakan",
+                                  "duration": 442
+                                },
+                                {
+                                  "title": "Tabel K-1 tampil dengan peserta",
+                                  "duration": 247
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:02:10.975Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0010-monitoring-pengawasan-d027c-pelatihan-di-tab-Pengawasan-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "2d744248503b79d1e860-6b06dee5479e773d3aa0",
+                      "file": "0010-monitoring-pengawasan-instruktur-test.spec.ts",
+                      "line": 180,
+                      "column": 7
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T05:01:37.553Z",
+    "duration": 34825.447,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

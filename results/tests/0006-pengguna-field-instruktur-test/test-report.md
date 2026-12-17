@@ -104,12 +104,12 @@ Catatan: UI hanya menyediakan tombol Nonaktifkan, tidak ada hapus. Akun uji teta
 | Status | Count |
 |--------|-------|
 | Ready to Test | 0 |
-| Pass | 22 |
-| Fail | 1 |
+| Pass | 23 |
+| Fail | 0 |
 | Block | 0 |
 | **Total Test Case** | **23** |
 
-**Result**: 22 dari 23 TC Pass (95,7%), 1 Fail (TC20-E), 0 Block. Semua 7 TC P1 Pass.
+**Result**: 23 dari 23 TC Pass (100%), 0 Fail, 0 Block. Semua 7 TC P1 Pass. TC20-E semula Fail (Bug #2), Pass setelah developer memperbaiki (re-run 2026-12-17).
 
 ## Tiket / Reference
 [#00162X](https://sentric.impstudio.id/ticket/00162X/)
@@ -156,7 +156,7 @@ Group by kategori — Positive dulu, lalu Negative, lalu Edge Case. Suffix di Te
 | Test Case ID | Test Scenario | Test Case | Test Case Description | Testing Steps | Expected Result | Actual Result | Comment | Type | Status | Priority | Ref |
 |--------------|---------------|-----------|----------------------|---------------|----------------|---------------|---------|------|--------|----------|-----|
 | TC19-E | Pilihan dikembalikan ke kosong sebelum simpan | Memilih lalu membatalkan pilihan Tingkat menyimpan nilai kosong | Pilih Pusat, lalu kembali ke `— Pilih Tingkat —` sebelum submit | 1. Buka halaman Tambah Akun Instruktur<br>2. Isi Email unik, Nama Lengkap, Password<br>3. Pilih `Pusat`, lalu pilih kembali `— Pilih Tingkat —`<br>4. Klik `Buat Akun Instruktur`<br>5. Cari akun di daftar Pengguna, klik `Edit Profil`, lihat dropdown Tingkat Instruktur | Akun dibuat tanpa error. Halaman Edit akun menampilkan `— Pilih Tingkat —` terpilih (tersimpan kosong, bukan Pusat) | Hasilnya sama | 3.2s | Edge Case | Pass | P3 | Flow 3 |
-| TC20-E | Nama Lengkap sangat panjang | Nama Lengkap 300 karakter ditangani tanpa error server | (error guessing: batas panjang tidak ada di tiket; yang diuji hanya aplikasi tidak error 500) | 1. Buka halaman Tambah Akun Instruktur<br>2. Isi Nama Lengkap 300 karakter, Email unik, Password<br>3. Klik `Buat Akun Instruktur` | Form menolak dengan pesan validasi panjang, atau menyimpan dengan benar. Tidak ada error 500 dan tidak ada data terpotong diam-diam ⚠️ (batas panjang belum didokumentasikan) | Server mengembalikan halaman Server Error (500) saat submit Nama Lengkap 300 karakter (bukan pesan validasi) | 2.1s — Bug #2 | Edge Case | Fail | P3 | - |
+| TC20-E | Nama Lengkap sangat panjang | Nama Lengkap 300 karakter ditangani tanpa error server | (error guessing: batas panjang tidak ada di tiket; yang diuji hanya aplikasi tidak error 500) | 1. Buka halaman Tambah Akun Instruktur<br>2. Isi Nama Lengkap 300 karakter, Email unik, Password<br>3. Klik `Buat Akun Instruktur` | Form menolak dengan pesan validasi panjang, atau menyimpan dengan benar. Tidak ada error 500 dan tidak ada data terpotong diam-diam ⚠️ (batas panjang belum didokumentasikan) | Hasilnya sama | 3.0s (re-run 2026-12-17 setelah developer memperbaiki Bug #2) | Edge Case | Pass | P3 | - |
 | TC21-E | Klik submit dua kali beruntun | Hanya satu akun terbentuk | (error guessing: konkurensi) Klik `Buat Akun Instruktur` dua kali cepat dengan data sama | 1. Buka halaman Tambah Akun Instruktur<br>2. Isi Email unik, Nama Lengkap, Password, Tingkat `Pusat`<br>3. Klik `Buat Akun Instruktur` dua kali beruntun<br>4. Cari email tersebut di daftar Pengguna | Hanya satu akun dengan email itu di daftar; tidak ada error 500 | Hasilnya sama | 3.1s | Edge Case | Pass | P3 | - |
 | TC22-E | Edit field lain tidak mengubah nilai Instruktur | Nilai Instruktur tetap setelah edit field lain | Ubah Nomor Telepon pada akun ber-Tingkat Kabupaten lalu simpan | 1. Buat akun Instruktur uji dengan Tingkat `Kabupaten`, lalu buka `Edit Profil` akun tersebut<br>2. Ubah hanya Nomor Telepon<br>3. Klik `Simpan Perubahan`<br>4. Buka `Edit Profil` akun yang sama lagi | Nilai Tingkat Instruktur tetap Kabupaten setelah simpan dan Nomor Telepon berubah | Hasilnya sama | 4.2s | Edge Case | Pass | P2 | Flow 4, KEP-009 |
 | TC23-E | Field Tingkat Instruktur khusus role Instruktur | Halaman Edit akun ber-role Peserta tidak menampilkan Tingkat Instruktur | Field hanya relevan untuk Instruktur; akun role lain tidak boleh menampilkannya. Contoh akun: Rakib PAUD (role Peserta). Prioritas P2: aturan tampil per role | 1. Login sebagai admin dan buka daftar Pengguna<br>2. Klik `Edit Profil` pada akun ber-role Peserta (mis. Rakib PAUD)<br>3. Lihat form Edit | Form Edit tampil dengan field profil biasa (Nama Lengkap, Nomor Telepon, Jenjang Mengajar, dan lainnya) tetapi tidak ada dropdown Tingkat Instruktur | Hasilnya sama | 1.8s | Edge Case | Pass | P2 | Flow 2, KEP-009 |
@@ -242,7 +242,7 @@ _Step 1: Buka kembali Edit Profil setelah simpan_
 ![Edit akun setelah nilai dikosongkan](./screenshots/positive-08-edit-setelah-dikosongkan.png)
 _Step 1: Buka kembali Edit Profil setelah simpan_
 
-_(Negative & Edge Case diverifikasi lewat assertion. Video per TC ada di `videos/<TC-ID>.webm`; trace TC20-E di `traces/TC20-E.zip`.)_
+_(Negative & Edge Case diverifikasi lewat assertion. Video per TC ada di `videos/<TC-ID>.webm`; trace `traces/TC20-E.zip` dan video TC20-E berasal dari run gagal sebelum perbaikan Bug #2.)_
 
 ---
 
@@ -410,7 +410,7 @@ _(Negative & Edge Case diverifikasi lewat assertion. Video per TC ada di `videos
 ### TC20-E: Nama Lengkap 300 karakter ditangani tanpa error server (2.1s)
 **Step-by-Step Execution:**
 1. Submit Nama Lengkap 300 karakter
-2. ❌ Server mengembalikan halaman Server Error (500); seharusnya pesan validasi atau tersimpan utuh (lihat Bug #2)
+2. ✅ Server menerima nama (302 + pesan "berhasil dibuat"); Edit Profil menampilkan Nama Lengkap 300 karakter utuh. Run awal 2026-12-15 Fail (Server Error 500, Bug #2); re-run 2026-12-17 Pass setelah developer memperbaiki
 
 **Performance**: 2.1s
 **Reliability**: Gagal konsisten pada setiap run (reproducible)
@@ -477,7 +477,7 @@ _(Negative & Edge Case diverifikasi lewat assertion. Video per TC ada di `videos
 ## Quality Metrics
 
 ### Test Reliability
-- **Success Rate**: 95,7% (22/23)
+- **Success Rate**: 100% (23/23; TC20-E re-run 2026-12-17 setelah perbaikan developer)
 - **Flakiness**: Tidak ada flaky pada run final. Selama iterasi, TC19-E sempat gagal karena data uji (password terlalu mirip email), sudah diperbaiki di kode test
 - **Retry Required**: 0
 
@@ -498,7 +498,7 @@ _(Negative & Edge Case diverifikasi lewat assertion. Video per TC ada di `videos
 3. Input XSS pada Nama Lengkap ditampilkan sebagai teks literal, email duplikat ditolak dengan pesan jelas.
 
 ### 🔍 Observations
-1. **Bug #2 (Medium)** — Tambah Akun Instruktur: Nama Lengkap 300 karakter menyebabkan Server Error (500). Seharusnya ada validasi panjang (pesan error) atau data tersimpan utuh. Bukti: TC20-E (trace `traces/TC20-E.zip`, video `videos/TC20-E.webm`).
+1. **Bug #2 (Medium, FIXED)** — Tambah Akun Instruktur: Nama Lengkap 300 karakter semula menyebabkan Server Error (500). Diperbaiki developer; re-run TC20-E 2026-12-17 Pass (nama diterima dan tersimpan utuh, input kini ber-`maxlength` 300). Batas di atas 300 karakter belum diuji.
 2. Pertanyaan terbuka di plan terjawab: setelah akun dibuat, aplikasi mengalihkan (302) kembali ke form Tambah yang kosong dengan pesan "Akun instruktur <nama> berhasil dibuat. Email kredensial telah dikirim ke <email>."; pesan duplikat "Email sudah terdaftar."; password ditolak bila terlalu mirip dengan email ("Kata sandi terlalu mirip dengan email.").
 3. Selisih tiket vs staging (KEP-009): tiket menyebut "Instruktur Nasional / Provinsi / Kabupaten/Kota" di "Tambah Pengguna", staging memakai Tingkat Instruktur Pusat / Wilayah / Kabupaten di "Tambah Akun Instruktur". Perlu konfirmasi ke developer apakah penamaan staging adalah versi final.
 4. Teks di halaman Tambah menyebut "Password tidak dikirim lewat email", sedangkan pesan sukses menyebut "Email kredensial telah dikirim". Perlu konfirmasi maksud kedua kalimat itu.
@@ -513,20 +513,20 @@ _(Negative & Edge Case diverifikasi lewat assertion. Video per TC ada di `videos
 
 ## Conclusion
 
-Field Tingkat Instruktur (opsional; Pusat, Wilayah, Kabupaten) berfungsi sesuai tiket 00162X pada Tambah Akun Instruktur dan Edit akun ber-role Instruktur. 22 dari 23 TC Pass, termasuk seluruh 7 TC P1. Satu TC Fail (TC20-E) menemukan Server Error 500 pada Nama Lengkap yang sangat panjang, yang tidak terkait langsung dengan field baru.
+Field Tingkat Instruktur (opsional; Pusat, Wilayah, Kabupaten) berfungsi sesuai tiket 00162X pada Tambah Akun Instruktur dan Edit akun ber-role Instruktur. 23 dari 23 TC Pass, termasuk seluruh 7 TC P1. TC20-E semula Fail (Server Error 500 pada Nama Lengkap 300 karakter, Bug #2) dan Pass setelah diperbaiki developer.
 
 ### Key Results:
 ✅ Dropdown 3 pilihan tampil, opsional, nilainya tersimpan dan tampil kembali di Edit
 ✅ Ubah dan kosongkan nilai lewat Edit berfungsi; edit field lain tidak mengubah Tingkat
 ✅ Validasi server menolak nilai di luar pilihan; akses hanya untuk admin
-❌ Nama Lengkap 300 karakter → Server Error (500) (Bug #2)
+✅ Nama Lengkap 300 karakter diterima dan tersimpan utuh (Bug #2 sudah diperbaiki developer)
 
 ### Quality Assessment:
 - **Functionality**: ✅ Sesuai tiket (selisih penamaan tiket vs staging dicatat di KEP-009)
 - **Performance**: ✅ Setiap TC selesai dalam 0,6–5,3 detik
-- **User Experience**: ⚠️ Halaman Server Error 500 tanpa pesan untuk input panjang
+- **User Experience**: ✅ Input panjang ditangani tanpa error
 
-**Overall Status**: Siap lanjut dengan 1 temuan (Bug #2, Medium) yang perlu ditindaklanjuti developer.
+**Overall Status**: Siap; tidak ada temuan terbuka.
 
 ---
 

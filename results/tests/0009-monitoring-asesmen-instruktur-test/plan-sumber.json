@@ -1,0 +1,76 @@
+{
+ "format": 1,
+ "test": "0009",
+ "tanggal": "2026-12-17",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00163N",
+ "tiket": {
+  "00163N": {
+   "asal": "salinan",
+   "disalin": "2026-12-17",
+   "sumber": "web",
+   "hash": "c5468a91f9ad",
+   "sections": {
+    "Role User": [
+     "Instruktur (Nasional, Provinsi, Kabupaten)",
+     "Admin (sebagai referensi tampilan tab Asesmen yang sudah ada)"
+    ],
+    "User Stories": [
+     "Sebagai Instruktur, saya ingin melihat tab menu Asesmen pada menu Monitoring pelatihan/kursus, supaya saya dapat memantau asesmen peserta seperti yang dapat dilakukan Admin.",
+     "Sebagai Instruktur, saya hanya ingin melihat asesmen pada pelatihan/kursus yang sesuai dengan level instruktur dan jenjang saya, supaya data yang tampil relevan."
+    ],
+    "Goal / Expected Result": [
+     "Menu Monitoring pada role Instruktur memiliki tab **Asesmen** dengan tampilan dan fungsi yang sama seperti di role Admin.",
+     "Tab Asesmen tampil dan list pelatihan muncul jika instruktur memenuhi **kedua** syarat berikut:",
+     "Level instruktur (Nasional/Provinsi/Kabupaten) termasuk dalam *Instruktur Pengajar* yang di-assign pada Pengaturan Kursus.",
+     "Jenjang pada profil instruktur sesuai dengan jenjang yang diatur pada Pengaturan Kursus/Pelatihan."
+    ],
+    "URL": [
+     "https://ppkb-pai.internal.impstudio.id/instruktur/monitoring/"
+    ],
+    "Fields": [
+     "**Sumber level instruktur**: menu Pengguna, halaman profil role Instruktur (Instruktur Nasional / Provinsi / Kabupaten).",
+     "**Sumber jenjang instruktur**: profil jenjang pada profil instruktur.",
+     "**Instruktur Pengajar**: Pengaturan Kursus (bisa lebih dari satu level, mis. Nasional dan Provinsi).",
+     "**Kelompok jenjang dan jenjang kursus**: Pengaturan Kursus/Pelatihan (mis. kelompok jenjang DASMEN dan jenjang SD).",
+     "Kolom dan filter pada tab Asesmen mengikuti tab Asesmen di role Admin."
+    ],
+    "Flow": [
+     "Instruktur login, lalu membuka menu Monitoring dan memilih pelatihan/kursus.",
+     "Sistem membaca level instruktur dan jenjang dari profil instruktur.",
+     "Sistem membandingkan dengan Pengaturan Kursus: Instruktur Pengajar dan kelompok jenjang/jenjang.",
+     "Jika level dan jenjang cocok, tab Asesmen tampil dan data pelatihannya nya bisa dilihat.",
+     "Jika salah satu tidak cocok, tab Asesmen tampil tetapi data pelatihan tidak muncul dan akses langsung ke URL/endpoint ditolak.",
+     "Kursus mengatur Instruktur Pengajar = Nasional dan Provinsi: Instruktur Nasional dan Instruktur Provinsi dapat melihat asesmen. Instruktur Kabupaten tidak.",
+     "Kursus mengatur kelompok jenjang DASMEN dan jenjang SD: hanya instruktur dengan jenjang tersebut di profilnya yang dapat melihat."
+    ],
+    "Constraint": [
+     "Hak akses harus divalidasi di sisi backend, bukan hanya dengan menyembunyikan tab di UI.",
+     "Role Instruktur hanya dapat melihat (read-only), kecuali ada kebutuhan lain yang dikonfirmasi.",
+     "Tampilan tab Asesmen role Admin tidak boleh berubah.",
+     "Aturan kecocokan jenjang (harus sama persis atau cukup salah satu jenjang cocok) perlu dikonfirmasi bila instruktur atau kursus memiliki lebih dari satu jenjang."
+    ],
+    "To Do": [
+     "Pelajari implementasi tab Asesmen pada Monitoring role Admin dan gunakan ulang komponen/endpoint-nya.",
+     "Tambahkan tab Asesmen pada menu Monitoring role Instruktur.",
+     "Buat logika otorisasi: level instruktur harus termasuk Instruktur Pengajar di Pengaturan Kursus, dan jenjang profil harus sesuai jenjang kursus.",
+     "Terapkan validasi akses di backend untuk endpoint data asesmen.",
+     "Sembunyikan pelatihan / kursus jika instruktur tidak memenuhi syarat.",
+     "Uji skenario: Nasional saja, Nasional+Provinsi, Kabupaten, jenjang cocok, dan jenjang tidak cocok."
+    ],
+    "Acceptance Criteria": [
+     "Tab Asesmen tampil pada Monitoring role Instruktur dengan data dan tampilan setara role Admin.",
+     "Instruktur Nasional dan Provinsi dapat melihat tab Asesmen jika keduanya di-assign sebagai Instruktur Pengajar pada kursus.",
+     "Instruktur yang levelnya tidak di-assign pada Pengaturan Kursus dapat melihat tab Asesmen tetapi list pelatihan nya tidak di munculkan atau ditampilkan artinya kosong.",
+     "Instruktur yang jenjangnya tidak sesuai dengan jenjang kursus (mis. kursus DASMEN/SD) dapat melihat tab Asesmen tetapi list pelatihan tidak dimunculkan atau ditampilkan artinya kosong.",
+     "Akses langsung ke URL/endpoint oleh instruktur yang tidak berhak ditolak.",
+     "Tampilan tab Asesmen role Admin tidak terpengaruh."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-017",
+ "id": {}
+}

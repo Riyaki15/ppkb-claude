@@ -1,0 +1,66 @@
+{
+ "format": 1,
+ "test": "0010",
+ "tanggal": "2026-12-17",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00163P",
+ "tiket": {
+  "00163P": {
+   "asal": "salinan",
+   "disalin": "2026-12-17",
+   "sumber": "web",
+   "hash": "2ee868175f5a",
+   "sections": {
+    "Role User": [
+     "Instruktur (level Nasional, Provinsi, Kabupaten)",
+     "Admin (sebagai acuan tampilan dan fungsi)"
+    ],
+    "User Stories": [
+     "Sebagai instruktur, saya ingin melihat tab Pengawasan di menu Monitoring agar saya bisa melakukan pengawasan pada kursus/pelatihan yang sesuai dengan level dan jenjang saya."
+    ],
+    "Goal / Expected Result": [
+     "Menu Monitoring pada role Instruktur memiliki tab **Pengawasan** dengan tampilan dan fungsi yang sama seperti di role Admin.",
+     "Tab Pengawasan tampil, kemudian untuk list pelatihan tampil untuk instruktur yang memenuhi kedua syarat visibilitas (lihat Constraint)."
+    ],
+    "URL": [
+     "https://ppkb-pai.internal.impstudio.id/instruktur/monitoring/"
+    ],
+    "Fields": [
+     "Field, kolom, dan filter mengikuti tab Pengawasan pada role Admin (tidak ada field baru)."
+    ],
+    "Flow": [
+     "Instruktur login dan membuka menu Monitoring.",
+     "Sistem mengecek level instruktur (Nasional/Provinsi/Kabupaten) terhadap daftar Instruktur Pengajar pada Pengaturan Kursus.",
+     "Sistem mengecek jenjang pada profil instruktur terhadap jenjang pada Pengaturan Kursus/Pelatihan.",
+     "Jika kedua syarat terpenuhi, tab Pengawasan ditampilkan. Jika salah satu tidak terpenuhi, tab ditampilkan tetapi list pelatihan tidak ditampilkan.",
+     "Instruktur membuka tab Pengawasan dan menggunakan fungsinya seperti pada role Admin."
+    ],
+    "Constraint": [
+     "Tab Pengawasan tampil hanya jika **kedua** syarat terpenuhi (AND):",
+     "Level instruktur (Nasional/Provinsi/Kabupaten) termasuk dalam Instruktur Pengajar yang di-assign pada Pengaturan Kursus.",
+     "Jenjang pada profil instruktur sesuai dengan jenjang yang diatur pada Pengaturan Kursus/Pelatihan.",
+     "Pengecekan harus juga dilakukan di sisi backend (akses langsung ke URL/endpoint tab Pengawasan oleh instruktur yang tidak memenuhi syarat harus ditolak).",
+     "Tampilan dan fungsi tab sama dengan role Admin. Sebaiknya komponen yang ada dipakai ulang."
+    ],
+    "To Do": [
+     "Pelajari implementasi tab Pengawasan pada role Admin, lalu reuse komponen/logikanya.",
+     "Buat logika pengecekan syarat visibilitas (level instruktur dan jenjang) terhadap Pengaturan Kursus/Pelatihan.",
+     "Tambahkan tab Pengawasan pada menu Monitoring role Instruktur, dengan kondisi tampil sesuai syarat.",
+     "Tambahkan otorisasi backend untuk endpoint tab Pengawasan pada role Instruktur.",
+     "Uji berbagai kombinasi level dan jenjang instruktur."
+    ],
+    "Acceptance Criteria": [
+     "Tab Pengawasan tampil pada Monitoring instruktur jika level termasuk Instruktur Pengajar di Pengaturan Kursus **dan** jenjang profil sesuai dengan Pengaturan Kursus/Pelatihan.",
+     "Tab tampil tetapi list pelatihan tidak tampil jika level tidak termasuk Instruktur Pengajar.",
+     "Tab tampil tetapi list pelatihan tidak tampil jika jenjang tidak sesuai.",
+     "Tampilan dan fungsi tab sama dengan role Admin.",
+     "Akses langsung ke tab oleh instruktur yang tidak memenuhi syarat ditolak."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-018",
+ "id": {}
+}

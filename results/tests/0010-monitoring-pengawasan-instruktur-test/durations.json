@@ -1,0 +1,174 @@
+{
+  "stats": {
+    "startTime": "2026-12-17T05:01:37.553Z",
+    "duration": 34825.447,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": {
+    "TC01-P": {
+      "status": "passed",
+      "duration": 1101,
+      "title": "TC01-P Instruktur melihat dan membuka tab Pengawasan",
+      "retries": 0
+    },
+    "TC02-P": {
+      "status": "passed",
+      "duration": 643,
+      "title": "TC02-P Dropdown Pelatihan hanya memuat kursus yang cocok untuk I-1",
+      "retries": 0
+    },
+    "TC07-P": {
+      "status": "passed",
+      "duration": 1011,
+      "title": "TC07-P Memilih pelatihan menampilkan tabel pengawasan peserta",
+      "retries": 0
+    },
+    "TC08-P": {
+      "status": "passed",
+      "duration": 1832,
+      "title": "TC08-P Data dan filter K-1 sama dengan tab Pengawasan Admin",
+      "retries": 0
+    },
+    "TC09-P": {
+      "status": "passed",
+      "duration": 1018,
+      "title": "TC09-P Pencarian peserta menyaring baris",
+      "retries": 0
+    },
+    "TC10-P": {
+      "status": "passed",
+      "duration": 1911,
+      "title": "TC10-P Lihat Aktivitas membuka rincian aktivitas peserta",
+      "retries": 0
+    },
+    "TC03-P": {
+      "status": "passed",
+      "duration": 799,
+      "title": "TC03-P Dropdown Pelatihan memuat kursus dengan Provinsi dan jenjang SD",
+      "retries": 0
+    },
+    "TC04-P": {
+      "status": "passed",
+      "duration": 814,
+      "title": "TC04-P Dropdown Pelatihan memuat kursus dengan Kabupaten dan jenjang SD",
+      "retries": 0
+    },
+    "TC05-P": {
+      "status": "passed",
+      "duration": 802,
+      "title": "TC05-P Dropdown Pelatihan menyaring jenjang SMP",
+      "retries": 0
+    },
+    "TC06-P": {
+      "status": "passed",
+      "duration": 792,
+      "title": "TC06-P Dropdown Pelatihan menyaring jenjang TK-PAUD",
+      "retries": 0
+    },
+    "TC11-N": {
+      "status": "passed",
+      "duration": 958,
+      "title": "TC11-N Instruktur tanpa Tingkat melihat tab tetapi tanpa pelatihan",
+      "retries": 0
+    },
+    "TC15-N": {
+      "status": "passed",
+      "duration": 313,
+      "title": "TC15-N Instruktur tanpa Tingkat membuka K-1 lewat URL ditolak",
+      "retries": 0
+    },
+    "TC12-N": {
+      "status": "passed",
+      "duration": 321,
+      "title": "TC12-N Tingkat tidak termasuk Instruktur Pengajar: K-2 lewat URL ditolak",
+      "retries": 0
+    },
+    "TC14-N": {
+      "status": "passed",
+      "duration": 360,
+      "title": "TC14-N Kursus tanpa Instruktur Pengajar (K-4) lewat URL ditolak",
+      "retries": 0
+    },
+    "TC18-N": {
+      "status": "passed",
+      "duration": 336,
+      "title": "TC18-N Instruktur membuka tab Pengawasan versi Admin ditolak",
+      "retries": 0
+    },
+    "TC19-N": {
+      "status": "passed",
+      "duration": 1415,
+      "title": "TC19-N Endpoint Lihat Aktivitas ditolak untuk instruktur tidak berhak",
+      "retries": 0
+    },
+    "TC20-N": {
+      "status": "passed",
+      "duration": 1042,
+      "title": "TC20-N Payload SQL injection pada course_id tidak menembus filter akses",
+      "retries": 0
+    },
+    "TC21-N": {
+      "status": "passed",
+      "duration": 919,
+      "title": "TC21-N Payload XSS pada kolom Cari peserta tidak dieksekusi",
+      "retries": 0
+    },
+    "TC13-N": {
+      "status": "passed",
+      "duration": 366,
+      "title": "TC13-N Jenjang tidak sesuai: K-1 lewat URL ditolak",
+      "retries": 0
+    },
+    "TC16-N": {
+      "status": "passed",
+      "duration": 320,
+      "title": "TC16-N Peserta membuka Monitoring Instruktur ditolak",
+      "retries": 0
+    },
+    "TC17-N": {
+      "status": "passed",
+      "duration": 1158,
+      "title": "TC17-N Pengguna anonim diarahkan ke halaman login",
+      "retries": 0
+    },
+    "TC22-E": {
+      "status": "passed",
+      "duration": 2030,
+      "title": "TC22-E Kursus jenjang Semua tampil untuk SD dan SMP, tidak untuk Kabupaten",
+      "retries": 0
+    },
+    "TC23-E": {
+      "status": "passed",
+      "duration": 2150,
+      "title": "TC23-E Kursus multi-jenjang tampil untuk SD dan SMP, tidak untuk TK-PAUD",
+      "retries": 0
+    },
+    "TC24-E": {
+      "status": "passed",
+      "duration": 437,
+      "title": "TC24-E course_id tidak valid tidak menampilkan data dan bukan 500",
+      "retries": 0
+    },
+    "TC27-E": {
+      "status": "passed",
+      "duration": 877,
+      "title": "TC27-E Pencarian tanpa hasil menampilkan pesan data kosong",
+      "retries": 0
+    },
+    "TC25-E": {
+      "status": "passed",
+      "duration": 4531,
+      "title": "TC25-E Mapping kursus berubah: I-1 kehilangan akses K-1 lalu pulih",
+      "retries": 0
+    },
+    "TC26-E": {
+      "status": "passed",
+      "duration": 1250,
+      "title": "TC26-E Admin tetap melihat semua pelatihan di tab Pengawasan",
+      "retries": 0
+    }
+  }
+}

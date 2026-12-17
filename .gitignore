@@ -67,3 +67,6 @@ results/*/*/*.bak
 
 # Browser profile & sesi login ad-hoc (cookie — JANGAN di-commit)
 playwright/.auth/
+
+# Output probe sementara
+.tmp-probe/

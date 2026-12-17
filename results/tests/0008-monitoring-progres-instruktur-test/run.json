@@ -1,0 +1,1500 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\node_modules\\.pnpm\\@playwright+test@1.65.2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/0008-monitoring-progres-instruktur-test.spec.ts",
+      "--project=chromium",
+      "--reporter=list,json"
+    ],
+    "configFile": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\playwright.config.ts",
+    "rootDir": "D:/Rizky/Folder Project/PPKB-PAI/ppkb-claude/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Rizky/Folder Project/PPKB-PAI/ppkb-claude/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/Rizky/Folder Project/PPKB-PAI/ppkb-claude/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\e2e",
+        "snapshotDir": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://ppkb-pai.internal.impstudio.id/",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "on",
+          "actionTimeout": 15000,
+          "navigationTimeout": 15000,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "ignoreHTTPSErrors": true,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "0008-monitoring-progres-instruktur-test.spec.ts",
+      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "0008 Monitoring Progres Belajar — filter mapping Instruktur",
+          "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+          "line": 38,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "Positive — visibilitas kursus sesuai mapping",
+              "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+              "line": 48,
+              "column": 8,
+              "specs": [],
+              "suites": [
+                {
+                  "title": "Instruktur I-1 (Nasional, SD)",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 49,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC01-P Instruktur Nasional jenjang SD melihat kursus yang menugaskannya",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 763,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Monitoring → Progres Belajar sebagai I-1 (Nasional, SD) dan baca dropdown Kursus",
+                                  "duration": 352
+                                },
+                                {
+                                  "title": "K-1 (DASMEN + SD, pengajar Nasional + Provinsi) ada di dropdown Kursus",
+                                  "duration": 2
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:27.482Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-e7b47-t-kursus-yang-menugaskannya-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-3da4f75d3ee84a6955c6",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 51,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC04-P Instruktur membuka detail progres belajar kursus sesuai mapping",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 963,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Monitoring → Progres Belajar sebagai I-1 dan pilih kursus K-1",
+                                  "duration": 447
+                                },
+                                {
+                                  "title": "Baca tabel peserta",
+                                  "duration": 78
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:32.535Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-47b72-lajar-kursus-sesuai-mapping-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-a0c36c96681931a2d558",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 54,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC05-P Daftar kursus Instruktur hanya berisi kursus yang sesuai mapping",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 772,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Baca seluruh opsi dropdown Kursus sebagai I-1",
+                                  "duration": 294
+                                },
+                                {
+                                  "title": "Daftar memuat K-1, K-5, K-6 dan tidak memuat K-2, K-3, K-4",
+                                  "duration": 3
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:33.506Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-f1b02--kursus-yang-sesuai-mapping-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-cbf34021b2d8a55d837c",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 57,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-2 (Provinsi, SD)",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 62,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC02-P Instruktur Provinsi jenjang SD melihat kursus yang sama",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 662,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Monitoring → Progres Belajar sebagai I-2 (Provinsi, SD)",
+                                  "duration": 326
+                                },
+                                {
+                                  "title": "K-1 ada di dropdown Kursus",
+                                  "duration": 1
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:34.286Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-ee911-SD-melihat-kursus-yang-sama-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-a58e9bdb5f5a7ab8f2f9",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 64,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-3 (Kabupaten, SD)",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 69,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC03-P Instruktur Kabupaten jenjang SD melihat kursus bertingkat Kabupaten",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 756,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Monitoring → Progres Belajar sebagai I-3 (Kabupaten, SD)",
+                                  "duration": 391
+                                },
+                                {
+                                  "title": "K-2 (pengajar mencakup Kabupaten) ada di dropdown Kursus",
+                                  "duration": 1
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:34.956Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-a7979-kursus-bertingkat-Kabupaten-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-bb223a2f52493f5a97fc",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 71,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Regresi Admin",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 76,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC06-P Admin tetap melihat progres belajar semua kursus",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 748,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Monitoring → Progres Belajar sebagai Admin",
+                                  "duration": 374
+                                },
+                                {
+                                  "title": "Admin melihat K-1 s.d. K-5 (tidak dibatasi mapping instruktur)",
+                                  "duration": 2
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:35.722Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-3a5d6-rogres-belajar-semua-kursus-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-f56e0c53bccb20685875",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 78,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Regresi Fasilitator",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 83,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC07-P Fasilitator tetap melihat progres belajar kursusnya",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 864,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Monitoring → Progres Belajar sebagai Fasilitator",
+                                  "duration": 310
+                                },
+                                {
+                                  "title": "Pilih satu kursus Fasilitator dan baca tabel progres",
+                                  "duration": 246
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:36.478Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-118eb-t-progres-belajar-kursusnya-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-8cc97e7eb38f01cd191b",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 85,
+                      "column": 7
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Negative — akses di luar mapping",
+              "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+              "line": 91,
+              "column": 8,
+              "specs": [],
+              "suites": [
+                {
+                  "title": "Instruktur I-1 (Nasional, SD)",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 92,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC08-N Instruktur Pusat tidak melihat kursus yang hanya menunjuk tingkat lain",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 727,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T04:19:37.350Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-5bb52-hanya-menunjuk-tingkat-lain-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-0a9c17306bbe216efc2e",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 94,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC11-N Kursus tanpa Instruktur Pengajar tidak tampil",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 610,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T04:19:38.085Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-efe9b-uktur-Pengajar-tidak-tampil-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-b0f66b29bddd1ca90230",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 97,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC13-N Instruktur membuka progres kursus di luar mapping lewat URL",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 399,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T04:19:38.703Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-03919-s-di-luar-mapping-lewat-URL-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-192878140cc8cde28be9",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 100,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC14-N Instruktur membuka detail Materi kursus di luar mapping lewat URL",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 362,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 membuka course_id K-2 + bundle_id lewat URL langsung",
+                                  "duration": 181
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:39.110Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-ffa3d-s-di-luar-mapping-lewat-URL-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-45459f58bc12f8c08b18",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 103,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC15-N Request data progres belajar kursus di luar mapping ditolak",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 472,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Kontrol: I-1 boleh mengekspor progres kursus yang sesuai mapping (K-1)",
+                                  "duration": 245
+                                },
+                                {
+                                  "title": "Ekspor progres K-2 (di luar mapping) ditolak tanpa data",
+                                  "duration": 48
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:39.480Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-1f13c-sus-di-luar-mapping-ditolak-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-f53b8fe5b44631332c89",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 106,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC17-N Payload SQL injection dan XSS di parameter URL tidak membocorkan data",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 927,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "SQLi di course_id",
+                                  "duration": 170
+                                },
+                                {
+                                  "title": "XSS di course_id",
+                                  "duration": 79
+                                },
+                                {
+                                  "title": "SQLi di bundle_id",
+                                  "duration": 401
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:39.960Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-4a1a7--URL-tidak-membocorkan-data-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-7dc731fb84946522b435",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 109,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-3 (Kabupaten, SD)",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 114,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC09-N Instruktur Kabupaten tidak melihat kursus bertingkat Nasional dan Provinsi",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 648,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T04:19:40.894Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-4d951-ngkat-Nasional-dan-Provinsi-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-60bc56a5f5e9eca8ea9f",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 116,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-4 (Nasional, SMP)",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 121,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC10-N Instruktur berjenjang lain tidak melihat kursus DASMEN-SD",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 691,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T04:19:41.550Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-79d98-ak-melihat-kursus-DASMEN-SD-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-d6a9e625a97d5a0b7a54",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 123,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-5 (tanpa Tingkat)",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 128,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC12-N Instruktur tanpa Tingkat Instruktur tidak melihat kursus bermapping",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 710,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T04:19:42.249Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-351b8-k-melihat-kursus-bermapping-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-e5002007fd05a2c1794d",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 130,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Peserta",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 135,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC16-N Peserta tidak bisa membuka Monitoring Instruktur",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 316,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T04:19:42.967Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-1bdff-mbuka-Monitoring-Instruktur-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-2479c6d9b357ba1dd485",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 137,
+                      "column": 7
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Edge Case — batas mapping dan perubahan data",
+              "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+              "line": 143,
+              "column": 8,
+              "specs": [],
+              "suites": [
+                {
+                  "title": "Instruktur I-1 (Nasional, SD)",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 144,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC18-E Kursus berkelompok jenjang Semua terlihat oleh instruktur semua jenjang bertingkat sama",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1891,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 (Nasional, SD) melihat K-6 (Kelompok Jenjang Semua)",
+                                  "duration": 338
+                                },
+                                {
+                                  "title": "I-4 (Nasional, SMP) melihat K-6",
+                                  "duration": 616
+                                },
+                                {
+                                  "title": "I-3 (Kabupaten, SD) tidak melihat K-6 (tingkat tidak cocok)",
+                                  "duration": 698
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:43.292Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-8b0fc-mua-jenjang-bertingkat-sama-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-2e64d4d0bf4211dde8eb",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 146,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC19-E Kursus multi-jenjang terlihat oleh kedua jenjang, tidak oleh jenjang lain",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1733,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 (SD) melihat K-5 (SD + SMP)",
+                                  "duration": 308
+                                },
+                                {
+                                  "title": "I-4 (SMP) melihat K-5",
+                                  "duration": 601
+                                },
+                                {
+                                  "title": "I-6 (TK-PAUD) tidak melihat K-5",
+                                  "duration": 589
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:45.194Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-ede34-ang-tidak-oleh-jenjang-lain-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-4d1d5e9877e942af181f",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 149,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC22-E course_id yang tidak ada atau berformat salah",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 435,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "course_id=00000000-0000-0000-0000-000000000000",
+                                  "duration": 174
+                                },
+                                {
+                                  "title": "course_id=abc",
+                                  "duration": 78
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:46.937Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-11a44-ak-ada-atau-berformat-salah-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-21810b57e268729c80e2",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 152,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC23-E course_id diizinkan digabung bundle_id kursus lain",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 959,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Baseline: peserta K-1 yang dilihat I-1",
+                                  "duration": 459
+                                },
+                                {
+                                  "title": "I-1 membuka course_id K-1 dengan bundle_id asing",
+                                  "duration": 296
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:47.379Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-b6328-abung-bundle-id-kursus-lain-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-a2894e0789e1d105c700",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 155,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Admin mengubah data mapping",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 160,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC20-E Mapping berubah di Pengaturan Kursus, akses Instruktur ikut berubah",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 270000,
+                          "annotations": [
+                            {
+                              "type": "slow",
+                              "location": {
+                                "file": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\support\\flows\\monitoring-instruktur.flows.ts",
+                                "line": 460,
+                                "column": 8
+                              }
+                            }
+                          ],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 4791,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Admin: hapus Nasional, tambah Kabupaten pada K-1 (Provinsi tetap)",
+                                  "duration": 1398
+                                },
+                                {
+                                  "title": "I-1 (Nasional, SD) tidak lagi melihat K-1",
+                                  "duration": 675
+                                },
+                                {
+                                  "title": "I-3 (Kabupaten, SD) kini melihat K-1",
+                                  "duration": 733
+                                },
+                                {
+                                  "title": "Admin: kembalikan K-1 ke Nasional + Provinsi",
+                                  "duration": 1070
+                                },
+                                {
+                                  "title": "I-1 melihat K-1 lagi setelah dikembalikan",
+                                  "duration": 684
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:48.349Z",
+                              "annotations": [
+                                {
+                                  "type": "slow",
+                                  "location": {
+                                    "file": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\support\\flows\\monitoring-instruktur.flows.ts",
+                                    "line": 460,
+                                    "column": 8
+                                  }
+                                }
+                              ],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-907a5-ses-Instruktur-ikut-berubah-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-4d946c19a64056b998a9",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 162,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC21-E Jenjang Mengajar berubah di Pengguna, akses Instruktur ikut berubah",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 270000,
+                          "annotations": [
+                            {
+                              "type": "slow",
+                              "location": {
+                                "file": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\support\\flows\\monitoring-instruktur.flows.ts",
+                                "line": 492,
+                                "column": 8
+                              }
+                            }
+                          ],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 3304,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Admin: buka Edit Pengguna I-1 dan ubah Jenjang Mengajar ke SMP",
+                                  "duration": 1173
+                                },
+                                {
+                                  "title": "I-1 tidak melihat K-1 (SD) tetapi melihat K-3 (SMP)",
+                                  "duration": 736
+                                },
+                                {
+                                  "title": "Admin: kembalikan Jenjang Mengajar I-1 ke SD",
+                                  "duration": 506
+                                },
+                                {
+                                  "title": "I-1 melihat K-1 lagi setelah dikembalikan",
+                                  "duration": 650
+                                }
+                              ],
+                              "startTime": "2026-12-17T04:19:53.150Z",
+                              "annotations": [
+                                {
+                                  "type": "slow",
+                                  "location": {
+                                    "file": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\support\\flows\\monitoring-instruktur.flows.ts",
+                                    "line": 492,
+                                    "column": 8
+                                  }
+                                }
+                              ],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-26f16-ses-Instruktur-ikut-berubah-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-ad44c59cb1cad8ede18c",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 165,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-5 (tanpa Tingkat)",
+                  "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                  "line": 170,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC24-E Instruktur tanpa kursus yang sesuai mapping melihat keadaan kosong",
+                      "ok": true,
+                      "tags": [
+                        "p3"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 635,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T04:19:56.462Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0008-monitoring-progres-in-ae039-ping-melihat-keadaan-kosong-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "e6f1c8a81cf1f992acc2-5181f947845f98881040",
+                      "file": "0008-monitoring-progres-instruktur-test.spec.ts",
+                      "line": 172,
+                      "column": 7
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T04:19:26.893Z",
+    "duration": 30345.51,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -10,6 +10,7 @@ export class UserEditFormPage {
   readonly phoneInput: Locator;
   readonly tingkatSelect: Locator;
   readonly tingkatLabel: Locator;
+  readonly jenjangSelect: Locator;
   readonly submitButton: Locator;
 
   constructor(page: Page) {
@@ -18,7 +19,17 @@ export class UserEditFormPage {
     this.phoneInput = page.getByTestId("user-profile-edit-input-phone");
     this.tingkatSelect = page.getByTestId("user-profile-edit-input-tingkat_instruktur");
     this.tingkatLabel = page.locator("label[for='id_tingkat_instruktur']");
+    this.jenjangSelect = page.getByTestId("user-profile-edit-input-jenjang_mengajar");
     this.submitButton = page.getByTestId("user-profile-edit-btn-submit");
+  }
+
+  // Jenjang Mengajar of an instruktur (option labels: SD, SMP, SMA, SMK, DIKSUS, SLB, TK-PAUD).
+  async currentJenjangLabel(): Promise<string> {
+    return (await this.jenjangSelect.locator("option:checked").innerText()).trim();
+  }
+
+  async selectJenjang(label: string) {
+    await this.jenjangSelect.selectOption({ label });
   }
 
   async visit(editUrl: string) {

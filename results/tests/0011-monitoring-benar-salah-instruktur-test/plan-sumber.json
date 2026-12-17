@@ -1,0 +1,58 @@
+{
+ "format": 1,
+ "test": "0011",
+ "tanggal": "2026-12-17",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00163U",
+ "tiket": {
+  "00163U": {
+   "asal": "salinan",
+   "disalin": "2026-12-17",
+   "sumber": "web",
+   "hash": "aa62a1a46a3b",
+   "sections": {
+    "User Story": [
+     "Sebagai **Instruktur**, saya ingin tab Benar/Salah pada menu Monitoring hanya menampilkan kursus yang menugaskan saya sebagai instruktur pengajar (sesuai tingkat dan jenjang), agar saya hanya mengakses data tab menu benar/salah yang relevan dan akses data tetap aman."
+    ],
+    "Role User": [
+     "Instruktur Nasional",
+     "Instruktur Provinsi",
+     "Instruktur Kabupaten/Kota"
+    ],
+    "Link Halaman": [
+     "Monitoring → tab menu Benar/Salah (daftar kursus dan detail progres belajar)",
+     "Pengaturan Kursus (sumber mapping instruktur pengajar, kelompok jenjang, dan jenjang)",
+     "Pengguna (sumber data tingkat instruktur dan jenjang)"
+    ],
+    "Current Condition": [
+     "Pada Monitoring → tab menu Benar/Salah, role instruktur belum dibatasi berdasarkan penugasan sebagai instruktur pengajar di Pengaturan Kursus. Kursus yang tidak terkait dengan instruktur tersebut tidak tampil di daftar maupun detail tab menu benar/salah."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/d8749308-1f07-41e1-adb6-8bf162124903.png)"
+    ],
+    "Goal / Expected Result": [
+     "Pada Monitoring → tab Benar/Salah, role instruktur hanya melihat kursus yang menugaskannya sebagai instruktur pengajar di Pengaturan Kursus.",
+     "Mapping instruktur pengajar mengacu pada data menu Pengguna: Instruktur Nasional, Instruktur Provinsi, dan Instruktur Kabupaten/Kota.",
+     "Akses juga dicocokkan dengan jenjang instruktur di menu Pengguna. Instruktur dapat melihat tab Benar/Salah hanya jika **tingkat instruktur** dan **jenjangnya** sama dengan yang ditetapkan di Pengaturan Kursus.",
+     "Contoh: kursus dengan kelompok jenjang DASMEN, jenjang SD, dan instruktur pengajar Instruktur Nasional serta Instruktur Provinsi:",
+     "Instruktur Nasional dan Instruktur Provinsi dengan jenjang SD dapat melihat kursus tersebut.",
+     "Instruktur dengan jenjang lain, atau yang tidak di-assign, tidak dapat melihatnya.",
+     "Kursus yang tidak sesuai mapping tidak tampil di daftar maupun detail benar/salah.",
+     "Akses langsung lewat URL atau API untuk kursus yang tidak sesuai mapping ditolak (misalnya 403/404)."
+    ],
+    "To Do": [
+     "Analisis relasi data Pengaturan Kursus (instruktur pengajar, kelompok jenjang, jenjang) dengan data Pengguna (tingkat instruktur dan jenjang).",
+     "Tambahkan filter di query daftar kursus tab Benar/Salah untuk role instruktur: tingkat instruktur ∈ instruktur pengajar kursus DAN jenjang instruktur = jenjang kursus.",
+     "Terapkan filter yang sama pada endpoint detail progres belajar Benar/Salah.",
+     "Tambahkan validasi otorisasi di sisi backend/API agar akses langsung via URL atau API ke kursus yang tidak sesuai mapping ditolak.",
+     "Pastikan role selain instruktur (misalnya admin) tidak terdampak.",
+     "Uji skenario: tingkat sama + jenjang sama (tampil), tingkat tidak sama, jenjang berbeda, tidak di-assign, akses via URL/API langsung."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-018",
+ "id": {}
+}

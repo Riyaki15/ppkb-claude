@@ -1,0 +1,1925 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\node_modules\\.pnpm\\@playwright+test@1.65.2\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/0009-monitoring-asesmen-instruktur-test.spec.ts",
+      "--project=chromium",
+      "--reporter=json"
+    ],
+    "configFile": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\playwright.config.ts",
+    "rootDir": "D:/Rizky/Folder Project/PPKB-PAI/ppkb-claude/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Rizky/Folder Project/PPKB-PAI/ppkb-claude/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/Rizky/Folder Project/PPKB-PAI/ppkb-claude/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\e2e",
+        "snapshotDir": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://ppkb-pai.internal.impstudio.id/",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "on",
+          "actionTimeout": 15000,
+          "navigationTimeout": 15000,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "ignoreHTTPSErrors": true,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "0009 Monitoring Asesmen — akses Instruktur berdasarkan level & jenjang",
+          "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "Positive — tab Asesmen dan data sesuai mapping",
+              "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+              "line": 21,
+              "column": 8,
+              "specs": [],
+              "suites": [
+                {
+                  "title": "Instruktur I-1 (Pusat, SD)",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 22,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC01-P Tab Asesmen terlihat dan dapat dibuka",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 975,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Monitoring Instruktur lalu klik tab Asesmen",
+                                  "duration": 604
+                                },
+                                {
+                                  "title": "Dropdown Pelatihan, Kuis, kolom cari, dan Export Excel tersedia",
+                                  "duration": 79
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:22.233Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-feb1b-n-terlihat-dan-dapat-dibuka-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-bb62a43a9095fa9c6403",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 24,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC02-P I-1 melihat data asesmen Q-1 (Pusat + Wilayah, DASMEN SD)",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1256,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka tab Asesmen sebagai I-1 (Pusat, SD) dan pastikan Q-1 ada di dropdown Pelatihan",
+                                  "duration": 391
+                                },
+                                {
+                                  "title": "Pilih Q-1 lewat dropdown Pelatihan",
+                                  "duration": 434
+                                },
+                                {
+                                  "title": "Kuis tersedia dan tabel asesmen tampil dengan 9 kolom",
+                                  "duration": 123
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:26.049Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-33275--1-Pusat-Wilayah-DASMEN-SD--chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-f25086590aad03248519",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 27,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC05-P Pretest (Pusat, Semua) terlihat oleh I-1, I-4, dan I-6",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 3356,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 (Pusat, SD): Pretest ada di dropdown dan tabel tampil",
+                                  "duration": 1119
+                                },
+                                {
+                                  "title": "I-4 (Pusat, SMP): Pretest ada di dropdown dan tabel tampil",
+                                  "duration": 1050
+                                },
+                                {
+                                  "title": "I-6 (Pusat, TK-PAUD): Pretest ada di dropdown dan tabel tampil",
+                                  "duration": 983
+                                },
+                                {
+                                  "title": "Jumlah peserta sama di ketiga akun",
+                                  "duration": 1
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:27.315Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-ff5a2-rlihat-oleh-I-1-I-4-dan-I-6-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-e023a974eabb996c8632",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 30,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC06-P Tabel Asesmen Instruktur sama dengan tabel Asesmen Admin",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 2831,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Instruktur I-1: catat kolom, kartu statistik, jumlah baris, 3 baris pertama",
+                                  "duration": 610
+                                },
+                                {
+                                  "title": "Admin: catat hal yang sama untuk kuis yang sama",
+                                  "duration": 1032
+                                },
+                                {
+                                  "title": "Bandingkan hasil",
+                                  "duration": 2
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:30.681Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-73200--dengan-tabel-Asesmen-Admin-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-2ad8dc6d56e5fa9b8d46",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 33,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC07-P Pilih kuis dan cari peserta",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1499,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Pretest dan pastikan kuis tersedia dan terpilih",
+                                  "duration": 531
+                                },
+                                {
+                                  "title": "Cari nama peserta baris pertama",
+                                  "duration": 318
+                                },
+                                {
+                                  "title": "Kosongkan kata kunci dan cari lagi: jumlah baris kembali semula",
+                                  "duration": 332
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:33.526Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-04860-Pilih-kuis-dan-cari-peserta-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-0bf68ea40287e9a8e8b7",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 36,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC08-P Export Excel pelatihan yang sesuai berhasil",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1383,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka Pretest dan baca tautan Export Excel",
+                                  "duration": 533
+                                },
+                                {
+                                  "title": "Ekspor berhasil: 200, spreadsheet, memuat peserta",
+                                  "duration": 391
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:35.034Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-e5165-atihan-yang-sesuai-berhasil-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-39f2ea938cdb32cf57ec",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 39,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-2 (Wilayah, SD)",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 44,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC03-P I-2 melihat data asesmen Q-1",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1871,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka tab Asesmen sebagai I-2 (Wilayah, SD) dan pilih Q-1",
+                                  "duration": 714
+                                },
+                                {
+                                  "title": "Tabel asesmen tampil dengan 9 kolom",
+                                  "duration": 58
+                                },
+                                {
+                                  "title": "Jumlah baris sama dengan yang dilihat I-1 pada Q-1",
+                                  "duration": 774
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:36.427Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-19588--2-melihat-data-asesmen-Q-1-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-13678710f2abd5aaf834",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 46,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-3 (Kabupaten, SD)",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 51,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC04-P I-3 melihat data asesmen Q-2 (Wilayah + Kabupaten)",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1119,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Buka tab Asesmen sebagai I-3 (Kabupaten, SD) dan pilih Q-2",
+                                  "duration": 735
+                                },
+                                {
+                                  "title": "Tabel asesmen peserta Q-2 tampil dengan kolom lengkap",
+                                  "duration": 44
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:38.310Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-00b0f-smen-Q-2-Wilayah-Kabupaten--chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-5741ee11f2e9574824d5",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 53,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Regresi Admin",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 58,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC09-P Admin masih melihat seluruh pelatihan dan data pada tab Asesmen",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1243,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Admin membuka tab Asesmen dan membaca dropdown Pelatihan",
+                                  "duration": 420
+                                },
+                                {
+                                  "title": "Pilih Pretest: tabel tampil dengan kolom yang sama",
+                                  "duration": 350
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:39.438Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-4f0fa-n-dan-data-pada-tab-Asesmen-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-9c7600fbb37bffd4d2bb",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 60,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Regresi Fasilitator",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 65,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC10-P Fasilitator masih membuka tab Asesmen dan melihat pelatihannya",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 760,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Fasilitator membuka tab Asesmen dan membaca dropdown Pelatihan",
+                                  "duration": 354
+                                },
+                                {
+                                  "title": "Pilih satu pelatihan dan baca halaman",
+                                  "duration": 143
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:40.691Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-290cc-en-dan-melihat-pelatihannya-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-99c78c892566936f2ed1",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 67,
+                      "column": 7
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Negative — akses di luar mapping",
+              "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+              "line": 73,
+              "column": 8,
+              "specs": [],
+              "suites": [
+                {
+                  "title": "Instruktur I-1 (Pusat, SD)",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 74,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC14-N I-1 tidak melihat Q-3 (Pusat, DASMEN SMA dan SMK)",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 663,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T05:32:41.458Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-8cc85-3-Pusat-DASMEN-SMA-dan-SMK--chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-860415c31cdffdf893f7",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 76,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC15-N Q-4 tanpa mapping tidak terlihat oleh instruktur mana pun",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 2615,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 tidak melihat Q-4",
+                                  "duration": 562
+                                },
+                                {
+                                  "title": "I-2 tidak melihat Q-4",
+                                  "duration": 565
+                                },
+                                {
+                                  "title": "I-3 tidak melihat Q-4",
+                                  "duration": 566
+                                },
+                                {
+                                  "title": "Kontrol: Admin masih melihat Q-4",
+                                  "duration": 719
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:42.130Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-f3086-at-oleh-instruktur-mana-pun-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-f5933df4218e86ed2604",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 79,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC22-N SQL injection dan XSS pada course_id, quiz_id, dan kolom cari ditolak",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1342,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "SQLi di course_id",
+                                  "duration": 169
+                                },
+                                {
+                                  "title": "XSS di course_id",
+                                  "duration": 94
+                                },
+                                {
+                                  "title": "SQLi di quiz_id",
+                                  "duration": 113
+                                },
+                                {
+                                  "title": "XSS di kolom cari ditampilkan sebagai teks, tidak dieksekusi",
+                                  "duration": 742
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:44.756Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-5a714-z-id-dan-kolom-cari-ditolak-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-7944d24a235ebedeb615",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 82,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC23-N course_id berhak digabung quiz_id kursus lain tidak membocorkan data",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 2528,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Baseline: peserta Pretest dengan kuis sendiri",
+                                  "duration": 477
+                                },
+                                {
+                                  "title": "Halaman: course_id Pretest + quiz_id Q-3 tidak membocorkan peserta Q-3",
+                                  "duration": 149
+                                },
+                                {
+                                  "title": "Ekspor: tidak memuat peserta Q-3 yang bukan peserta Pretest",
+                                  "duration": 352
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:46.107Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-d0620-lain-tidak-membocorkan-data-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-c34dc6bf5ee82dcb01f2",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 85,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC24-N Tab Asesmen Instruktur tidak menyediakan aksi ubah data",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 815,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Semua form di area utama hanya GET (tidak ada aksi ubah data)",
+                                  "duration": 53
+                                },
+                                {
+                                  "title": "Tabel tidak punya tombol, input, atau tautan aksi",
+                                  "duration": 35
+                                },
+                                {
+                                  "title": "Tidak ada tombol aksi ubah/hapus di halaman",
+                                  "duration": 15
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:48.644Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-f8c99--menyediakan-aksi-ubah-data-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-a39f38a41553676e3aa0",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 88,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-2 (Wilayah, SD)",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 93,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC12-N I-2 tidak melihat Pretest (Pusat saja)",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 621,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T05:32:49.466Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-192da-melihat-Pretest-Pusat-saja--chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-2f8895fef02a506f18db",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 95,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-3 (Kabupaten, SD)",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 100,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC11-N I-3 tidak melihat Q-1 (Pusat + Wilayah)",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 626,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T05:32:50.098Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-542cc--melihat-Q-1-Pusat-Wilayah--chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-c15976cae9e81be4b60f",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 102,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC17-N I-3 membuka URL data asesmen Q-1 secara langsung",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1817,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T05:32:50.732Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-e2c56-asesmen-Q-1-secara-langsung-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-4e6580c2a313ed0cdf3e",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 105,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC18-N I-3 memanggil endpoint Export Excel asesmen Q-1 secara langsung",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 1239,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Ekspor Q-1 oleh I-3 ditolak tanpa berkas",
+                                  "duration": 120
+                                },
+                                {
+                                  "title": "Kontrol: ekspor Q-2 (berhak) berhasil",
+                                  "duration": 140
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:52.560Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-732bc-asesmen-Q-1-secara-langsung-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-06864bf0993430a68b14",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 108,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-4 (Pusat, SMP)",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 113,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC13-N I-4 tidak melihat Q-1 (DASMEN, SD)",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 692,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T05:32:53.808Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-98fea-idak-melihat-Q-1-DASMEN-SD--chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-e890d8b8be57104e6a99",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 115,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC19-N I-4 membuka halaman dan export asesmen Q-1 secara langsung",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 458,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Halaman data Q-1 oleh I-4 (SMP) ditolak",
+                                  "duration": 179
+                                },
+                                {
+                                  "title": "Ekspor Q-1 oleh I-4 ditolak tanpa berkas",
+                                  "duration": 90
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:54.508Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-464fa-asesmen-Q-1-secara-langsung-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-48e77e79221e4cf79771",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 118,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-5 (tanpa Tingkat)",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 123,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC16-N I-5 melihat tab Asesmen tetapi tanpa pelatihan",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 722,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T05:32:54.975Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-3567f-smen-tetapi-tanpa-pelatihan-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-11b90aae1c80648d3de1",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 125,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Peserta",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 130,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC20-N Peserta membuka tab Asesmen Instruktur dan endpoint export",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 408,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Peserta membuka halaman data Pretest lewat URL",
+                                  "duration": 165
+                                },
+                                {
+                                  "title": "Peserta memanggil endpoint ekspor",
+                                  "duration": 69
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:55.704Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-e15e9-truktur-dan-endpoint-export-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-9af78c27cce6f5996fa0",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 132,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Tanpa login",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 137,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC21-N Pengguna tanpa sesi membuka tab Asesmen dan endpoint export",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 701,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Tanpa login, buka halaman data Pretest",
+                                  "duration": 325
+                                },
+                                {
+                                  "title": "Tanpa login, panggil endpoint ekspor",
+                                  "duration": 68
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:56.120Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-f275f-Asesmen-dan-endpoint-export-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-87077130af1873bf9030",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 139,
+                      "column": 7
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Edge Case — batas mapping dan perubahan data",
+              "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+              "line": 145,
+              "column": 8,
+              "specs": [],
+              "suites": [
+                {
+                  "title": "Admin mengubah data mapping",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 146,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC25-E Mapping Q-1 diubah Admin, akses I-1 dan I-3 ikut berubah",
+                      "ok": true,
+                      "tags": [
+                        "p1"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 270000,
+                          "annotations": [
+                            {
+                              "type": "slow",
+                              "location": {
+                                "file": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\support\\flows\\monitoring-asesmen-instruktur.flows.ts",
+                                "line": 685,
+                                "column": 8
+                              }
+                            }
+                          ],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 4916,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Admin: hapus Pusat, tambah Kabupaten pada Q-1 (Wilayah tetap)",
+                                  "duration": 1483
+                                },
+                                {
+                                  "title": "I-1 (Pusat, SD) tidak lagi melihat Q-1",
+                                  "duration": 660
+                                },
+                                {
+                                  "title": "I-3 (Kabupaten, SD) kini melihat Q-1",
+                                  "duration": 695
+                                },
+                                {
+                                  "title": "Admin: kembalikan Q-1 ke Pusat + Wilayah",
+                                  "duration": 1196
+                                },
+                                {
+                                  "title": "I-1 melihat Q-1 lagi setelah dikembalikan",
+                                  "duration": 636
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:32:56.830Z",
+                              "annotations": [
+                                {
+                                  "type": "slow",
+                                  "location": {
+                                    "file": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\support\\flows\\monitoring-asesmen-instruktur.flows.ts",
+                                    "line": 685,
+                                    "column": 8
+                                  }
+                                }
+                              ],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-34544-es-I-1-dan-I-3-ikut-berubah-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-cc042cd84beaa172dd17",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 148,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC26-E Jenjang Mengajar I-1 diubah Admin, akses ikut berubah",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 270000,
+                          "annotations": [
+                            {
+                              "type": "slow",
+                              "location": {
+                                "file": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\support\\flows\\monitoring-asesmen-instruktur.flows.ts",
+                                "line": 716,
+                                "column": 8
+                              }
+                            }
+                          ],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 3549,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "Admin: buka Edit Pengguna I-1 dan ubah Jenjang Mengajar ke SMP",
+                                  "duration": 1333
+                                },
+                                {
+                                  "title": "I-1 tidak melihat Q-1 (SD) tetapi tetap melihat Pretest (Semua)",
+                                  "duration": 732
+                                },
+                                {
+                                  "title": "Admin: kembalikan Jenjang Mengajar I-1 ke SD",
+                                  "duration": 553
+                                },
+                                {
+                                  "title": "I-1 melihat Q-1 lagi setelah dikembalikan",
+                                  "duration": 690
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:33:01.758Z",
+                              "annotations": [
+                                {
+                                  "type": "slow",
+                                  "location": {
+                                    "file": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\tests\\support\\flows\\monitoring-asesmen-instruktur.flows.ts",
+                                    "line": 716,
+                                    "column": 8
+                                  }
+                                }
+                              ],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-93c0c-ah-Admin-akses-ikut-berubah-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-d3d998bde00a69a53375",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 151,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-3 (Kabupaten, SD)",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 156,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC27-E I-3 tidak melihat Pretest walau kelompok jenjang Semua",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 625,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T05:33:05.316Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-43fca-alau-kelompok-jenjang-Semua-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-021827a638aae647917d",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 158,
+                      "column": 7
+                    }
+                  ]
+                },
+                {
+                  "title": "Instruktur I-1 (Pusat, SD)",
+                  "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                  "line": 163,
+                  "column": 10,
+                  "specs": [
+                    {
+                      "title": "TC28-E K-5 (SD + SMP) terlihat oleh instruktur SD dan SMP, tidak oleh TK-PAUD",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 2024,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1 (Pusat, SD) melihat K-5 (SD + SMP)",
+                                  "duration": 330
+                                },
+                                {
+                                  "title": "I-4 (Pusat, SMP) melihat K-5",
+                                  "duration": 712
+                                },
+                                {
+                                  "title": "I-6 (Pusat, TK-PAUD) tidak melihat K-5",
+                                  "duration": 746
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:33:05.950Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-2e2d4--dan-SMP-tidak-oleh-TK-PAUD-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-ac36269f2781060c77e0",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 165,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC29-E Pelatihan berhak tanpa kuis menampilkan keadaan kosong",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 672,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "startTime": "2026-12-17T05:33:07.983Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-6bf23--menampilkan-keadaan-kosong-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-8fe155137ea4fb86592c",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 168,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC30-E course_id tidak valid tidak menghasilkan error atau data",
+                      "ok": true,
+                      "tags": [
+                        "p2"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 486,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "course_id=00000000-0000-0000-0000-000000000000",
+                                  "duration": 192
+                                },
+                                {
+                                  "title": "course_id=abc",
+                                  "duration": 94
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:33:08.663Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-610ac-enghasilkan-error-atau-data-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-621929d0663bfaa4cda5",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 171,
+                      "column": 7
+                    },
+                    {
+                      "title": "TC31-E Halaman 2 Pretest sama dengan Admin",
+                      "ok": true,
+                      "tags": [
+                        "p3"
+                      ],
+                      "tests": [
+                        {
+                          "timeout": 90000,
+                          "annotations": [],
+                          "expectedStatus": "passed",
+                          "projectId": "chromium",
+                          "projectName": "chromium",
+                          "results": [
+                            {
+                              "workerIndex": 0,
+                              "parallelIndex": 0,
+                              "status": "passed",
+                              "duration": 2391,
+                              "errors": [],
+                              "stdout": [],
+                              "stderr": [],
+                              "retry": 0,
+                              "steps": [
+                                {
+                                  "title": "I-1: buka Pretest dan klik halaman 2",
+                                  "duration": 909
+                                },
+                                {
+                                  "title": "Admin: halaman 2 kuis yang sama menampilkan baris pertama yang sama",
+                                  "duration": 955
+                                },
+                                {
+                                  "title": "Tautan Selanjutnya masih tersedia",
+                                  "duration": 131
+                                }
+                              ],
+                              "startTime": "2026-12-17T05:33:09.157Z",
+                              "annotations": [],
+                              "attachments": [
+                                {
+                                  "name": "video",
+                                  "contentType": "video/webm",
+                                  "path": "D:\\Rizky\\Folder Project\\PPKB-PAI\\ppkb-claude\\test-results\\0009-monitoring-asesmen-in-52311-2-Pretest-sama-dengan-Admin-chromium\\video.webm"
+                                }
+                              ]
+                            }
+                          ],
+                          "status": "expected"
+                        }
+                      ],
+                      "id": "a329bcc332a5c038869b-a386d857258e9e772a1e",
+                      "file": "0009-monitoring-asesmen-instruktur-test.spec.ts",
+                      "line": 174,
+                      "column": 7
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-17T05:32:20.025Z",
+    "duration": 51863.621,
+    "expected": 31,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

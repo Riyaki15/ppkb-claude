@@ -1,0 +1,56 @@
+{
+ "format": 1,
+ "test": "0008",
+ "tanggal": "2026-12-17",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00163L",
+ "tiket": {
+  "00163L": {
+   "asal": "salinan",
+   "disalin": "2026-12-17",
+   "sumber": "web",
+   "hash": "de3c7eff5aed",
+   "sections": {
+    "User Story": [
+     "Sebagai **Instruktur** (Nasional, Provinsi, atau Kabupaten/Kota), saya ingin melihat progres belajar peserta hanya pada kursus/pelatihan yang saya ampu. Kursus tersebut adalah kursus yang menunjuk saya sebagai instruktur pengajar di Pengaturan Kursus dan sesuai dengan jenjang saya. Dengan begitu saya bisa memantau peserta yang menjadi tanggung jawab saya."
+    ],
+    "Role User": [
+     "Instruktur Nasional",
+     "Instruktur Provinsi",
+     "Instruktur Kabupaten/Kota"
+    ],
+    "Link Halaman": [
+     "Menu Monitoring → Tab Progres Belajar (role Instruktur)",
+     "Menu Pengaturan Kursus (mapping instruktur pengajar dan kelompok jenjang)",
+     "Menu Pengguna (data tingkat instruktur dan jenjang instruktur)"
+    ],
+    "Current Condition": [
+     "Pada Monitoring → tab Progres Belajar, role Instruktur belum dibatasi sesuai mapping instruktur pengajar di Pengaturan Kursus. Mapping tingkat instruktur dan jenjang instruktur di menu Pengguna juga belum menentukan kursus mana yang boleh dilihat progres belajarnya."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/c3750bfb-d0f3-4784-8f87-f3e3ac84c4c4.png)"
+    ],
+    "Goal / Expected Result": [
+     "Pada Monitoring → Progres Belajar, instruktur hanya melihat progres belajar peserta pada kursus yang menugaskannya sebagai instruktur pengajar di Pengaturan Kursus.",
+     "Mapping instruktur pengajar mengacu pada data menu Pengguna, yaitu Instruktur Nasional, Instruktur Provinsi, dan Instruktur Kabupaten/Kota.",
+     "Akses juga dicocokkan dengan jenjang instruktur di menu Pengguna. Instruktur dapat melihat progres belajar kursus hanya jika tingkat instrukturnya dan jenjangnya sama dengan yang ditetapkan di Pengaturan Kursus.",
+     "Contoh: kursus dengan kelompok jenjang DASMEN dan jenjang SD, serta instruktur pengajar Instruktur Nasional dan Instruktur Provinsi. Instruktur Nasional dan Instruktur Provinsi dengan jenjang SD dapat melihat progres belajar kursus tersebut. Instruktur dengan jenjang lain, atau yang tidak di-assign, tidak dapat melihatnya.",
+     "Kursus yang tidak sesuai mapping tidak tampil di daftar maupun detail progres belajar. Akses langsung lewat URL atau API juga ditolak."
+    ],
+    "To Do": [
+     "Analisis struktur data mapping instruktur pengajar di Pengaturan Kursus (tingkat instruktur, kelompok jenjang, jenjang).",
+     "Analisis data tingkat instruktur (Nasional/Provinsi/Kabupaten-Kota) dan jenjang instruktur di menu Pengguna.",
+     "Backend: tambahkan filter query progres belajar untuk role Instruktur berdasarkan kecocokan instruktur pengajar dan jenjang.",
+     "Backend: tambahkan validasi otorisasi pada endpoint detail progres belajar agar akses di luar mapping ditolak.",
+     "Frontend: sesuaikan daftar kursus dan tab Progres Belajar agar hanya menampilkan data yang diizinkan, termasuk empty state.",
+     "Uji skenario: DASMEN + SD dengan Instruktur Nasional dan Provinsi, instruktur beda jenjang, instruktur yang tidak di-assign, dan instruktur Kabupaten/Kota.",
+     "Uji regresi pada role lain (admin dan lainnya) agar tidak terdampak."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-015",
+ "id": {}
+}
