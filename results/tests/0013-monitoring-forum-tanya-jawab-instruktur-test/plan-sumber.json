@@ -1,0 +1,61 @@
+{
+ "format": 1,
+ "test": "0013",
+ "tanggal": "2026-12-17",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "001667",
+ "tiket": {
+  "001667": {
+   "asal": "salinan",
+   "disalin": "2026-12-17",
+   "sumber": "web",
+   "hash": "4406a5f07753",
+   "sections": {
+    "User Story": [
+     "Sebagai **Instruktur**, saya ingin hanya melihat kursus/pelatihan di menu monitoring Forum Tanya Jawab yang menugaskan saya sebagai instruktur pengajar, sesuai tingkat dan jenjang saya. Dengan begitu saya hanya menangani forum tanya jawab yang menjadi tanggung jawab saya."
+    ],
+    "Role User": [
+     "Instruktur Nasional",
+     "Instruktur Provinsi",
+     "Instruktur Kabupaten/Kota"
+    ],
+    "Link Halaman": [
+     "Menu Monitoring → tab Forum Tanya Jawab (daftar)",
+     "Detail Forum Tanya Jawab, termasuk akses langsung lewat URL",
+     "Referensi data: Pengaturan Kursus (instruktur pengajar, kelompok jenjang, jenjang) dan menu Pengguna (tingkat dan jenjang instruktur)"
+    ],
+    "Current Condition": [
+     "Role instruktur belum dibatasi menurut penugasan sebagai instruktur pengajar di Pengaturan Kursus.",
+     "Daftar dan detail forum tanya jawab di menu monitoring belum dicocokkan dengan tingkat dan jenjang instruktur di menu Pengguna.",
+     "Instruktur dapat melihat kursus/pelatihan yang tidak menugaskannya."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/06e17a07-f748-466b-aa94-092fb2f7f65c.png)"
+    ],
+    "Goal / Expected Result": [
+     "Role instruktur hanya melihat kursus/pelatihan di tab Forum Tanya Jawab yang menugaskannya sebagai instruktur pengajar di Pengaturan Kursus.",
+     "Mapping instruktur pengajar mengacu pada data menu Pengguna: Instruktur Nasional, Instruktur Provinsi, dan Instruktur Kabupaten/Kota.",
+     "Akses juga dicocokkan dengan jenjang instruktur di menu Pengguna. Kursus tampil hanya jika tingkat instruktur dan jenjangnya sama dengan yang ditetapkan di Pengaturan Kursus.",
+     "**Contoh 1:** Kursus dengan kelompok jenjang DASMEN, jenjang SD, dan instruktur pengajar Instruktur Nasional serta Instruktur Provinsi. Instruktur Nasional dan Instruktur Provinsi dengan jenjang SD dapat melihat kursus/pelatihan tersebut.",
+     "**Contoh 2:** Kursus dengan kelompok jenjang PAUD tanpa set jenjang tetap dapat dilihat oleh instruktur dengan jenjang yang sesuai, yaitu TK-PAUD menurut data master jenjang.",
+     "Instruktur dengan kelompok jenjang atau jenjang lain, atau yang tidak di-assign, tidak dapat melihat kursus tersebut.",
+     "Kursus yang tidak sesuai mapping tidak tampil di daftar maupun detail forum tanya jawab.",
+     "Akses langsung ke detail, misalnya lewat URL, ditolak (403/redirect dengan pesan yang sesuai)."
+    ],
+    "To Do": [
+     "Petakan data instruktur pengajar di Pengaturan Kursus ke tingkat instruktur (Nasional/Provinsi/Kabupaten-Kota) dan jenjang instruktur di menu Pengguna.",
+     "Buat aturan pencocokan: instruktur ter-assign di kursus, tingkatnya sama, dan jenjangnya sesuai kelompok jenjang/jenjang kursus.",
+     "Tangani kasus kelompok jenjang tanpa set jenjang (misalnya PAUD) dengan memetakan ke jenjang master yang sesuai (TK-PAUD).",
+     "Terapkan filter pada query daftar Forum Tanya Jawab untuk role instruktur di sisi backend.",
+     "Terapkan validasi otorisasi pada endpoint dan halaman detail forum supaya akses langsung lewat URL ditolak jika tidak sesuai mapping.",
+     "Pastikan role selain instruktur (misalnya admin) tidak terpengaruh.",
+     "Uji skenario: sesuai mapping, tingkat berbeda, jenjang berbeda, tidak di-assign, kelompok jenjang tanpa set jenjang, dan akses URL langsung."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-018",
+ "id": {}
+}

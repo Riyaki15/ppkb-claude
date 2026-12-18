@@ -1,0 +1,87 @@
+{
+ "format": 1,
+ "test": "0014",
+ "tanggal": "2026-12-18",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00166M",
+ "tiket": {
+  "00166M": {
+   "asal": "salinan",
+   "disalin": "2026-12-18",
+   "sumber": "web",
+   "hash": "33fbdf56a02f",
+   "sections": {
+    "Role User": [
+     "Instruktur Nasional",
+     "Instruktur Provinsi",
+     "Instruktur Kabupaten/Kota"
+    ],
+    "User Stories": [
+     "Sebagai instruktur, saya ingin melihat daftar paket soal sesuai jenjang sekolah saya, supaya saya bisa memakai paket soal yang relevan.",
+     "Sebagai instruktur, saya ingin membuat paket soal baru pada jenjang sekolah saya, supaya saya bisa menyiapkan soal sendiri.",
+     "Sebagai instruktur, saya ingin mengubah paket soal yang saya buat sendiri, supaya isinya bisa saya perbarui.",
+     "Sebagai instruktur, saya ingin tahu paket soal dibuat oleh Admin atau instruktur (beserta namanya), supaya saya bisa membedakan paket soal master dan paket soal buatan instruktur."
+    ],
+    "Goal / Expected Result": [
+     "Menu Paket Soal tersedia di semua role Instruktur dengan memakai ulang fitur Paket Soal Admin (reuse existing feature, tanpa mekanisme baru). Instruktur dapat melihat, membuat, dan mengelola paket soal sesuai jenjang sekolahnya, dengan pembatasan hak akses di FE dan BE. Paket soal master Admin tidak berubah akibat aktivitas instruktur."
+    ],
+    "Link Halaman": [
+     "https://siagapendis.kemenag.go.id/lms/moderation/paket-soal/"
+    ],
+    "Fields": [
+     "Jenjang sekolah: otomatis mengikuti jenjang pada profil/kewenangan akun instruktur (PAUD, SD/SMP, SMA/SMK).",
+     "Pembuat (created by): identitas pembuat, diisi otomatis oleh sistem.",
+     "Role pembuat: Admin atau Instruktur, diisi otomatis oleh sistem.",
+     "Kolom sumber/pembuat di daftar: menampilkan \"Admin\" atau \"Instruktur (nama pembuat)\"."
+    ],
+    "Flow": [
+     "Instruktur login dan membuka menu Paket Soal.",
+     "Sistem menampilkan paket soal sesuai jenjang akun instruktur, yaitu paket buatan Admin, instruktur lain, dan dirinya sendiri pada jenjang yang sama.",
+     "Setiap baris daftar menampilkan sumber/pembuat paket soal.",
+     "Instruktur membuat paket soal baru. Sistem menyimpan paket dengan jenjang instruktur, identitas pembuat, dan role pembuat.",
+     "Instruktur mengubah paket soal miliknya sendiri. Aksi ubah hanya aktif untuk paket milik sendiri.",
+     "Untuk paket soal Admin atau instruktur lain, instruktur hanya bisa melihat dan menggunakannya. Aksi ubah tidak tersedia di FE dan ditolak di BE.",
+     "Jika instruktur perlu menyesuaikan paket milik orang lain, ia membuat salinan menjadi miliknya sendiri (hanya jika mekanisme salin tersedia atau dikembangkan)."
+    ],
+    "Constraint": [
+     "Wajib reuse fitur Paket Soal Admin (struktur, tampilan, field, komponen, validasi, mekanisme). Tidak membuat fitur paket soal terpisah.",
+     "Filter jenjang mengikuti profil/kewenangan akun. Contoh: instruktur PAUD hanya melihat PAUD, SD/SMP hanya SD/SMP, SMA/SMK hanya SMA/SMK. Paket jenjang lain tidak ditampilkan.",
+     "Paket soal buatan instruktur hanya berlaku pada jenjang sekolah yang bersangkutan.",
+     "Instruktur tidak boleh mengubah paket soal milik Admin atau instruktur lain.",
+     "Pembatasan hak akses (lihat, buat, ubah, filter jenjang) diterapkan di FE dan BE, bukan hanya menyembunyikan tombol di FE.",
+     "Paket soal Admin tetap menjadi master dan tidak berubah akibat aktivitas instruktur.",
+     "Fitur salin paket soal bersifat opsional (jika mekanisme tersedia atau dikembangkan)."
+    ],
+    "To Do": [
+     "BE: tambahkan atau pastikan kolom identitas pembuat, role pembuat, dan jenjang pada data paket soal.",
+     "BE: buka akses endpoint paket soal untuk role Instruktur Nasional, Provinsi, dan Kab/Kota dengan memakai ulang logic Admin.",
+     "BE: terapkan filter jenjang pada query daftar dan detail berdasarkan profil instruktur.",
+     "BE: validasi kepemilikan pada aksi ubah (dan hapus jika ada). Tolak dengan 403 jika bukan milik sendiri.",
+     "BE: saat membuat paket, isi jenjang, pembuat, dan role pembuat otomatis dari akun login.",
+     "FE: tambahkan menu Paket Soal pada navigasi semua role Instruktur.",
+     "FE: reuse halaman dan komponen Paket Soal Admin untuk daftar, buat, ubah, dan detail.",
+     "FE: tampilkan kolom sumber/pembuat (\"Admin\" atau \"Instruktur (nama)\").",
+     "FE: sembunyikan atau nonaktifkan aksi ubah untuk paket yang bukan milik instruktur.",
+     "Evaluasi dan, jika disetujui, kembangkan fitur salin paket soal.",
+     "Uji untuk tiap role instruktur dan tiap jenjang, termasuk akses langsung ke API untuk paket milik orang lain."
+    ],
+    "Acceptance Criteria": [
+     "Menu Paket Soal tersedia di seluruh role Instruktur sesuai kewenangannya.",
+     "Tampilan dan fungsi dasar sama dengan fitur Paket Soal Admin.",
+     "Instruktur hanya melihat paket soal sesuai jenjang sekolahnya, yaitu buatan Admin, instruktur lain, dan dirinya sendiri. Paket jenjang lain tidak tampil.",
+     "Instruktur dapat membuat paket soal baru.",
+     "Instruktur dapat mengubah paket soal miliknya sendiri.",
+     "Instruktur tidak dapat mengubah paket soal milik Admin maupun instruktur lain, baik lewat FE maupun lewat request langsung ke BE.",
+     "Sistem mencatat identitas dan role pembuat paket soal.",
+     "Daftar paket soal menampilkan sumber/pembuat: \"Admin\" atau \"Instruktur (nama pembuat)\".",
+     "Pembatasan hak akses diterapkan di FE dan BE.",
+     "Paket soal Admin tetap menjadi master dan tidak berubah akibat aktivitas instruktur."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-018",
+ "id": {}
+}
