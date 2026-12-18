@@ -35,6 +35,16 @@ import {
   runTC30E,
   runTC31E,
   runTC32E,
+  runTC33P,
+  runTC34P,
+  runTC35P,
+  runTC36P,
+  runTC37P,
+  runTC38P,
+  runTC39P,
+  runTC40N,
+  runTC41N,
+  runTC42N,
 } from "../support/flows/paket-soal-instruktur.flows";
 
 // Test data lifecycle: packages created by the tests are tracked in specCtx and removed in afterAll through the same
@@ -187,6 +197,40 @@ test.describe("0014 Paket Soal — menu Paket Soal role Instruktur", () => {
       test("TC32-E Duplikat paket milik instruktur lain menjadi milik sendiri", { tag: "@p3" }, async ({ page }) => {
         await runTC32E({ page, ctx: specCtx });
       });
+    });
+  });
+
+  test.describe("Instruktur I-1 (Nasional, SD) — Kelola Soal", () => {
+    test.use({ storageState: authStatePath("instruktur_i1") });
+    test("TC33-P Tambah soal ke paket sendiri", { tag: "@p1" }, async ({ page }) => {
+      await runTC33P({ page, ctx: specCtx });
+    });
+    test("TC34-P Edit soal", { tag: "@p2" }, async ({ page }) => {
+      await runTC34P({ page, ctx: specCtx });
+    });
+    test("TC35-P Hapus soal (Batal dan konfirmasi)", { tag: "@p2" }, async ({ page }) => {
+      await runTC35P({ page, ctx: specCtx });
+    });
+    test("TC36-P Ubah urutan soal dengan tombol naik dan turun", { tag: "@p2" }, async ({ page }) => {
+      await runTC36P({ page, ctx: specCtx });
+    });
+    test("TC37-P Pengaturan Paket mengubah nama dan target kompetensi", { tag: "@p2" }, async ({ page }) => {
+      await runTC37P({ page, ctx: specCtx });
+    });
+    test("TC38-P Import soal dari Excel", { tag: "@p2" }, async ({ page }) => {
+      await runTC38P({ page, ctx: specCtx });
+    });
+    test("TC39-P Salin soal dari paket lain", { tag: "@p2" }, async ({ page }) => {
+      await runTC39P({ page, ctx: specCtx });
+    });
+    test("TC40-N Import menolak baris tidak valid", { tag: "@p2" }, async ({ page }) => {
+      await runTC40N({ page, ctx: specCtx });
+    });
+    test("TC41-N Endpoint Kelola Soal pada paket milik orang lain ditolak", { tag: "@p1" }, async ({ page }) => {
+      await runTC41N({ page, ctx: specCtx });
+    });
+    test("TC42-N Validasi form soal", { tag: "@p2" }, async ({ page }) => {
+      await runTC42N({ page, ctx: specCtx });
     });
   });
 });

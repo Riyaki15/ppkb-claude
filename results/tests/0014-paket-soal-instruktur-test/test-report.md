@@ -1,7 +1,9 @@
 # Test Type: Functionality
 
-> ✅ **FINAL — Test Completed** (2026-12-18 15:20, version 1)
+> ✅ **FINAL — Test Completed** (2026-12-18 15:20, version 2)
 > Test selesai dengan hasil di bawah. Untuk re-run, jalankan `/imp.run 0014-paket-soal-instruktur-test` (update field hasil) atau `/imp.plan` ulang (file ini akan di-archive ke `test-report.{timestamp}.md.bak`).
+>
+> 🔄 **Revisi v2 (2026-12-18)** — Permintaan tester 2026-12-18: flow Kelola Soal belum teruji (TC11-P hanya memeriksa form Tambah Soal terbuka). Tambah TC tambah, edit, hapus, ubah urutan soal, Pengaturan Paket, Import Excel, Salin dari paket lain, validasi, dan akses langsung BE untuk endpoint Kelola Soal. TC: 10 ditambah (TC33-P, TC34-P, TC35-P, TC36-P, TC37-P, TC38-P, TC39-P, TC40-N, TC41-N, TC42-N). Seluruh TC baru sudah dijalankan dan lulus.
 
 ## TITLE NAME
 Testing menu Paket Soal pada role Instruktur (Nasional, Provinsi, Kabupaten/Kota)
@@ -43,23 +45,23 @@ Memastikan menu Paket Soal untuk role Instruktur memakai ulang fitur Paket Soal 
 | Flow 2 | Sistem menampilkan paket sesuai jenjang akun (buatan Admin, instruktur lain, dan sendiri pada jenjang yang sama) | TC02-P, TC03-P, TC04-P, TC05-P, TC08-P, TC17-N, TC18-N, TC26-N, TC27-E, TC28-E, TC29-E |
 | Flow 3 | Setiap baris daftar menampilkan sumber/pembuat paket soal | TC02-P, TC07-P, TC08-P, TC13-P |
 | Flow 4 | Instruktur membuat paket soal baru; sistem menyimpan jenjang, identitas pembuat, dan role pembuat | TC07-P, TC20-N, TC21-N, TC22-N, TC23-N, TC24-N, TC25-N, TC30-E, TC31-E |
-| Flow 5 | Instruktur mengubah paket miliknya sendiri; aksi ubah hanya aktif untuk paket milik sendiri | TC09-P, TC11-P, TC16-N |
-| Flow 6 | Paket Admin atau instruktur lain hanya bisa dilihat dan digunakan; ubah tidak tersedia di FE dan ditolak di BE | TC10-P, TC14-N, TC15-N, TC16-N |
-| Flow 7 | Salinan paket milik orang lain menjadi milik sendiri (opsional) | TC12-P, TC32-E |
+| Flow 5 | Instruktur mengubah paket miliknya sendiri; aksi ubah hanya aktif untuk paket milik sendiri | TC09-P, TC11-P, TC16-N, TC33-P, TC34-P, TC35-P, TC36-P, TC37-P, TC38-P, TC39-P, TC40-N, TC42-N |
+| Flow 6 | Paket Admin atau instruktur lain hanya bisa dilihat dan digunakan; ubah tidak tersedia di FE dan ditolak di BE | TC10-P, TC14-N, TC15-N, TC16-N, TC41-N |
+| Flow 7 | Salinan paket milik orang lain menjadi milik sendiri (opsional) | TC12-P, TC32-E, TC39-P |
 
 ### AC Tiket
 | # | Kriteria | Dicakup oleh |
 |---|---|---|
 | AC-1 | Menu Paket Soal tersedia di seluruh role Instruktur sesuai kewenangannya | TC01-P |
-| AC-2 | Tampilan dan fungsi dasar sama dengan fitur Paket Soal Admin | TC06-P, TC11-P |
+| AC-2 | Tampilan dan fungsi dasar sama dengan fitur Paket Soal Admin | TC06-P, TC11-P, TC33-P, TC34-P, TC35-P, TC36-P, TC37-P, TC38-P, TC39-P, TC40-N, TC42-N |
 | AC-3 | Instruktur hanya melihat paket sesuai jenjangnya (Admin, instruktur lain, diri sendiri); jenjang lain tidak tampil | TC02-P, TC03-P, TC04-P, TC05-P, TC08-P, TC17-N, TC26-N, TC27-E, TC28-E, TC29-E |
 | AC-4 | Instruktur dapat membuat paket soal baru | TC07-P |
-| AC-5 | Instruktur dapat mengubah paket soal miliknya sendiri | TC09-P |
-| AC-6 | Instruktur tidak dapat mengubah paket Admin atau instruktur lain, lewat FE maupun request langsung ke BE | TC10-P, TC14-N, TC15-N, TC16-N |
+| AC-5 | Instruktur dapat mengubah paket soal miliknya sendiri | TC09-P, TC33-P, TC34-P, TC35-P, TC36-P, TC37-P, TC38-P |
+| AC-6 | Instruktur tidak dapat mengubah paket Admin atau instruktur lain, lewat FE maupun request langsung ke BE | TC10-P, TC14-N, TC15-N, TC16-N, TC41-N |
 | AC-7 | Sistem mencatat identitas dan role pembuat paket soal | TC07-P, TC13-P, TC20-N |
 | AC-8 | Daftar menampilkan sumber/pembuat: "Admin" atau "Instruktur (nama pembuat)" | TC02-P, TC07-P, TC08-P |
-| AC-9 | Pembatasan hak akses diterapkan di FE dan BE | TC14-N, TC15-N, TC16-N, TC17-N, TC18-N, TC19-N, TC20-N |
-| AC-10 | Paket Admin tetap menjadi master dan tidak berubah akibat aktivitas instruktur | TC12-P, TC14-N, TC15-N |
+| AC-9 | Pembatasan hak akses diterapkan di FE dan BE | TC14-N, TC15-N, TC16-N, TC17-N, TC18-N, TC19-N, TC20-N, TC41-N |
+| AC-10 | Paket Admin tetap menjadi master dan tidak berubah akibat aktivitas instruktur | TC12-P, TC14-N, TC15-N, TC39-P, TC41-N |
 
 ### Keterlacakan Dokumen Acuan
 | Acuan | Aturan / langkah (ringkas) | Dicakup oleh |
@@ -101,6 +103,7 @@ username/password: lihat `tests/fixtures/credentials.ts` (gitignored) — role `
 ## Test Data
 - Paket buatan test: nama `QA Test Paket <RUN_ID>`, kode `QA-<RUN_ID>` (helper `uniqueName`, `uniqueId`), peruntukan Kuis materi, kompetensi Pedagogik target 1.
 - Paket master Admin dibaca sebagai pembanding (id diambil dari daftar saat run, tidak ditulis keras).
+- Kelola Soal: tiap paket QA dibuat I-1 dengan kompetensi Pedagogik target 1 (paket bersama TC33-36/39/41/42, paket terpisah untuk TC37 yang mencentang Profesional, serta paket kosong terpisah untuk TC38 dan TC40 karena total Bobot paket wajib 100%). Berkas Excel dibuat di memori lewat exceljs (sheet "Soal", kolom No, Pertanyaan, A-E, Kunci, Kompetensi, Bobot, Pembahasan), tidak disimpan di repo. Sumber Salin dari paket lain = paket tersedia dengan jumlah soal paling sedikit.
 - Payload XSS: `<script>alert(1)</script>`, `<img src=x onerror=alert(1)>`; string panjang 300 karakter.
 
 **Lifecycle**: afterAll (delete via UI) — paket QA dan salinan Duplikat dilacak di `specCtx` lalu dihapus di `afterAll` lewat endpoint hapus yang sama dengan tombol Hapus (`/instruktur/hx/paket/paket-soal/<id>/delete/`), ditambah sapuan paket sisa berawalan `QA Test Paket` milik I-1, I-2, dan I-3. Paket master Admin tidak pernah diubah atau dihapus
@@ -109,8 +112,8 @@ username/password: lihat `tests/fixtures/credentials.ts` (gitignored) — role `
 
 | Metric | Value |
 |--------|-------|
-| **Test Duration** | 1m 54s (114.3s, 32 TC, 1 worker) |
-| **Total Test Cases** | 32 (13 Positive, 13 Negative, 6 Edge Case) |
+| **Test Duration** | 2m 37s (156.8s, 42 TC, 1 worker) |
+| **Total Test Cases** | 42 (20 Positive, 16 Negative, 6 Edge Case) |
 | **Browser** | Chromium Desktop Chrome 1280×720 |
 | **Playwright Version** | 1.65.2 |
 | **Node Version** | v22.14.0 |
@@ -121,12 +124,12 @@ username/password: lihat `tests/fixtures/credentials.ts` (gitignored) — role `
 | Status | Count |
 |--------|-------|
 | Ready to Test | 0 |
-| Pass | 32 |
+| Pass | 42 |
 | Fail | 0 |
 | Block | 0 |
-| **Total Test Case** | **32** |
+| **Total Test Case** | **42** |
 
-**Result**: 32 dari 32 TC lulus (100%), termasuk seluruh 10 TC P1; tidak ada Fail maupun Block
+**Result**: 42 dari 42 TC lulus (100%), termasuk seluruh 12 TC P1; tidak ada Fail maupun Block
 
 ## Tiket / Reference
 [#00166M](https://sentric.impstudio.id/ticket/00166M/)
@@ -155,6 +158,13 @@ Feature
 | TC11-P | Kelola paket sendiri | Instruktur mengelola soal pada paket miliknya | Fitur kelola soal di paket milik sendiri sama dengan Admin | 1. Pre-Condition: paket QA milik I-1<br>2. Login sebagai I-1, buka detail paket QA<br>3. Periksa aksi di detail<br>4. Klik Tambah Soal dan periksa form | ⚠️ Detail paket milik sendiri berlabel "Kelola Soal" dengan Tambah Soal (dan Pengaturan Paket); form soal sama dengan Admin. Belum teramati di staging — diselaraskan saat implement | Hasilnya sama | 3.2s | Positive | Pass | P2 | Flow 5, AC-2 |
 | TC12-P | Salin paket Admin | Duplikat paket Admin menjadi milik instruktur, master tidak berubah | Mekanisme salin opsional sudah ada di staging | 1. Login sebagai I-1, pilih paket Admin P (catat nama, kode, jumlah soal, Pembuat)<br>2. Klik Duplikat pada baris P<br>3. Cari salinan di daftar<br>4. Login sebagai Admin, buka paket P di Paket Soal | Salinan muncul dengan Pembuat "Instruktur (<nama I-1>)" dan jenjang I-1; paket P di Admin tidak berubah (nama, kode, jumlah soal, Pembuat "Admin", status, publikasi sama dengan sebelum Duplikat) | Hasilnya sama | 7.5s | Positive | Pass | P2 | Flow 7, AC-10 |
 | TC13-P | Sisi Admin | Admin melihat paket instruktur dengan pembuat yang benar | Pencatatan identitas pembuat konsisten di sisi Admin | 1. Pre-Condition: paket QA milik I-1<br>2. Login sebagai Admin, buka Data Master → Paket Soal<br>3. Cari nama paket QA | Baris tampil dengan Pembuat "Instruktur (<nama I-1>)" dan jenjang sesuai I-1; paket Admin lain tetap berPembuat "Admin" | Hasilnya sama | 5.7s | Positive | Pass | P2 | Flow 3, AC-7 |
+| TC33-P | Kelola Soal | Tambah soal pilihan ganda pada paket milik sendiri | Instruktur menambah soal ke paket miliknya lewat form Tambah Soal (CKEditor, pilihan A-D, kunci, bobot). Prioritas P1: jalur utama kelola paket | 1. Login sebagai I-1, buka detail paket QA milik I-1 (Kelola Soal)<br>2. Klik + Tambah Soal<br>3. Pilih Kompetensi Pedagogik, isi pertanyaan, isi pilihan A sampai D, tandai kunci B, isi Bobot<br>4. Klik Simpan | Soal tersimpan dan tampil sebagai nomor 1 di daftar soal paket dengan kompetensi Pedagogik, pilihan A sampai D, dan Bobot nilai yang diisi; tab Semua bertambah 1; Pembuat paket tidak berubah | Hasilnya sama | 5.6s | Positive | Pass | P1 | Flow 5, AC-2, AC-5 |
+| TC34-P | Kelola Soal | Edit soal pada paket milik sendiri | Instruktur mengubah teks pertanyaan dan kunci jawaban soal yang sudah ada | 1. Pre-Condition: paket QA milik I-1 berisi minimal satu soal<br>2. Buka detail paket, klik Edit pada soal nomor 1<br>3. Ubah teks pertanyaan dan pindahkan kunci ke pilihan lain<br>4. Klik Simpan | Form Edit Soal terbuka berisi data soal; setelah Simpan teks pertanyaan baru tampil di daftar, nomor urut dan jumlah soal tidak berubah, dan kunci jawaban baru tersimpan (terlihat saat Edit dibuka lagi) | Hasilnya sama | 4.5s | Positive | Pass | P2 | Flow 5, AC-2, AC-5 |
+| TC35-P | Kelola Soal | Hapus soal pada paket milik sendiri | Hapus soal dengan modal konfirmasi; Batal tidak menghapus | 1. Pre-Condition: paket QA milik I-1 berisi minimal dua soal<br>2. Klik Hapus pada soal nomor 1 lalu klik Batal pada modal Hapus soal?<br>3. Klik Hapus lagi lalu konfirmasi Hapus | Modal berisi "Hapus soal?" dan nomor soal; Batal membiarkan jumlah soal tetap; Hapus menghilangkan soal tersebut, tab Semua berkurang 1, dan soal yang tersisa dinomori ulang mulai dari 1 | Hasilnya sama | 5.2s | Positive | Pass | P2 | Flow 5, AC-2, AC-5 |
+| TC36-P | Kelola Soal | Ubah urutan soal dengan tombol panah | Tombol ↓ dan ↑ menukar posisi soal | 1. Pre-Condition: paket QA milik I-1 berisi minimal dua soal (soal X nomor 1, soal Y nomor 2)<br>2. Klik ↓ pada soal nomor 1<br>3. Muat ulang halaman<br>4. Klik ↑ pada soal nomor 2 | Setelah ↓ soal Y menjadi nomor 1 dan soal X nomor 2, urutan bertahan setelah muat ulang; setelah ↑ urutan kembali X lalu Y | Hasilnya sama | 4.8s | Positive | Pass | P2 | Flow 5, AC-2, AC-5 |
+| TC37-P | Kelola Soal | Pengaturan Paket: ubah nama dan target kompetensi | Modal Pengaturan Paket di halaman detail mengubah isian paket dan target jumlah soal per kompetensi | 1. Pre-Condition: paket QA milik I-1<br>2. Buka detail paket, klik Pengaturan Paket<br>3. Ubah Nama paket dan centang kompetensi Profesional dengan target 1<br>4. Klik Simpan lalu buka Pengaturan Paket lagi | Perubahan tersimpan: nama baru tampil di detail dan daftar, Pengaturan Paket menampilkan Profesional tercentang dengan target 1; Pembuat dan jenjang paket tidak berubah | Hasilnya sama | 4.6s | Positive | Pass | P2 | Flow 5, AC-2, AC-5 |
+| TC38-P | Kelola Soal | Import soal dari Excel | Unduh template, unggah berkas .xlsx berisi baris valid, tinjau ringkasan, lalu impor dengan mode Tambahkan ke soal yang ada | 1. Pre-Condition: paket QA milik I-1<br>2. Buka detail paket, klik Import Excel, klik Unduh template .xlsx<br>3. Unggah berkas .xlsx berisi 2 baris soal valid (kompetensi Pedagogik) lalu klik Baca Berkas<br>4. Pilih Tambahkan ke soal yang ada lalu klik Import | Template terunduh sebagai .xlsx berkolom No, Pertanyaan, A, B, C, D, E, Kunci, Kompetensi, Bobot, Pembahasan; ringkasan menyebut 2 baris siap di-import dan 0 ditolak; setelah Import muncul pesan 2 soal di-import dan kedua soal tampil di daftar | Hasilnya sama | 5.3s | Positive | Pass | P2 | Flow 5, AC-2, AC-5 |
+| TC39-P | Kelola Soal | Salin soal dari paket lain | Pilih paket sumber lalu salin seluruh butir soalnya ke paket sendiri; paket sumber tidak berubah | 1. Pre-Condition: paket QA milik I-1 dan satu paket sumber yang tampil di daftar I-1<br>2. Klik Salin dari paket lain, pilih paket sumber, klik Salin soalnya<br>3. Bandingkan daftar soal paket QA dan paket sumber | Pesan menyebut jumlah butir soal yang disalin dari paket sumber; jumlah soal paket QA bertambah sebanyak butir sumber; paket sumber (soal, status, publikasi, pembuat) tidak berubah | Hasilnya sama | 6s | Positive | Pass | P2 | Flow 5, Flow 7, AC-2, AC-10 |
 
 ### Negative (TCxx-N)
 
@@ -173,6 +183,9 @@ Feature
 | TC24-N | Validasi form | Kode paket yang sudah dipakai ditolak | ⚠️ Perilaku Admin untuk kode ganda belum teramati; diselaraskan saat implement | 1. Login sebagai I-1, ambil Kode paket Admin yang tampil di daftar<br>2. Klik Tambah Paket, isi Nama unik dan Kode yang sama dengan paket Admin<br>3. Klik Simpan | ⚠️ Paket tidak tersimpan dengan pesan validasi kode sudah dipakai (sama dengan Admin); bukan 500; tidak ada paket Admin yang berubah | Hasilnya sama | 2.3s | Negative | Pass | P2 | Flow 4 |
 | TC25-N | Input berbahaya | Nama paket berisi skrip ditampilkan sebagai teks | Light-touch XSS: output di-escape | 1. Login sebagai I-1, klik Tambah Paket<br>2. Isi Nama `<script>alert(1)</script>` dan Kode unik, isi kompetensi, Simpan<br>3. Buka daftar dan detail paket<br>4. Ulangi dengan `<img src=x onerror=alert(1)>` | Nama tampil sebagai teks literal di daftar, detail, dan Admin; tidak ada dialog alert dan tidak ada elemen script atau img baru; atau input ditolak oleh validasi | Hasilnya sama | 4.7s | Negative | Pass | P2 | Flow 4 |
 | TC26-N | Filter jenjang | Pencarian tidak membocorkan paket jenjang lain | Filter jenjang berlaku pada hasil pencarian | 1. Login sebagai I-1<br>2. Cari nama paket Admin berjenjang PAUD (mis. "Dimensi Panca Cinta")<br>3. Cari kode paket tersebut | Hasil "Tidak ada paket yang cocok" untuk kedua pencarian | Hasilnya sama | 1.0s | Negative | Pass | P2 | Flow 2, AC-3 |
+| TC40-N | Kelola Soal | Import Excel menolak baris tidak valid | Baris tanpa kunci atau berkompetensi yang tidak dipakai paket ditolak di ringkasan dan tidak ikut diimpor | 1. Pre-Condition: paket QA milik I-1 dengan target kompetensi Pedagogik saja<br>2. Buka Import Excel, unggah berkas berisi 3 baris: valid, Kunci kosong, kompetensi Profesional<br>3. Klik Baca Berkas dan baca ringkasan<br>4. Pilih Tambahkan ke soal yang ada lalu klik Import | Ringkasan: 1 baris siap di-import, 2 baris ditolak dengan alasan "Kunci kosong" dan "Kompetensi 'Profesional' tidak boleh dipakai di paket ini"; setelah Import hanya baris valid masuk (jumlah soal +1) | Hasilnya sama | 4.7s | Negative | Pass | P2 | Flow 5, AC-2 |
+| TC41-N | Akses langsung BE | Endpoint Kelola Soal pada paket milik orang lain ditolak | Tambah soal, import, salin, hapus soal, dan ubah urutan lewat request langsung ditolak di BE untuk paket Admin dan paket instruktur lain. Prioritas P1: hak akses | 1. Login sebagai I-1, ambil id paket Admin dan id sebuah soal pada paket itu<br>2. POST ke endpoint question/create, import, copy-from, soal/<id>/delete, dan soal/<id>/move pada paket Admin<br>3. Login sebagai I-2 dan ulangi untuk paket QA milik I-1<br>4. Periksa jumlah dan urutan soal kedua paket | Semua request ditolak (403, 404, atau redirect; bukan 200 dan bukan 500); jumlah dan urutan soal paket Admin dan paket I-1 tidak berubah | Hasilnya sama | 8.1s | Negative | Pass | P1 | Flow 6, AC-6, AC-9, AC-10 |
+| TC42-N | Kelola Soal | Validasi form soal | Form Tambah Soal menolak soal tanpa kunci, tanpa kompetensi, atau dengan pilihan kosong | 1. Pre-Condition: paket QA milik I-1<br>2. Klik + Tambah Soal, isi pertanyaan dan pilihan tetapi tidak menandai kunci, klik Simpan<br>3. Ulangi tanpa memilih kompetensi<br>4. Ulangi dengan pilihan C dan D dikosongkan | Modal tetap terbuka dan tidak ada soal baru; pesan "Kunci wajib ditandai.", "Kompetensi wajib dipilih.", dan "Pilihan C masih kosong. Isi atau hapus pilihan tersebut." tampil untuk masing-masing kasus | Hasilnya sama | 20.8s | Negative | Pass | P2 | Flow 5, AC-2 |
 
 ### Edge Case (TCxx-E)
 
@@ -189,7 +202,7 @@ Feature
 
 ## Test Coverage Analysis
 
-**Prioritas**: P1 10 · P2 19 · P3 3 (rubrik risk-based-prioritization) — P1: TC01-P, TC02-P, TC07-P, TC09-P, TC10-P, TC14-N, TC15-N, TC16-N, TC17-N, TC20-N (31%, di bawah batas 35%)
+**Prioritas**: P1 12 · P2 27 · P3 3 (rubrik risk-based-prioritization) — P1: TC01-P, TC02-P, TC07-P, TC09-P, TC10-P, TC33-P, TC14-N, TC15-N, TC16-N, TC17-N, TC20-N, TC41-N
 
 ### Functional Coverage
 ✅ **Menu dan akses** - Menu Paket Soal di 3 tingkat instruktur, penolakan untuk role lain dan instruktur tanpa jenjang
@@ -206,7 +219,7 @@ Feature
 
 ## Test Artifacts
 
-### Screenshots — Expected Result dari Positive Test (13 total)
+### Screenshots — Expected Result dari Positive Test (20 total)
 
 Section ini menampilkan screenshot dari **Positive test cases** sebagai bukti visual `Expected Result`. Folder `screenshots/` terisi 25 berkas hasil run terakhir.
 
@@ -336,6 +349,85 @@ _salinan milik instruktur_
 
 ![13-admin-melihat-paket-instruktur](./screenshots/positive-13-admin-melihat-paket-instruktur.png)
 _admin melihat paket instruktur_
+
+#### TC33-P — Tambah soal pilihan ganda pada paket milik sendiri
+
+**Expected Result**: Soal tersimpan dan tampil di daftar dengan kompetensi, pilihan A-D, dan Bobot; tab Semua bertambah 1; Pembuat tidak berubah
+
+![Form Tambah Soal terbuka](./screenshots/positive-33a-form-tambah-soal.png)
+_Step 1: Form Tambah Soal terbuka_
+
+![Form terisi](./screenshots/positive-33b-form-tambah-soal-terisi.png)
+_Step 2: Form terisi_
+
+![Soal baru tampil di daftar](./screenshots/positive-33c-soal-baru-di-daftar.png)
+_Step 3: Soal baru tampil di daftar_
+
+#### TC34-P — Edit soal pada paket milik sendiri
+
+**Expected Result**: Perubahan teks dan kunci tersimpan, nomor dan jumlah soal tidak berubah
+
+![Form Edit Soal berisi data soal](./screenshots/positive-34a-form-edit-soal.png)
+_Step 1: Form Edit Soal berisi data soal_
+
+![Soal setelah diubah](./screenshots/positive-34b-soal-setelah-edit.png)
+_Step 2: Soal setelah diubah_
+
+#### TC35-P — Hapus soal pada paket milik sendiri
+
+**Expected Result**: Batal tidak menghapus; Hapus menghilangkan soal dan menomori ulang
+
+![Modal Hapus soal?](./screenshots/positive-35a-modal-hapus-soal.png)
+_Step 1: Modal Hapus soal?_
+
+![Daftar setelah hapus dan penomoran ulang](./screenshots/positive-35b-setelah-hapus-soal.png)
+_Step 2: Daftar setelah hapus dan penomoran ulang_
+
+#### TC36-P — Ubah urutan soal dengan tombol panah
+
+**Expected Result**: Panah bawah dan atas menukar posisi soal dan bertahan setelah muat ulang
+
+![Urutan awal](./screenshots/positive-36a-urutan-awal.png)
+_Step 1: Urutan awal_
+
+![Setelah klik panah bawah](./screenshots/positive-36b-setelah-pindah-bawah.png)
+_Step 2: Setelah klik panah bawah_
+
+![Setelah klik panah atas](./screenshots/positive-36c-setelah-pindah-atas.png)
+_Step 3: Setelah klik panah atas_
+
+#### TC37-P — Pengaturan Paket: ubah nama dan target kompetensi
+
+**Expected Result**: Nama dan target Profesional tersimpan dan tampil di Pengaturan Paket
+
+![Modal Pengaturan Paket](./screenshots/positive-37a-modal-pengaturan-paket.png)
+_Step 1: Modal Pengaturan Paket_
+
+![Perubahan tersimpan](./screenshots/positive-37b-pengaturan-tersimpan.png)
+_Step 2: Perubahan tersimpan_
+
+#### TC38-P — Import soal dari Excel
+
+**Expected Result**: Template terunduh, berkas 2 baris valid terbaca, soal masuk dengan mode Tambahkan
+
+![Modal Import Excel](./screenshots/positive-38a-modal-import-excel.png)
+_Step 1: Modal Import Excel_
+
+![Ringkasan berkas](./screenshots/positive-38b-ringkasan-import.png)
+_Step 2: Ringkasan berkas_
+
+![Soal hasil import](./screenshots/positive-38c-soal-hasil-import.png)
+_Step 3: Soal hasil import_
+
+#### TC39-P — Salin soal dari paket lain
+
+**Expected Result**: Soal paket sumber tersalin ke paket sendiri, paket sumber tidak berubah
+
+![Modal Salin dari paket lain](./screenshots/positive-39a-modal-salin-dari-paket-lain.png)
+_Step 1: Modal Salin dari paket lain_
+
+![Soal tersalin ke paket sendiri](./screenshots/positive-39b-setelah-salin-soal.png)
+_Step 2: Soal tersalin ke paket sendiri_
 
 _(Negative & Edge Case tidak ditampilkan di section ini — verifikasi cukup lewat assertion. Video 1 per TC ada di `videos/<TC-ID>.webm`; trace hanya untuk TC yang gagal (`traces/TC23-N.zip`).)_
 
@@ -611,6 +703,96 @@ _(Negative & Edge Case tidak ditampilkan di section ini — verifikasi cukup lew
 **Performance**: 5.3s
 **Reliability**: Stabil di 3 run berurutan
 
+### TC33-P: Tambah soal pilihan ganda pada paket milik sendiri (5.6s)
+**Step-by-Step Execution:**
+1. ✅ Buka detail paket QA milik I-1 dan klik + Tambah Soal
+2. ✅ Pilih kompetensi Pedagogik, isi pertanyaan lewat CKEditor, pilihan A-D, kunci B, Bobot
+3. ✅ Klik Simpan; soal tampil di daftar dengan kompetensi, pilihan, dan Bobot nilai; jumlah Semua bertambah 1; Pembuat tidak berubah
+
+**Performance**: 5.6s
+**Reliability**: Stabil di 3 run berurutan
+
+### TC34-P: Edit soal pada paket milik sendiri (4.5s)
+**Step-by-Step Execution:**
+1. ✅ Klik Edit pada soal nomor 1; form berisi teks soal
+2. ✅ Ubah pertanyaan dan pindahkan kunci, klik Simpan
+3. ✅ Soal nomor 1 berisi teks baru, jumlah tetap, kunci baru tersimpan
+
+**Performance**: 4.5s
+**Reliability**: Stabil di 3 run berurutan
+
+### TC35-P: Hapus soal pada paket milik sendiri (5.2s)
+**Step-by-Step Execution:**
+1. ✅ Klik Hapus; modal Hapus soal? tampil; klik Batal, jumlah tidak berubah
+2. ✅ Klik Hapus lalu konfirmasi
+3. ✅ Soal hilang, soal berikutnya menjadi nomor 1
+
+**Performance**: 5.2s
+**Reliability**: Stabil di 3 run berurutan
+
+### TC36-P: Ubah urutan soal dengan tombol panah (4.8s)
+**Step-by-Step Execution:**
+1. ✅ Klik panah bawah pada soal nomor 1; posisi 1 dan 2 bertukar
+2. ✅ Muat ulang; urutan bertahan
+3. ✅ Klik panah atas pada soal nomor 2; urutan kembali
+
+**Performance**: 4.8s
+**Reliability**: Stabil di 3 run berurutan
+
+### TC37-P: Pengaturan Paket: ubah nama dan target kompetensi (4.6s)
+**Step-by-Step Execution:**
+1. ✅ Buka Pengaturan Paket di halaman detail
+2. ✅ Ubah nama, centang Profesional dengan target 1, Simpan
+3. ✅ Detail dan modal Pengaturan menampilkan nilai baru; Pembuat tidak berubah
+
+**Performance**: 4.6s
+**Reliability**: Stabil di 3 run berurutan
+
+### TC38-P: Import soal dari Excel (5.3s)
+**Step-by-Step Execution:**
+1. ✅ Buka Import Excel dan unduh template (.xlsx dengan kolom yang benar)
+2. ✅ Unggah berkas 2 baris valid; ringkasan 2 baris siap, 0 ditolak
+3. ✅ Import mode Tambahkan; pesan 2 soal di-import dan kedua soal tampil
+
+**Performance**: 5.3s
+**Reliability**: Stabil di 3 run berurutan
+
+### TC39-P: Salin soal dari paket lain (6s)
+**Step-by-Step Execution:**
+1. ✅ Buka Salin dari paket lain dan pilih paket sumber dengan soal paling sedikit
+2. ✅ Klik Salin; muncul pesan butir soal disalin
+3. ✅ Jumlah soal paket bertambah sebanyak soal sumber; paket sumber tidak berubah
+
+**Performance**: 6s
+**Reliability**: Stabil di 3 run berurutan
+
+### TC40-N: Import Excel menolak baris tidak valid (4.7s)
+**Step-by-Step Execution:**
+1. ✅ Unggah berkas 3 baris: valid, tanpa kunci, kompetensi Profesional
+2. ✅ Ringkasan 1 baris siap, 2 ditolak dengan alasan Kunci kosong dan kompetensi tidak dipakai di paket ini
+3. ✅ Import; hanya baris valid yang masuk
+
+**Performance**: 4.7s
+**Reliability**: Stabil di 3 run berurutan
+
+### TC41-N: Endpoint Kelola Soal pada paket milik orang lain ditolak (8.1s)
+**Step-by-Step Execution:**
+1. ✅ I-1 mengirim POST question/create, import, copy-from, soal delete, dan soal move ke paket Admin; semua ditolak (bukan 500)
+2. ✅ I-2 mengirim kelima request ke paket milik I-1; semua ditolak
+3. ✅ Jumlah soal paket Admin dan paket I-1 tidak berubah
+
+**Performance**: 8.1s
+**Reliability**: Stabil di 3 run berurutan
+
+### TC42-N: Validasi form soal (20.8s)
+**Step-by-Step Execution:**
+1. ✅ Simpan tanpa kunci: pesan Kunci wajib ditandai
+2. ✅ Simpan tanpa kompetensi: pesan Kompetensi wajib dipilih
+3. ✅ Simpan dengan pilihan C kosong: pesan Pilihan C masih kosong; jumlah soal tidak bertambah
+
+**Performance**: 20.8s
+**Reliability**: Stabil di 3 run berurutan
+
 
 ---
 
@@ -646,8 +828,8 @@ _(Negative & Edge Case tidak ditampilkan di section ini — verifikasi cukup lew
 ## Quality Metrics
 
 ### Test Reliability
-- **Success Rate**: 100% (32 dari 32 TC)
-- **Flakiness**: TC30-E dan TC31-E sempat flaky pada run awal (race dengan redirect htmx setelah Simpan); diperbaiki dengan menunggu hasil POST dan redirect, lalu stabil di run-run berikutnya. TC23-N semula Fail karena kesalahan test (kompetensi bawaan tidak dihapus), diperbaiki dan stabil
+- **Success Rate**: 100% (42 dari 42 TC)
+- **Flakiness**: TC30-E dan TC31-E sempat flaky pada run awal (race dengan redirect htmx setelah Simpan); diperbaiki dengan menunggu hasil POST dan redirect, lalu stabil di run-run berikutnya. TC33-P sampai TC42-N sempat gagal pada run awal karena parser daftar soal di POM dan penghitungan total Bobot (lihat Observation 8), diperbaiki di test; 3 run penuh terakhir 42/42. TC23-N semula Fail karena kesalahan test (kompetensi bawaan tidak dihapus), diperbaiki dan stabil
 - **Retry Required**: 0
 
 ### Code Quality
@@ -675,6 +857,9 @@ _(Negative & Edge Case tidak ditampilkan di section ini — verifikasi cukup lew
 5. TC09-P, TC11-P, dan TC24-N yang bertanda ⚠️ di Expected terverifikasi sesuai dugaan: Edit dan Hapus ada di baris paket milik sendiri, Kelola Soal dan Tambah Soal tersedia, dan kode ganda ditolak.
 6. Folder `results/*/*/screenshots/` masih ter-gitignore (baris di `.gitignore`), padahal alur kit ini menaruh screenshot di git. Gambar di report ini tidak akan ikut ter-push sebelum aturan itu dihapus.
 7. Pembersihan data memakai endpoint hapus yang sama dengan tombol Hapus, bukan klik UI per paket.
+8. **Import Excel dan bobot**: total Bobot paket wajib tepat 100%. Baris tanpa Bobot dibagi otomatis hanya jika masih ada sisa; pada paket yang sudah penuh, baris tanpa Bobot ditolak ("Sisa bobot paket 0% tidak cukup…") dan Bobot eksplisit yang membuat total bukan 100% menggagalkan seluruh import. Test Import memakai paket kosong terpisah.
+9. **Salin dari paket lain**: butir yang disalin ke paket yang bobotnya sudah penuh diberi Bobot 0% dengan pesan penjelasan.
+10. **Pengaturan Paket** memakai form yang sama dengan Edit paket di daftar (POST /instruktur/paket-soal/<id>/edit/).
 
 ### 💡 Potential Improvements
 1. Tambah akun Instruktur SMK dan Instruktur Kabupaten/Kota jenjang lain agar matriks tingkat × jenjang lengkap.
@@ -684,18 +869,19 @@ _(Negative & Edge Case tidak ditampilkan di section ini — verifikasi cukup lew
 
 ## Conclusion
 
-Menu Paket Soal untuk role Instruktur sudah ter-deploy di staging dan memenuhi seluruh acceptance criteria tiket 00166M: 32 dari 32 TC lulus, termasuk semua 10 TC P1 (akses, filter jenjang, kepemilikan, dan pembatasan di BE). Tidak ada temuan terbuka.
+Menu Paket Soal untuk role Instruktur sudah ter-deploy di staging dan memenuhi seluruh acceptance criteria tiket 00166M: 42 dari 42 TC lulus, termasuk semua 12 TC P1 (akses, filter jenjang, kepemilikan, pembatasan di BE, serta tambah soal dan endpoint Kelola Soal). Flow Kelola Soal (tambah, edit, hapus, ubah urutan, Pengaturan Paket, Import Excel, Salin dari paket lain) kini teruji end-to-end. Tidak ada temuan terbuka.
 
 ### Key Results:
 ✅ Menu Paket Soal tersedia untuk Instruktur Nasional, Provinsi, dan Kabupaten
 ✅ Daftar, detail, preview, dan pencarian hanya menampilkan jenjang akun (SD, SMP, SMA, TK-PAUD)
 ✅ Instruktur dapat membuat dan mengubah paket miliknya; paket Admin dan instruktur lain hanya bisa dilihat, dipakai, dan diduplikat
 ✅ Request langsung ke BE untuk mengubah, menghapus, atau mempublikasikan paket orang lain ditolak
+✅ Kelola Soal berjalan lengkap: tambah, edit, hapus, ubah urutan, Pengaturan Paket, Import Excel, dan Salin dari paket lain; endpoint Kelola Soal paket orang lain ditolak
 ✅ Validasi form sama dengan Admin: nama, kode, kode ganda, dan AKG tanpa kompetensi ditolak dengan pesan
 
 ### Quality Assessment:
 - **Functionality**: ✅ Sesuai tiket
-- **Performance**: ✅ Setiap TC selesai kurang dari 13 detik
+- **Performance**: ✅ Setiap TC selesai kurang dari 21 detik
 - **User Experience**: ✅ Jenjang otomatis dengan penjelasan, pembuat jelas, aksi dibatasi untuk paket orang lain
 
 **Overall Status**: Siap lanjut UAT untuk cakupan tiket; yang masih terbuka hanya akun SMK (G-01) dan konfirmasi PO untuk perilaku instruktur tanpa jenjang.

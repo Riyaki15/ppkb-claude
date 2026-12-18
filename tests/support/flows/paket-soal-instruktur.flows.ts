@@ -1,11 +1,12 @@
 // PURE MODULE — no test() registration. Safe to import from specs and suites.
 import type { Browser, BrowserContext, Page } from "@playwright/test";
+import ExcelJS from "exceljs";
 import { expect, test } from "../fixtures";
 import type { SuiteContext } from "../suite-context";
 import { authStatePath, type Role } from "../helpers/auth-state";
 import { uniqueId } from "../helpers/run-id";
 import { InstrukturPaketSoalListPage, type PaketRow } from "../pages/instruktur/paket-soal/InstrukturPaketSoalListPage";
-import { InstrukturPaketSoalDetailPage } from "../pages/instruktur/paket-soal/[paketId]/InstrukturPaketSoalDetailPage";
+import { InstrukturPaketSoalDetailPage, type SoalInput } from "../pages/instruktur/paket-soal/[paketId]/InstrukturPaketSoalDetailPage";
 import { AdminPaketSoalListPage, type AdminPaketRow } from "../pages/moderation/paket-soal/AdminPaketSoalListPage";
 
 const TEST_NAME = "0014-paket-soal-instruktur-test";
@@ -974,4 +975,369 @@ export async function runTC32E({ page, ctx }: { page: Page; ctx?: SuiteContext }
     expect(row!.creator).toBe(own.creator);
     expect(row!.name).toBe(own.name);
   });
+}
+
+// ---------------------------------------------------------------------------------------------
+// Kelola Soal (TC33-TC42): works on dedicated QA packages owned by I-1, separate from ctx.own
+// ---------------------------------------------------------------------------------------------
+const IMPORT_HEADERS = ["No", "Pertanyaan", "A", "B", "C", "D", "E", "Kunci", "Kompetensi", "Bobot", "Pembahasan"];
+
+// Creates (once per ctx key) a package owned by I-1 with a Pedagogik target and returns its id/code/name.
+async function ensureSoalPaket(browser: Browser, ctx: SuiteContext | undefined, key: string): Promise<Own> {
+  const cached = ctx?.[key] as Own | undefined;
+  if (cached) return cached;
+  const own = await inRole(browser, ACCOUNT.I1, async (page) => {
+    const list = new InstrukturPaketSoalListPage(page);
+    const { name, code } = uniquePaket(`Kelola Soal ${key}`);
+    const id = await list.createPaket({ name, code, kind: "Kuis materi", targets: [{ index: 0, target: "1" }] });
+    track(ctx, ACCOUNT.I1, id);
+    return { id, name, code, creator: "", jenjang: "SD" } satisfies Own;
+  });
+  if (ctx) ctx[key] = own;
+  return own;
+}
+
+function soalInput(label: string, keyIndex = 1): SoalInput {
+  const tag = uniqueTag();
+  return { kategori: "Pedagogik", text: `Soal QA ${label} ${tag}`, choices: ["1", "2", "3", "4"], keyIndex, points: "5" };
+}
+
+// Adds soal through the UI until the package holds at least `min` soal.
+async function seedSoal(page: Page, detail: InstrukturPaketSoalDetailPage, min: number): Promise<void> {
+  while ((await detail.totalSoal()) < min) {
+    const before = await detail.totalSoal();
+    await detail.addSoal(soalInput("seed"));
+    await expect.poll(() => detail.totalSoal(), { message: "soal count after seeding" }).toBe(before + 1);
+  }
+  void page;
+}
+
+async function buildImportFile(rows: Array<Array<string | number | null>>): Promise<Buffer> {
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet("Soal");
+  ws.addRow(IMPORT_HEADERS);
+  for (const r of rows) ws.addRow(r);
+  return Buffer.from(await wb.xlsx.writeBuffer());
+}
+
+export async function runTC33P({ page, ctx }: { page: Page; ctx?: SuiteContext }) {
+  const paket = await ensureSoalPaket(browserOf(page), ctx, "soalPaket");
+  const detail = new InstrukturPaketSoalDetailPage(page);
+  const input = soalInput("tambah");
+  await detail.open(paket.id);
+  const before = await detail.totalSoal();
+  const creatorBefore = await detail.creatorLabel();
+  await test.step("Buka form Tambah Soal", async () => {
+    await detail.openAddForm();
+    await shot(page, "33a", "form-tambah-soal");
+  });
+  await test.step("Isi kompetensi, pertanyaan, pilihan A-D, kunci B, bobot lalu Simpan", async () => {
+    await detail.fillSoalForm(input);
+    await shot(page, "33b", "form-tambah-soal-terisi");
+    await detail.submitSoalForm();
+  });
+  await test.step("Soal tampil di daftar dengan data yang diisi", async () => {
+    await expect.poll(() => detail.totalSoal()).toBe(before + 1);
+    const rows = await detail.soalRows();
+    const row = rows.find((r) => r.text.includes(input.text));
+    expect(row, "new soal must be listed").toBeTruthy();
+    expect(row!.kategori).toBe("Pedagogik");
+    expect(row!.choices).toMatch(/A\s+1\s+B\s+2\s+C\s+3\s+D\s+4/);
+    expect(row!.bobot, "Bobot nilai must be shown").not.toBeNull();
+    expect(await detail.creatorLabel()).toBe(creatorBefore);
+    await shot(page, "33c", "soal-baru-di-daftar");
+  });
+}
+
+export async function runTC34P({ page, ctx }: { page: Page; ctx?: SuiteContext }) {
+  const paket = await ensureSoalPaket(browserOf(page), ctx, "soalPaket");
+  const detail = new InstrukturPaketSoalDetailPage(page);
+  await detail.open(paket.id);
+  await seedSoal(page, detail, 1);
+  const before = await detail.totalSoal();
+  const original = (await detail.soalRows())[0];
+  const newText = `Soal QA ubah ${uniqueTag()}`;
+  await test.step("Buka form Edit Soal berisi data soal", async () => {
+    await detail.openEditSoal(0);
+    expect(await detail.editorText()).toContain(original.text.slice(0, 20));
+    await shot(page, "34a", "form-edit-soal");
+  });
+  await test.step("Ubah pertanyaan dan pindahkan kunci lalu Simpan", async () => {
+    await detail.fillSoalForm({ text: newText, clear: true, keyIndex: 2 });
+    await detail.submitSoalForm();
+  });
+  await test.step("Perubahan tersimpan, urutan dan jumlah tidak berubah", async () => {
+    expect(await detail.totalSoal()).toBe(before);
+    const first = (await detail.soalRows())[0];
+    expect(first.no).toBe(1);
+    expect(first.text).toContain(newText);
+    await shot(page, "34b", "soal-setelah-edit");
+    await detail.openEditSoal(0);
+    expect(await detail.keyIndexChecked(), "new key must be persisted").toBe(2);
+    await detail.cancelSoalForm();
+  });
+}
+
+export async function runTC35P({ page, ctx }: { page: Page; ctx?: SuiteContext }) {
+  const paket = await ensureSoalPaket(browserOf(page), ctx, "soalPaket");
+  const detail = new InstrukturPaketSoalDetailPage(page);
+  await detail.open(paket.id);
+  await seedSoal(page, detail, 2);
+  const before = await detail.totalSoal();
+  const [first, second] = await detail.soalRows();
+  await test.step("Modal Hapus soal? dan Batal", async () => {
+    await detail.openDeleteSoal(0);
+    const text = await detail.modalText();
+    expect(text).toContain("Hapus soal?");
+    expect(text).toMatch(/Soal nomor 1/);
+    await shot(page, "35a", "modal-hapus-soal");
+    await detail.cancelDeleteSoal();
+    expect(await detail.totalSoal(), "Batal must not delete").toBe(before);
+  });
+  await test.step("Konfirmasi Hapus menghapus soal dan menomori ulang", async () => {
+    await detail.openDeleteSoal(0);
+    await detail.confirmDeleteSoal();
+    await expect.poll(() => detail.totalSoal()).toBe(before - 1);
+    const rows = await detail.soalRows();
+    expect(rows.map((r) => r.text).join("|")).not.toContain(first.text);
+    expect(rows[0].no).toBe(1);
+    expect(rows[0].text).toBe(second.text);
+    await shot(page, "35b", "setelah-hapus-soal");
+  });
+}
+
+export async function runTC36P({ page, ctx }: { page: Page; ctx?: SuiteContext }) {
+  const paket = await ensureSoalPaket(browserOf(page), ctx, "soalPaket");
+  const detail = new InstrukturPaketSoalDetailPage(page);
+  await detail.open(paket.id);
+  await seedSoal(page, detail, 2);
+  const [x, y] = await detail.soalRows();
+  await test.step("Klik ↓ pada soal nomor 1", async () => {
+    await shot(page, "36a", "urutan-awal");
+    await detail.moveDown(0);
+    const after = await detail.soalRows();
+    expect([after[0].text, after[1].text]).toEqual([y.text, x.text]);
+    await shot(page, "36b", "setelah-pindah-bawah");
+  });
+  await test.step("Urutan bertahan setelah muat ulang", async () => {
+    await detail.open(paket.id);
+    const reloaded = await detail.soalRows();
+    expect([reloaded[0].text, reloaded[1].text]).toEqual([y.text, x.text]);
+  });
+  await test.step("Klik ↑ pada soal nomor 2 mengembalikan urutan", async () => {
+    await detail.moveUp(1);
+    const back = await detail.soalRows();
+    expect([back[0].text, back[1].text]).toEqual([x.text, y.text]);
+    await shot(page, "36c", "setelah-pindah-atas");
+  });
+}
+
+export async function runTC37P({ page, ctx }: { page: Page; ctx?: SuiteContext }) {
+  const paket = await ensureSoalPaket(browserOf(page), ctx, "pengaturanPaket");
+  const detail = new InstrukturPaketSoalDetailPage(page);
+  const newName = `${paket.name} (atur)`;
+  await detail.open(paket.id);
+  const creatorBefore = await detail.creatorLabel();
+  await test.step("Buka Pengaturan Paket", async () => {
+    await detail.openPengaturan();
+    await expect(page.locator("#paket-name")).toHaveValue(paket.name);
+    await shot(page, "37a", "modal-pengaturan-paket");
+  });
+  await test.step("Ubah nama dan centang Profesional dengan target 1 lalu Simpan", async () => {
+    await page.locator("#paket-name").fill(newName);
+    await page.locator('input[name="kategori"]').nth(1).check();
+    await page.locator('input[name="target_2"]').fill("1");
+    expect((await detail.savePengaturan()).status()).toBeLessThan(400);
+    paket.name = newName;
+  });
+  await test.step("Perubahan tersimpan dan terlihat di detail serta Pengaturan Paket", async () => {
+    await detail.open(paket.id);
+    expect(await detail.mainText()).toContain(newName);
+    expect(await detail.creatorLabel()).toBe(creatorBefore);
+    await detail.openPengaturan();
+    await expect(page.locator("#paket-name")).toHaveValue(newName);
+    await expect(page.locator('input[name="kategori"]').nth(1)).toBeChecked();
+    await expect(page.locator('input[name="target_2"]')).toHaveValue("1");
+    await shot(page, "37b", "pengaturan-tersimpan");
+    await detail.closePengaturan();
+  });
+}
+
+export async function runTC38P({ page, ctx }: { page: Page; ctx?: SuiteContext }) {
+  const paket = await ensureSoalPaket(browserOf(page), ctx, "importPaket");
+  const detail = new InstrukturPaketSoalDetailPage(page);
+  await detail.open(paket.id);
+  const before = await detail.totalSoal();
+  const tag = uniqueTag();
+  await test.step("Unduh template .xlsx", async () => {
+    await detail.openImport();
+    await shot(page, "38a", "modal-import-excel");
+    const download = await detail.downloadTemplate();
+    expect(download.suggestedFilename()).toMatch(/\.xlsx$/i);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.readFile((await download.path()) as string);
+    const headers = (wb.getWorksheet("Soal")?.getRow(1).values as unknown[]).filter((v) => v !== undefined && v !== null);
+    expect(headers).toEqual(IMPORT_HEADERS);
+  });
+  await test.step("Unggah berkas 2 baris valid dan baca ringkasan", async () => {
+    const file = await buildImportFile([
+      [1, `Import QA ${tag} satu`, "5", "6", "7", "8", null, "B", "Pedagogik", null, "Pembahasan satu"],
+      [2, `Import QA ${tag} dua`, "7", "8", "9", "10", null, "C", "Pedagogik", null, null],
+    ]);
+    const summary = await detail.uploadImportFile(`soal-qa-${tag}.xlsx`, file);
+    expect(summary).toMatch(/2 baris siap di-import, 0 baris ditolak/);
+    await shot(page, "38b", "ringkasan-import");
+  });
+  await test.step("Import dengan mode Tambahkan ke soal yang ada", async () => {
+    await detail.confirmImport("append");
+    await expect(page.locator("main")).toContainText(/2 soal di-import/);
+    await expect.poll(() => detail.totalSoal()).toBe(before + 2);
+    const texts = (await detail.soalRows()).map((r) => r.text).join("|");
+    expect(texts).toContain(`Import QA ${tag} satu`);
+    expect(texts).toContain(`Import QA ${tag} dua`);
+    await shot(page, "38c", "soal-hasil-import");
+  });
+}
+
+export async function runTC39P({ page, ctx }: { page: Page; ctx?: SuiteContext }) {
+  const paket = await ensureSoalPaket(browserOf(page), ctx, "soalPaket");
+  const detail = new InstrukturPaketSoalDetailPage(page);
+  await detail.open(paket.id);
+  const before = await detail.totalSoal();
+  await detail.openCopyFrom();
+  const sources = (await detail.copySources()).filter((s) => s.soal > 0 && s.id !== paket.id);
+  expect(sources.length, "at least one source package with soal must be offered").toBeGreaterThan(0);
+  const source = sources.reduce((a, b) => (b.soal < a.soal ? b : a));
+  await shot(page, "39a", "modal-salin-dari-paket-lain");
+  const snapshotSource = async () =>
+    inRole(browserOf(page), ACCOUNT.I1, async (sp) => {
+      const d = new InstrukturPaketSoalDetailPage(sp);
+      await d.open(source.id);
+      return { total: await d.totalSoal(), creator: await d.creatorLabel(), soal: (await d.soalRows()).map((r) => r.text), text: (await d.mainText()).replace(/Menampilkan[^]*$/, "") };
+    });
+  const sourceBefore = await snapshotSource();
+  await test.step("Pilih paket sumber lalu Salin soalnya", async () => {
+    await detail.copyFromSource(source.id);
+  });
+  await test.step("Soal tersalin ke paket sendiri dengan pesan jumlah butir", async () => {
+    await expect(page.locator("main")).toContainText(/butir soal disalin dari paket/i);
+    await expect.poll(() => detail.totalSoal()).toBe(before + source.soal);
+    await shot(page, "39b", "setelah-salin-soal");
+  });
+  await test.step("Paket sumber tidak berubah", async () => {
+    const sourceAfter = await snapshotSource();
+    expect(sourceAfter).toEqual(sourceBefore);
+  });
+}
+
+export async function runTC40N({ page, ctx }: { page: Page; ctx?: SuiteContext }) {
+  const paket = await ensureSoalPaket(browserOf(page), ctx, "importPaketTolak");
+  const detail = new InstrukturPaketSoalDetailPage(page);
+  await detail.open(paket.id);
+  const before = await detail.totalSoal();
+  const tag = uniqueTag();
+  await detail.openImport();
+  const file = await buildImportFile([
+    [1, `Import QA ${tag} valid`, "5", "6", "7", "8", null, "B", "Pedagogik", null, null],
+    [2, `Import QA ${tag} tanpa kunci`, "5", "6", "7", "8", null, null, "Pedagogik", null, null],
+    [3, `Import QA ${tag} kompetensi lain`, "5", "6", "7", "8", null, "B", "Profesional", null, null],
+  ]);
+  await test.step("Ringkasan menolak baris tidak valid", async () => {
+    const summary = await detail.uploadImportFile(`soal-qa-${tag}.xlsx`, file);
+    expect(summary).toMatch(/1 baris siap di-import, 2 baris ditolak/);
+    expect(summary).toMatch(/Baris 3\s*—\s*Kunci kosong|Baris \d+\s*—\s*Kunci kosong/);
+    expect(summary).toMatch(/Kompetensi 'Profesional' tidak boleh dipakai di paket ini/);
+  });
+  await test.step("Hanya baris valid yang masuk", async () => {
+    await detail.confirmImport("append");
+    await expect.poll(() => detail.totalSoal()).toBe(before + 1);
+    const texts = (await detail.soalRows()).map((r) => r.text).join("|");
+    expect(texts).toContain(`Import QA ${tag} valid`);
+    expect(texts).not.toContain(`Import QA ${tag} tanpa kunci`);
+    expect(texts).not.toContain(`Import QA ${tag} kompetensi lain`);
+  });
+}
+
+export async function runTC41N({ page, ctx }: { page: Page; ctx?: SuiteContext }) {
+  // `page` is logged in as I-1: target = Admin package; then I-2 targets I-1's own package.
+  const browser = browserOf(page);
+  const adminPaket = await pickAdmin(browser, ctx, ALLOWED_JENJANG[ACCOUNT.I1]);
+  const own = await ensureSoalPaket(browser, ctx, "soalPaket");
+  await inRole(browser, ACCOUNT.I1, async (p1) => {
+    const d = new InstrukturPaketSoalDetailPage(p1);
+    await d.open(own.id);
+    await seedSoal(p1, d, 1);
+  });
+  // Real soal ids (read from the owner's own view) so the request is not rejected merely for a missing object.
+  const soalIdOf = async (role: Role, path: string): Promise<string> =>
+    inRole(browser, role, async (_p, c) => {
+      const html = (await http(c, "GET", path)).text;
+      return (html.match(/\/soal\/(\d+)\/(?:delete|move)\//) ?? [])[1] ?? "0";
+    });
+  const adminSoalId = await soalIdOf(ACCOUNT.ADMIN, `/moderation/paket-soal/${adminPaket.id}/`);
+  const ownSoalId = await soalIdOf(ACCOUNT.I1, `/instruktur/paket-soal/${own.id}/`);
+  const countOf = async (role: Role, path: string) =>
+    inRole(browser, role, async (p) => {
+      await p.goto(path, { waitUntil: "domcontentloaded" });
+      return ((await p.locator("main").innerText()).replace(/\s+/g, " ").match(/Semua (\d+)/) ?? [])[1] ?? "?";
+    });
+  const adminCountBefore = await countOf(ACCOUNT.ADMIN, `/moderation/paket-soal/${adminPaket.id}/`);
+  const ownCountBefore = await countOf(ACCOUNT.I1, `/instruktur/paket-soal/${own.id}/`);
+  const attack = async (context: BrowserContext, paketId: string, soalId: string, label: string) => {
+    const hx = `/instruktur/hx/paket/paket-soal/${paketId}`;
+    expectDenied(`${label} question/create`, await http(context, "POST", `${hx}/question/create/`, { kategori: "1", correct_choice_pick: "0", choice_text: ["a", "b", "c", "d"], points: "5" }));
+    expectDenied(`${label} import`, await http(context, "POST", `${hx}/import/`, { mode: "append" }));
+    expectDenied(`${label} copy-from`, await http(context, "POST", `${hx}/copy-from/`, { source: adminPaket.id }));
+    expectDenied(`${label} soal delete`, await http(context, "POST", `${hx}/soal/${soalId}/delete/`, {}));
+    expectDenied(`${label} soal move`, await http(context, "POST", `${hx}/soal/${soalId}/move/`, { direction: "down" }));
+  };
+  await new InstrukturPaketSoalListPage(page).openAndWait();
+  await test.step("I-1 menyerang endpoint Kelola Soal paket Admin", async () => {
+    await attack(page.context(), adminPaket.id, adminSoalId, "I-1 -> paket Admin");
+  });
+  await test.step("I-2 menyerang endpoint Kelola Soal paket milik I-1", async () => {
+    await inRole(browser, ACCOUNT.I2, async (p2, c2) => {
+      await new InstrukturPaketSoalListPage(p2).openAndWait();
+      await attack(c2, own.id, ownSoalId, "I-2 -> paket I-1");
+    });
+  });
+  await test.step("Jumlah soal kedua paket tidak berubah", async () => {
+    expect(await countOf(ACCOUNT.ADMIN, `/moderation/paket-soal/${adminPaket.id}/`)).toBe(adminCountBefore);
+    expect(await countOf(ACCOUNT.I1, `/instruktur/paket-soal/${own.id}/`)).toBe(ownCountBefore);
+  });
+}
+
+export async function runTC42N({ page, ctx }: { page: Page; ctx?: SuiteContext }) {
+  const paket = await ensureSoalPaket(browserOf(page), ctx, "soalPaket");
+  const detail = new InstrukturPaketSoalDetailPage(page);
+  const cases: Array<{ label: string; fill: () => Promise<void>; message: RegExp }> = [
+    {
+      label: "tanpa kunci",
+      fill: () => detail.fillSoalForm({ kategori: "Pedagogik", text: "Tanpa kunci QA", choices: ["a", "b", "c", "d"] }),
+      message: /Kunci wajib ditandai\./,
+    },
+    {
+      label: "tanpa kompetensi",
+      fill: () => detail.fillSoalForm({ text: "Tanpa kompetensi QA", choices: ["a", "b", "c", "d"], keyIndex: 0 }),
+      message: /Kompetensi wajib dipilih\./,
+    },
+    {
+      label: "pilihan C dan D kosong",
+      fill: () => detail.fillSoalForm({ kategori: "Pedagogik", text: "Pilihan kosong QA", choices: ["a", "b", "", ""], keyIndex: 0 }),
+      message: /Pilihan C masih kosong\. Isi atau hapus pilihan tersebut\./,
+    },
+  ];
+  for (const c of cases) {
+    await test.step(`Simpan soal ${c.label}`, async () => {
+      await detail.open(paket.id);
+      const before = await detail.totalSoal();
+      await detail.openAddForm();
+      await c.fill();
+      await detail.submitSoalForm();
+      await expect(page.locator("#pq-kategori"), "modal must stay open").toBeVisible();
+      expect(await detail.modalText()).toMatch(c.message);
+      await detail.open(paket.id);
+      expect(await detail.totalSoal(), "no soal may be added").toBe(before);
+    });
+  }
 }
