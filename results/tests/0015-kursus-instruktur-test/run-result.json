@@ -1,0 +1,458 @@
+{
+ "TC01-P": {
+  "status": "passed",
+  "ms": 1483,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC02-P": {
+  "status": "passed",
+  "ms": 926,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC03-P": {
+  "status": "passed",
+  "ms": 1291,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC04-P": {
+  "status": "passed",
+  "ms": 2685,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC05-P": {
+  "status": "passed",
+  "ms": 4252,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC06-P": {
+  "status": "passed",
+  "ms": 1789,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC07-P": {
+  "status": "passed",
+  "ms": 2138,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC08-P": {
+  "status": "failed",
+  "ms": 3009,
+  "errs": [
+   "Error: baris Dibuat oleh menampilkan nama pembuat dan tanggal/waktu | expect(received).toMatch(expected) | Expected pattern: /\\d{1,2} \\w{3} \\d{4}/"
+  ],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC09-P": {
+  "status": "passed",
+  "ms": 3138,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC10-P": {
+  "status": "passed",
+  "ms": 4530,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC11-P": {
+  "status": "passed",
+  "ms": 2559,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC12-P": {
+  "status": "passed",
+  "ms": 3763,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC13-P": {
+  "status": "passed",
+  "ms": 3038,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC14-P": {
+  "status": "passed",
+  "ms": 2157,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC15-P": {
+  "status": "passed",
+  "ms": 4064,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC16-P": {
+  "status": "passed",
+  "ms": 3220,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC17-P": {
+  "status": "passed",
+  "ms": 2703,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC18-P": {
+  "status": "passed",
+  "ms": 3689,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC19-P": {
+  "status": "passed",
+  "ms": 3407,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC20-N": {
+  "status": "passed",
+  "ms": 696,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC21-N": {
+  "status": "passed",
+  "ms": 709,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC22-N": {
+  "status": "passed",
+  "ms": 605,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC23-N": {
+  "status": "passed",
+  "ms": 691,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC24-N": {
+  "status": "passed",
+  "ms": 471,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC25-N": {
+  "status": "passed",
+  "ms": 896,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC26-N": {
+  "status": "passed",
+  "ms": 976,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC27-N": {
+  "status": "passed",
+  "ms": 2534,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC28-N": {
+  "status": "passed",
+  "ms": 845,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC29-N": {
+  "status": "passed",
+  "ms": 1670,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC30-N": {
+  "status": "passed",
+  "ms": 2772,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC31-N": {
+  "status": "passed",
+  "ms": 924,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC32-N": {
+  "status": "passed",
+  "ms": 2003,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC33-N": {
+  "status": "passed",
+  "ms": 970,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC34-N": {
+  "status": "passed",
+  "ms": 1888,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC35-N": {
+  "status": "passed",
+  "ms": 2557,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC36-N": {
+  "status": "passed",
+  "ms": 1752,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC37-N": {
+  "status": "passed",
+  "ms": 838,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC38-N": {
+  "status": "passed",
+  "ms": 1738,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC39-N": {
+  "status": "passed",
+  "ms": 17362,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC40-N": {
+  "status": "passed",
+  "ms": 2362,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC41-N": {
+  "status": "passed",
+  "ms": 2438,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC42-N": {
+  "status": "passed",
+  "ms": 2945,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC43-E": {
+  "status": "passed",
+  "ms": 5056,
+  "errs": [],
+  "ann": [
+   "Langkah 'peserta menyelesaikan pelajaran tambahan' tidak bisa dijalankan: pelajaran peserta2 berurutan dan terkunci. Hanya kekekalan progres K-1 setelah pengarsipan yang diverifikasi."
+  ],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC44-E": {
+  "status": "passed",
+  "ms": 4347,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC46-E": {
+  "status": "passed",
+  "ms": 3099,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC47-E": {
+  "status": "passed",
+  "ms": 3722,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC48-E": {
+  "status": "passed",
+  "ms": 6876,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC49-E": {
+  "status": "passed",
+  "ms": 2903,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ },
+ "TC50-E": {
+  "status": "passed",
+  "ms": 847,
+  "errs": [],
+  "ann": [
+   "Langkah 'Instruktur mengubah isi pelajaran Quiz' tidak dapat dijalankan: pelajaran Quiz Admin baca-saja bagi Instruktur, dan Quiz peserta2 masih terkunci (berurutan) sehingga jawaban belum bisa dibuat."
+  ],
+  "tags": [
+   "p1"
+  ]
+ },
+ "TC45-E": {
+  "status": "passed",
+  "ms": 1346,
+  "errs": [],
+  "ann": [],
+  "tags": [
+   "p2"
+  ]
+ }
+}

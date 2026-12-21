@@ -1,0 +1,95 @@
+{
+ "format": 1,
+ "test": "0015",
+ "tanggal": "2026-12-21",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00167B",
+ "tiket": {
+  "00167B": {
+   "asal": "salinan",
+   "disalin": "2026-12-21",
+   "sumber": "web",
+   "hash": "1967073a7345",
+   "sections": {
+    "Role User": [
+     "Instruktur: pengguna utama menu Kursus baru.",
+     "Admin: pemilik Struktur Konten utama. Admin menugaskan Instruktur dan punya akses penuh ke pelajaran tambahan dan Sub Quiz."
+    ],
+    "User Stories": [
+     "Sebagai Instruktur, saya ingin melihat kursus yang ditugaskan kepada saya agar saya bisa mengakses detail dan Struktur Kontennya.",
+     "Sebagai Instruktur, saya ingin mengubah isi konten pelajaran milik Admin (PDF/dokumen, video, teks, gambar, link) tanpa mengubah judul, struktur, atau urutannya.",
+     "Sebagai Instruktur, saya ingin menambahkan pelajaran tambahan pada bagian/materi yang sudah dibuat Admin.",
+     "Sebagai Instruktur, saya ingin membuat dan mengelola Sub Quiz milik saya sendiri.",
+     "Sebagai Admin, saya ingin Struktur Konten utama tetap terjaga. Saya juga ingin bisa melihat, mengubah, dan menghapus semua pelajaran tambahan dan Sub Quiz buatan Instruktur."
+    ],
+    "Goal / Expected Result": [
+     "Role Instruktur memiliki menu Kursus yang memakai fitur Kursus Admin yang sudah ada. Tidak ada modul atau struktur kursus baru. Perbedaannya hanya pada hak akses.",
+     "Instruktur hanya melihat dan mengakses kursus yang memenuhi kedua ketentuan akses, di UI, URL langsung, dan API.",
+     "Struktur Konten Admin tidak berubah akibat tindakan Instruktur.",
+     "Role Instrutur hanya melihat detail pengaturan kursus. untuk fitur duplikasi, edit kursus, atur kelas tidak bisa dilakukan instruktur",
+     "Setiap pembuatan dan perubahan tercatat (created_by, created_at, updated_by, updated_at) dan ditampilkan di UI."
+    ],
+    "URL": [
+     "https://ppkb-pai.internal.impstudio.id/moderation/all-courses/",
+     "Menu Kursus Instruktur memakai halaman Kursus Admin yang sudah ada."
+    ],
+    "Fields": [
+     "Pelajaran (Admin dan tambahan): konten (PDF/dokumen, video, teks/deskripsi, gambar, link, dan jenis lain dari editor Admin), created_by, created_at, updated_by, updated_at, penanda \"dibuat oleh Instruktur\", status arsip (soft delete).",
+     "Sub Quiz: created_by, created_at, updated_by, updated_at, dan field yang sudah ada pada fitur Sub Quiz Admin.",
+     "Informasi terakhir diperbarui (tampil di detail konten): nama pengguna dan tanggal/waktu perubahan.",
+     "Data akses: jenjang mengajar pada profil Instruktur, jenjang kursus, dan daftar Instruktur Pengajar pada Pengaturan Kursus."
+    ],
+    "Flow": [
+     "Instruktur membuka menu Kursus. Sistem hanya menampilkan kursus dengan jenjang yang sama dengan jenjang mengajar di profil Instruktur dan yang menambahkan Instruktur sebagai Instruktur Pengajar.",
+     "Instruktur membuka detail kursus dan klik aksi Konten serta seluruh Struktur Konten Admin (bagian, materi, pelajaran, Sub Quiz) dalam mode baca.",
+     "Mengubah konten pelajaran Admin:",
+     "Menambah pelajaran tambahan:",
+     "Menambah Sub Quiz:",
+     "Admin dapat melihat, menambah, mengubah, dan menghapus seluruh pelajaran tambahan dan Sub Quiz."
+    ],
+    "Constraint": [
+     "Kursus yang tidak memenuhi salah satu ketentuan akses tidak ditampilkan dan tidak dapat diakses, termasuk lewat URL langsung dan API. Validasi dilakukan di backend (otorisasi), bukan hanya di UI.",
+     "Instruktur tidak dapat menambah, mengubah, menghapus, atau mengatur ulang bagian, materi, judul bagian, judul/urutan pelajaran, dan Sub Quiz buatan Admin.",
+     "Instruktur tidak dapat menghapus pelajaran Admin. Instruktur hanya mengubah isi konten pelajaran Admin.",
+     "Instruktur hanya dapat mengubah dan mengarsipkan pelajaran tambahan dan Sub Quiz yang dibuat sendiri. Milik Admin atau Instruktur lain tidak boleh diubah atau dihapus. Ini divalidasi di backend.",
+     "Pengarsipan memakai soft delete agar riwayat dan progres peserta tetap ada.",
+     "Perubahan konten tidak boleh menghilangkan progres belajar atau jawaban peserta yang sudah tersimpan.",
+     "Pelajaran tambahan dan Sub Quiz tidak boleh mengubah urutan atau Struktur Konten utama Admin.",
+     "Memakai ulang komponen, editor, dan mekanisme dari role Admin. Tidak membuat modul kursus baru.",
+     "Deskripsi requirement dari user terpotong di bagian akhir poin Sub Quiz (\"...Struktur Konten utama yan\"). Maksudnya diasumsikan sama dengan poin pelajaran tambahan, yaitu tidak mengubah Struktur Konten utama. Perlu dikonfirmasi."
+    ],
+    "To Do": [
+     "Tambahkan menu Kursus pada navigasi role Instruktur dan route yang memakai halaman Kursus Admin.",
+     "Buat filter akses kursus (jenjang mengajar di profil dan Instruktur Pengajar di Pengaturan Kursus) pada list, detail, URL langsung, dan API.",
+     "Tampilkan Struktur Konten Admin dalam mode baca untuk Instruktur. Sembunyikan atau nonaktifkan aksi tambah/ubah/hapus/urut bagian dan materi.",
+     "Buat policy/otorisasi per role dan per kepemilikan untuk konten pelajaran, pelajaran tambahan, dan Sub Quiz.",
+     "Aktifkan perubahan isi konten pelajaran Admin oleh Instruktur, tanpa judul, struktur, urutan, atau hapus. Pastikan progres dan jawaban peserta aman.",
+     "Implementasikan tambah pelajaran tambahan dengan editor Admin, dengan penanda \"dibuat oleh Instruktur\" dan pencatatan created_by dan created_at.",
+     "Implementasikan ubah dan arsip (soft delete) pelajaran tambahan milik sendiri. Admin dapat melihat, mengubah, dan menghapus semua.",
+     "Implementasikan tambah dan ubah Sub Quiz milik sendiri. Instruktur dapat melihat Sub Quiz Admin dan Instruktur lain. Admin punya akses penuh.",
+     "Tambah atau pastikan kolom created_by, created_at, updated_by, updated_at (dan status soft delete) pada entitas terkait, lengkap dengan migrasi dan pengisian otomatis saat simpan.",
+     "Tampilkan info terakhir diperbarui (nama pengguna dan tanggal/waktu) pada detail konten, pelajaran tambahan, dan Sub Quiz.",
+     "Buat test untuk otorisasi (akses URL/API langsung, kepemilikan, role), soft delete, dan integritas progres."
+    ],
+    "Acceptance Criteria": [
+     "Instruktur hanya melihat kursus yang jenjangnya sesuai profil dan yang menugaskannya sebagai Instruktur Pengajar. Akses ke kursus lain lewat URL atau API ditolak.",
+     "Instruktur dapat melihat detail kursus dan seluruh Struktur Konten Admin.",
+     "Instruktur tidak dapat mengubah, menghapus, atau mengurutkan bagian, materi, judul, pelajaran Admin, dan Sub Quiz Admin.",
+     "Instruktur dapat mengubah isi konten pelajaran Admin (dokumen, video, teks, gambar, link, dan lainnya) tanpa kehilangan progres atau jawaban peserta.",
+     "Instruktur tidak dapat menghapus pelajaran Admin.",
+     "Instruktur dapat menambah pelajaran tambahan pada bagian/materi Admin dengan editor yang sama. Pelajaran itu berstatus bagian dari kursus yang sama, bertanda \"dibuat oleh Instruktur\", dan created_by serta created_at tercatat.",
+     "Instruktur hanya dapat mengubah dan mengarsipkan pelajaran tambahan miliknya. Pelajaran tambahan Instruktur lain tidak dapat diubah atau diarsipkan.",
+     "Pengarsipan memakai soft delete dan progres peserta tetap tersimpan.",
+     "Instruktur dapat melihat semua Sub Quiz, menambah Sub Quiz baru, dan hanya mengubah Sub Quiz miliknya sendiri.",
+     "Admin dapat melihat, menambah, mengubah, dan menghapus semua pelajaran tambahan dan Sub Quiz.",
+     "Setiap perubahan memperbarui updated_by dan updated_at, dan UI menampilkan nama pengguna serta tanggal/waktu terakhir diperbarui.",
+     "Penambahan pelajaran tambahan dan Sub Quiz tidak mengubah Struktur Konten utama Admin."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-022",
+ "id": {}
+}
