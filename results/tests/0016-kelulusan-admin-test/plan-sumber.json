@@ -1,0 +1,183 @@
+{
+ "format": 1,
+ "test": "0016",
+ "tanggal": "2026-12-21",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "0016BM",
+ "tiket": {
+  "0016BM": {
+   "asal": "salinan",
+   "disalin": "2026-12-21",
+   "sumber": "web",
+   "hash": "3e703bcec1cb",
+   "sections": {
+    "Role User": [
+     "Admin Pusat LMS PPKB"
+    ],
+    "User Stories": [
+     "Sebagai admin LMS PPKB, saya ingin melihat daftar peserta yang dinyatakan lulus beserta program dan kursus LMS-nya, agar saya bisa memeriksa data kelulusan sebelum dan sesudah dikirim ke SIAGA."
+    ],
+    "Goal / Expected Result": [
+     "Menu Kelulusan tersedia di sidebar admin LMS.",
+     "Tabel kolom: No, Nama, No. Akun, Jenjang, Program, Mode (Daring/Luring).",
+     "Kolom Program menampilkan nama program sesuai penamaan Kemenag (teks), dan di bawahnya baris kecil \"Kursus LMS: [nama kursus]\" bila terhubung, atau \"Kursus LMS: tidak terhubung (kegiatan di luar LMS)\" bila tidak.",
+     "Data yang belum dikirim ke SIAGA diberi penanda \"Belum sinkron\"."
+    ],
+    "URL": [
+     "/admin/kelulusan (usulan). Prototipe: ppkb-lms-kelulusan.html"
+    ],
+    "Fields": [
+     "Pencarian: satu input, mencari di nama dan no. akun (contains, tanpa membedakan huruf besar/kecil).",
+     "Filter Jenjang: Semua jenjang, SD, SMP, SMA, SMK, SLB.",
+     "Filter Pelatihan: Semua pelatihan, daftar kursus LMS, \"Tanpa kursus (di luar LMS)\".",
+     "Jumlah baris per halaman: 10 / 25 / 50."
+    ],
+    "Flow": [
+     "Admin membuka menu Kelulusan → tabel tampil, urut data terbaru di atas.",
+     "Admin mengetik kata kunci dan/atau memilih filter → tabel tersaring, halaman kembali ke 1.",
+     "Admin berpindah halaman lewat pagination."
+    ],
+    "Constraint": [
+     "Pencarian, filter, dan pagination dikerjakan di server (data bisa ribuan baris).",
+     "Nomor urut (No) melanjutkan antarhalaman."
+    ],
+    "To Do": [
+     "Migrasi tabel kelulusan: id, no_akun, nama, jenjang, program (teks), mode, kursus_id (nullable, relasi ke program kursus LMS), status_sinkron, sinkron_at, created_at, updated_at.",
+     "Endpoint/list daftar dengan parameter q, jenjang, kursus (id / none), page, per_page.",
+     "Halaman menu Kelulusan sesuai prototipe, termasuk keadaan kosong."
+    ],
+    "Acceptance Criteria": [
+     "Menu Kelulusan tampil di sidebar admin LMS dan membuka halaman daftar kelulusan",
+     "Tabel menampilkan kolom No, Nama, No. Akun, Jenjang, Program, Mode",
+     "Kolom Program menampilkan teks program Kemenag dan baris \"Kursus LMS: [nama kursus]\" bila terhubung ke kursus",
+     "Data tanpa kursus menampilkan \"Kursus LMS: tidak terhubung (kegiatan di luar LMS)\"",
+     "Pencarian menemukan data berdasarkan sebagian nama atau sebagian no. akun",
+     "Filter Jenjang hanya menampilkan data dengan jenjang terpilih",
+     "Filter Pelatihan menampilkan data kursus terpilih; opsi \"Tanpa kursus\" hanya menampilkan data tanpa kursus",
+     "Pencarian dan kedua filter dapat dipakai bersamaan",
+     "Mengubah pencarian/filter mengembalikan tabel ke halaman 1",
+     "Pagination menampilkan keterangan \"Menampilkan x–y dari z peserta\" dan pilihan 10/25/50 baris",
+     "Data yang belum dikirim ke SIAGA bertanda \"Belum sinkron\"",
+     "Bila tidak ada data yang cocok, tampil pesan keadaan kosong"
+    ]
+   }
+  },
+  "0016BN": {
+   "asal": "salinan",
+   "disalin": "2026-12-21",
+   "sumber": "web",
+   "hash": "5e65666ad477",
+   "sections": {
+    "Role User": [
+     "Admin Pusat LMS PPKB"
+    ],
+    "User Stories": [
+     "Sebagai admin LMS PPKB, saya ingin mengimpor daftar peserta yang lulus dari berkas, dengan atau tanpa kursus LMS, agar kelulusan kegiatan daring maupun luring (termasuk luring di luar LMS) tercatat dan bisa dikirim ke SIAGA."
+    ],
+    "Goal / Expected Result": [
+     "Tombol Import data lulus di halaman Kelulusan membuka modal impor.",
+     "Admin bisa mengunduh template, mengunggah berkas, memilih kursus LMS (opsional), melihat pratinjau hasil validasi, lalu menyimpan baris yang valid.",
+     "Data tersimpan berstatus belum sinkron."
+    ],
+    "URL": [
+     "Modal di /admin/kelulusan. Prototipe: ppkb-lms-kelulusan.html"
+    ],
+    "Fields": [
+     "Template kolom: No. Akun; Nama; Jenjang; Program; Mode. Template tidak memuat kolom kursus.",
+     "Berkas: .xlsx atau .csv, maks. 5 MB.",
+     "Kursus LMS (dropdown, opsional): bawaan \"Tanpa kursus — kegiatan di luar LMS\"; berlaku untuk semua baris dalam satu berkas.",
+     "Program: teks bebas sesuai penamaan Kemenag, wajib diisi.",
+     "Jenjang: SD, SMP, SMA, SMK, SLB. Mode: Daring / Luring."
+    ],
+    "Flow": [
+     "Admin klik Import data lulus → modal berisi petunjuk, tombol Unduh template, dan area unggah.",
+     "Admin unggah berkas → tampil pratinjau: ringkasan (total baris, siap diimpor, bermasalah), dropdown Kursus LMS, dan tabel baris dengan keterangan Valid/alasan error.",
+     "Mengganti pilihan kursus menjalankan ulang validasi duplikat.",
+     "Admin klik Simpan → hanya baris valid yang disimpan dengan kursus_id terpilih (atau null), status belum sinkron → modal tertutup, notifikasi jumlah data tersimpan."
+    ],
+    "Constraint": [
+     "Validasi per baris: no. akun wajib dan terdaftar; nama wajib; jenjang di daftar; program tidak kosong; mode Daring/Luring.",
+     "Duplikat: bila kursus dipilih → kunci no. akun + kursus; tanpa kursus → no. akun + teks program (tanpa membedakan huruf besar/kecil). Dicek di dalam berkas dan terhadap data yang sudah ada.",
+     "Baris bermasalah tidak disimpan; tombol Simpan nonaktif bila tidak ada baris valid."
+    ],
+    "To Do": [
+     "Berkas template unduhan.",
+     "Parser .xlsx/.csv dan validasi per baris.",
+     "Modal impor 2 langkah (unggah → pratinjau) sesuai prototipe.",
+     "Simpan massal ke tabel kelulusan (tiket menu Kelulusan)."
+    ],
+    "Acceptance Criteria": [
+     "Tombol Import data lulus membuka modal impor",
+     "Tombol Unduh template menghasilkan berkas dengan kolom No. Akun, Nama, Jenjang, Program, Mode tanpa kolom kursus",
+     "Berkas .xlsx dan .csv bisa diunggah; berkas lain atau lebih dari 5 MB ditolak dengan pesan",
+     "Pratinjau menampilkan total baris, jumlah siap diimpor, jumlah bermasalah, dan keterangan per baris",
+     "Dropdown Kursus LMS bersifat opsional dengan bawaan \"Tanpa kursus — kegiatan di luar LMS\"",
+     "Baris dengan no. akun tidak terdaftar, nama kosong, jenjang tidak dikenal, program kosong, atau mode selain Daring/Luring ditandai bermasalah",
+     "Dengan kursus dipilih, peserta yang sudah tercatat lulus di kursus yang sama ditandai duplikat",
+     "Tanpa kursus, peserta dengan teks program sama yang sudah tercatat (tanpa kursus) ditandai duplikat",
+     "Baris ganda di dalam berkas yang sama ditandai duplikat",
+     "Mengganti pilihan kursus memperbarui hasil validasi",
+     "Simpan hanya menyimpan baris valid, dengan kursus terpilih atau tanpa kursus, berstatus belum sinkron",
+     "Tombol Simpan nonaktif bila tidak ada baris valid",
+     "Setelah simpan, tabel Kelulusan langsung menampilkan data baru"
+    ]
+   }
+  },
+  "0016BO": {
+   "asal": "salinan",
+   "disalin": "2026-12-21",
+   "sumber": "web",
+   "hash": "a02465ad145e",
+   "sections": {
+    "Role User": [
+     "Admin Pusat LMS PPKB; Sistem (LMS → SIAGA)"
+    ],
+    "User Stories": [
+     "Sebagai admin LMS PPKB, saya ingin mengirim data kelulusan yang belum tersinkron ke SIAGA, agar kelulusan peserta tampil di Portofolio PPKB SIAGA."
+    ],
+    "Goal / Expected Result": [
+     "Tombol Sinkronisasi ke SIAGA di halaman Kelulusan dengan jumlah data belum sinkron.",
+     "Bilah status di atas tabel: jumlah data belum sinkron (atau \"Semua data sudah tersinkron\") dan waktu sinkron terakhir.",
+     "Hanya data belum sinkron yang dikirim; yang berhasil berubah status menjadi tersinkron."
+    ],
+    "URL": [
+     "/admin/kelulusan. Tujuan: endpoint SIAGA penerima kelulusan (tiket SIAGA terima kelulusan)."
+    ],
+    "Fields": [
+     "Payload per data: lms_kelulusan_id, no_akun, nama, jenjang, mode, program (teks Kemenag), lms_program_id (kursus LMS, null bila di luar LMS), lms_program_nama (null bila di luar LMS)."
+    ],
+    "Flow": [
+     "Admin klik Sinkronisasi ke SIAGA → modal konfirmasi berisi jumlah data yang akan dikirim. Bila tidak ada data baru, modal menyatakan semua data sudah tersinkron.",
+     "Admin klik Kirim ke SIAGA → progres pengiriman → hasil: jumlah berhasil, gagal, dan tidak cocok (no. akun tanpa akun SIAGA).",
+     "Data berhasil → status tersinkron + sinkron_at. Data gagal tetap belum sinkron dan bisa dikirim ulang."
+    ],
+    "Constraint": [
+     "Pengiriman berbatch dan idempoten (upsert berdasarkan lms_kelulusan_id), sehingga kirim ulang tidak membuat data ganda.",
+     "Autentikasi client credentials yang sama dengan sinkronisasi program/peserta PPKB.",
+     "Log & retry memakai mekanisme yang sudah ada (0013J3/0013J4)."
+    ],
+    "To Do": [
+     "Service pengiriman kelulusan ke SIAGA + pencatatan log.",
+     "Tombol, badge jumlah, bilah status, dan modal konfirmasi/progres/hasil sesuai prototipe.",
+     "Pembaruan status sinkron per data berdasarkan respons SIAGA."
+    ],
+    "Acceptance Criteria": [
+     "Tombol Sinkronisasi ke SIAGA menampilkan jumlah data belum sinkron; badge hilang bila nol",
+     "Bilah status menampilkan jumlah data belum sinkron dan waktu sinkron terakhir",
+     "Bila tidak ada data belum sinkron, modal menyatakan semua data sudah tersinkron tanpa melakukan pengiriman",
+     "Modal konfirmasi menampilkan jumlah data yang akan dikirim",
+     "Hanya data berstatus belum sinkron yang dikirim",
+     "Payload memuat program (teks Kemenag) serta lms_program_id dan lms_program_nama, keduanya null untuk data tanpa kursus",
+     "Data yang diterima SIAGA berubah menjadi tersinkron dan penanda \"Belum sinkron\" hilang di tabel",
+     "Data gagal tetap belum sinkron dan dapat dikirim ulang",
+     "Mengirim ulang data yang sama tidak membuat data ganda di SIAGA",
+     "Hasil sinkronisasi menampilkan jumlah berhasil, gagal, dan tidak cocok",
+     "Setiap pengiriman tercatat di log integrasi LMS"
+    ]
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-026",
+ "id": {}
+}
