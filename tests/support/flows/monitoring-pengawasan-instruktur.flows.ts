@@ -8,6 +8,8 @@ import { authStatePath, type Role } from "../helpers/auth-state";
 import type { Pengajar } from "../helpers/course-mapping-form";
 import { InstrukturMonitoringPengawasanPage } from "../pages/instruktur/monitoring/InstrukturMonitoringPengawasanPage";
 import { MonitoringPengawasanPage } from "../pages/fasilitator/monitoring/MonitoringPengawasanPage";
+import { UsersListPage } from "../pages/moderation/users/UsersListPage";
+import { UserEditFormPage } from "../pages/moderation/users/[userId]/edit/UserEditFormPage";
 import { AdminCourseMappingEditPage } from "../pages/moderation/all-courses/[courseId]/edit/AdminCourseMappingEditPage";
 
 const TEST_NAME = "0010-monitoring-pengawasan-instruktur-test";
@@ -33,7 +35,8 @@ const ACCOUNT = {
 
 const SERVER_ERROR_RE = /Server Error \(500\)|Traceback|OperationalError|ProgrammingError|SQLSTATE|You have an error in your SQL/i;
 const DENY_STATUS = [401, 403, 404];
-const EXPECTED_HEADERS = ["PESERTA", "NO. AKUN", "MULAI", "STATUS", "KELUAR LAYAR", "PINDAH TAB", "DIBLOKIR", "AKSI"];
+// Ticket 0016C1: JENJANG sits right after NO. AKUN.
+const EXPECTED_HEADERS = ["PESERTA", "NO. AKUN", "JENJANG", "MULAI", "STATUS", "KELUAR LAYAR", "PINDAH TAB", "DIBLOKIR", "AKSI"];
 
 interface Ids {
   k1: string;
@@ -268,7 +271,7 @@ export async function runTC08P(args: { page: Page; ctx?: SuiteContext }) {
     });
     await test.step("Header, jumlah baris, peserta + status, dan opsi Kuis identik dengan Admin", async () => {
       expect(await pengawasan.headers()).toEqual(await adminPage.headers());
-      const key = (r: { name: string; email: string; noAkun: string; status: string }) => `${r.name}|${r.email}|${r.noAkun}|${r.status}`;
+      const key = (r: { name: string; email: string; noAkun: string; jenjang: string; status: string }) => `${r.name}|${r.email}|${r.noAkun}|${r.jenjang}|${r.status}`;
       const instrukturRows = (await pengawasan.rows()).map(key).sort();
       const adminRows = (await adminPage.rows()).map(key).sort();
       expect(instrukturRows.length).toBe(adminRows.length);
@@ -626,5 +629,215 @@ export async function runTC27E(args: { page: Page; ctx?: SuiteContext }) {
     expect(await pengawasan.rowCount()).toBe(0);
     await expect(pengawasan.emptySearchMessage).toBeVisible();
     expect(await pengawasan.bodyText()).not.toMatch(SERVER_ERROR_RE);
+  });
+}
+
+// =============================================================================================
+// Ticket 0016C1 — kolom Jenjang setelah No. Akun di tabel tab Pengawasan (Admin, Instruktur, Fasilitator)
+// =============================================================================================
+const FASIL_COURSE_RE = /^Kursus Baru Fasil 5$/; // Fasilitator-owned course with participants (24 rows)
+const MIXED_COURSE_RE = /^Pretest PPKB PAI$/; // Admin: participants SD, SMP, and TK-PAUD, several pages
+const MULTI_PAGE_COURSE_RE = /^Pretest PPKB PAI$/;
+
+function expectJenjangAfterNoAkun(headers: string[]) {
+  expect(headers).toEqual(EXPECTED_HEADERS);
+  expect(headers.indexOf("JENJANG"), "JENJANG tepat setelah NO. AKUN").toBe(headers.indexOf("NO. AKUN") + 1);
+}
+
+async function courseIdByText(options: { value: string; text: string }[], re: RegExp): Promise<string> {
+  const hit = options.find((o) => re.test(o.text));
+  if (!hit) throw new Error(`Pelatihan ${re} tidak ada di dropdown: ${options.map((o) => o.text).join(", ")}`);
+  return hit.value;
+}
+
+export async function runTC28P(args: { page: Page; ctx?: SuiteContext }) {
+  const id = loadIds(args.ctx);
+  const { page } = args;
+  const pengawasan = new InstrukturMonitoringPengawasanPage(page);
+  await test.step("Buka Pengawasan K-1 sebagai I-1", async () => {
+    const resp = await pengawasan.openCourse(id.k1);
+    expect(resp?.status()).toBe(200);
+    await expect(pengawasan.bodyRows.first()).toBeVisible();
+    await shot(page, "28", "i1-kolom-jenjang");
+  });
+  await test.step("JENJANG tepat setelah NO. AKUN dan sebelum MULAI (9 header)", async () => {
+    expectJenjangAfterNoAkun(await pengawasan.headers());
+  });
+}
+
+export async function runTC29P(args: { page: Page; ctx?: SuiteContext }) {
+  const id = loadIds(args.ctx);
+  const { page } = args;
+  const admin = new MonitoringPengawasanPage(page);
+  await test.step("Buka Pengawasan K-1 sebagai Admin", async () => {
+    const resp = await admin.openCourse(id.k1);
+    expect(resp?.status()).toBe(200);
+    await expect(admin.bodyRows.first()).toBeVisible();
+    await shot(page, "29", "admin-kolom-jenjang");
+  });
+  await test.step("JENJANG tepat setelah NO. AKUN dan sebelum MULAI (9 header)", async () => {
+    expectJenjangAfterNoAkun(await admin.headers());
+  });
+}
+
+export async function runTC30P(args: { page: Page; ctx?: SuiteContext }) {
+  const { page } = args;
+  const fasil = new MonitoringPengawasanPage(page);
+  await test.step("Buka Pengawasan sebagai Fasilitator dan pilih Kursus Baru Fasil 5", async () => {
+    const resp = await fasil.open();
+    expect(resp?.status()).toBe(200);
+    const courseId = await courseIdByText(await fasil.courseOptions(), FASIL_COURSE_RE);
+    expect((await fasil.openCourse(courseId))?.status()).toBe(200);
+    await expect(fasil.bodyRows.first()).toBeVisible();
+    await shot(page, "30", "fasilitator-kolom-jenjang");
+  });
+  await test.step("JENJANG tepat setelah NO. AKUN dan sebelum MULAI (9 header)", async () => {
+    expectJenjangAfterNoAkun(await fasil.headers());
+    for (const r of await fasil.rows()) expect(r.jenjang, "sel Jenjang tidak boleh kosong").not.toBe("");
+  });
+}
+
+export async function runTC31P(args: { page: Page; ctx?: SuiteContext }) {
+  const id = loadIds(args.ctx);
+  const { page } = args;
+  const pengawasan = new InstrukturMonitoringPengawasanPage(page);
+  const byEmail = new Map<string, string>();
+  await test.step("I-1: catat peserta K-1 beserta nilai kolom JENJANG", async () => {
+    expect((await pengawasan.openCourse(id.k1))?.status()).toBe(200);
+    await expect(pengawasan.bodyRows.first()).toBeVisible();
+    for (const r of await pengawasan.rows()) byEmail.set(r.email, r.jenjang);
+    expect(byEmail.size).toBeGreaterThan(0);
+  });
+  const admin = await openAs(page, "admin");
+  try {
+    await test.step("Admin: bandingkan dengan jenjang di profil tiap peserta", async () => {
+      for (const [email, jenjang] of byEmail) {
+        const list = new UsersListPage(admin.page);
+        await list.visit();
+        await list.search(email);
+        await list.openEditFor(email);
+        const edit = new UserEditFormPage(admin.page);
+        const profile = (await edit.currentJenjangLabel()).trim();
+        // An unset profile value (placeholder option) must show as "-" in the table (0016C1 Goal 4).
+        const expected = !profile || /^-+$|pilih/i.test(profile) ? "-" : profile;
+        expect(jenjang, `Jenjang ${email}`).toBe(expected);
+      }
+    });
+  } finally {
+    await admin.context.close();
+  }
+}
+
+export async function runTC32P(args: { page: Page; ctx?: SuiteContext }) {
+  const id = loadIds(args.ctx);
+  const { page } = args;
+  const pengawasan = new InstrukturMonitoringPengawasanPage(page);
+  let term = "";
+  await test.step("Buka Pengawasan K-1 sebagai I-1 dan ambil email satu peserta", async () => {
+    expect((await pengawasan.openCourse(id.k1))?.status()).toBe(200);
+    await expect(pengawasan.bodyRows.first()).toBeVisible();
+    term = (await pengawasan.rows())[0].email;
+  });
+  await test.step("Cari peserta dengan email itu", async () => {
+    await pengawasan.search(term);
+    await expect(pengawasan.bodyRows.first()).toBeVisible();
+    await shot(page, "32", "cari-dengan-jenjang");
+  });
+  await test.step("Hanya baris cocok tampil, header dan sel Jenjang tetap ada", async () => {
+    expectJenjangAfterNoAkun(await pengawasan.headers());
+    const rows = await pengawasan.rows();
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) {
+      expect(r.text).toContain(term);
+      expect(r.jenjang).not.toBe("");
+    }
+  });
+}
+
+export async function runTC33P(args: { page: Page; ctx?: SuiteContext }) {
+  const { page } = args;
+  const admin = new MonitoringPengawasanPage(page);
+  let firstPage: string[] = [];
+  await test.step("Admin: buka Pengawasan kursus berhalaman banyak, catat halaman 1", async () => {
+    expect((await admin.open())?.status()).toBe(200);
+    const courseId = await courseIdByText(await admin.courseOptions(), MULTI_PAGE_COURSE_RE);
+    expect((await admin.openCourse(courseId))?.status()).toBe(200);
+    await expect(admin.bodyRows.first()).toBeVisible();
+    expectJenjangAfterNoAkun(await admin.headers());
+    firstPage = (await admin.rows()).map((r) => r.text);
+    await shot(page, "33", "paginasi-halaman-1");
+  });
+  await test.step("Klik halaman 2", async () => {
+    await admin.clickPage(2);
+    await expect(admin.bodyRows.first()).toBeVisible();
+    await shot(page, "33", "paginasi-halaman-2");
+  });
+  await test.step("Baris berbeda, header tetap 9 kolom, sel Jenjang terisi", async () => {
+    expectJenjangAfterNoAkun(await admin.headers());
+    const rows = await admin.rows();
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.map((r) => r.text)).not.toEqual(firstPage);
+    for (const r of rows) expect(r.jenjang).not.toBe("");
+  });
+}
+
+export async function runTC34P(args: { page: Page; ctx?: SuiteContext }) {
+  const id = loadIds(args.ctx);
+  const { page } = args;
+  const pengawasan = new InstrukturMonitoringPengawasanPage(page);
+  await test.step("Buka Pengawasan K-1 sebagai I-1", async () => {
+    expect((await pengawasan.openCourse(id.k1))?.status()).toBe(200);
+    await expect(pengawasan.bodyRows.first()).toBeVisible();
+  });
+  await test.step("Isi kolom lain tetap di kolom yang benar", async () => {
+    const cells = await pengawasan.bodyRows.evaluateAll((trs) =>
+      trs.map((tr) => Array.from(tr.querySelectorAll("td")).map((td) => (td.textContent ?? "").replace(/\s+/g, " ").trim())),
+    );
+    expect(cells.length).toBeGreaterThan(0);
+    for (const c of cells) {
+      expect(c[3], "MULAI berformat tanggal-jam").toMatch(/\d{1,2} \p{L}{3,}.*\d{1,2}:\d{2}/u);
+      expect(c[4], "STATUS berisi teks").toMatch(/\p{L}/u);
+      for (const i of [5, 6, 7]) expect(c[i], `kolom ${i} berisi angka`).toMatch(/^\d+$/);
+    }
+  });
+  await test.step("Lihat Aktivitas membuka rincian peserta yang dipilih", async () => {
+    await pengawasan.openFirstAttempt();
+    const first = (await pengawasan.rows())[0];
+    expect(await pengawasan.timelineText()).not.toBe("");
+    await shot(page, "34", "lihat-aktivitas-setelah-jenjang");
+    expect(first.name).not.toBe("");
+  });
+}
+
+export async function runTC36E(args: { page: Page; ctx?: SuiteContext }) {
+  const { page } = args;
+  const admin = new MonitoringPengawasanPage(page);
+  await test.step("Admin: buka Pengawasan Pretest PPKB PAI", async () => {
+    expect((await admin.open())?.status()).toBe(200);
+    const courseId = await courseIdByText(await admin.courseOptions(), MIXED_COURSE_RE);
+    expect((await admin.openCourse(courseId))?.status()).toBe(200);
+    await expect(admin.bodyRows.first()).toBeVisible();
+    await shot(page, "36", "kursus-campuran-jenjang");
+  });
+  await test.step("Nilai JENJANG bervariasi (SD, SMP, TK-PAUD)", async () => {
+    const values = new Set((await admin.rows()).map((r) => r.jenjang));
+    for (const j of ["SD", "SMP", "TK-PAUD"]) expect(values, `jenjang ${j} harus muncul`).toContain(j);
+  });
+}
+
+export async function runTC37E(args: { page: Page; ctx?: SuiteContext }) {
+  const id = loadIds(args.ctx);
+  const { page } = args;
+  const pengawasan = new InstrukturMonitoringPengawasanPage(page);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await test.step("Buka Pengawasan K-1 di viewport 375x812", async () => {
+    expect((await pengawasan.openCourse(id.k1))?.status()).toBe(200);
+    await expect(pengawasan.bodyRows.first()).toBeVisible();
+    await shot(page, "37", "viewport-375");
+  });
+  await test.step("Header JENJANG terlihat dan halaman tidak overflow horizontal", async () => {
+    await expect(pengawasan.headerCells.filter({ hasText: /^\s*Jenjang\s*$/i })).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, "halaman tidak boleh bergulir horizontal").toBeLessThanOrEqual(1);
   });
 }

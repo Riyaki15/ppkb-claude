@@ -13,6 +13,7 @@ export interface SupervisionRow {
   name: string;
   email: string;
   noAkun: string;
+  jenjang: string;
   status: string;
   text: string;
 }
@@ -103,7 +104,9 @@ export class InstrukturMonitoringPengawasanPage {
           name: norm(identity[0]?.textContent),
           email: norm(identity[1]?.textContent),
           noAkun: norm(cells[1]?.textContent),
-          status: norm(cells[3]?.textContent),
+          // Column order since ticket 0016C1: PESERTA, NO. AKUN, JENJANG, MULAI, STATUS, ...
+          jenjang: norm(cells[2]?.textContent),
+          status: norm(cells[4]?.textContent),
           text: norm((tr as HTMLElement).innerText),
         };
       }),
@@ -125,6 +128,12 @@ export class InstrukturMonitoringPengawasanPage {
     const path = await this.attemptButtons.first().getAttribute("hx-get");
     if (!path) throw new Error("Tombol Lihat Aktivitas tidak punya atribut hx-get");
     return path;
+  }
+
+  // Pagination link of the Pengawasan table (25 rows per page); waits for the page query to apply.
+  async clickPage(n: number): Promise<void> {
+    await this.page.locator(`a[href*="page=${n}"]`).first().click();
+    await this.page.waitForURL(new RegExp(`[?&]page=${n}`));
   }
 
   async openFirstAttempt(): Promise<void> {

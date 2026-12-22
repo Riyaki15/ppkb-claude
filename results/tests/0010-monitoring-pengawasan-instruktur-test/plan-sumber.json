@@ -1,7 +1,7 @@
 {
  "format": 1,
  "test": "0010",
- "tanggal": "2026-12-17",
+ "tanggal": "2026-12-22",
  "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
  "tiket_utama": "00163P",
  "tiket": {
@@ -58,9 +58,46 @@
     ],
     "Tabel & Kolom Terkait": []
    }
+  },
+  "0016C1": {
+   "asal": "salinan",
+   "disalin": "2026-12-22",
+   "sumber": "web",
+   "hash": "47cc9390cae8",
+   "sections": {
+    "Role User": [
+     "Admin",
+     "Instruktur",
+     "Fasilitator"
+    ],
+    "User Stories": [
+     "Sebagai admin, instruktur, atau fasilitator, saya ingin melihat informasi Jenjang pada tabel di tab Pengawasan menu Monitoring, sehingga saya dapat mengenali jenjang setiap akun tanpa membuka halaman lain."
+    ],
+    "URL": [
+     "Menu Monitoring → tab Pengawasan"
+    ],
+    "Current Condition": [
+     "Tabel pada tab Pengawasan di menu Monitoring belum menampilkan kolom Jenjang. Informasi jenjang tidak terlihat langsung di samping kolom No. Akun."
+    ],
+    "Goal / Expected Result": [
+     "Tabel pada tab Pengawasan menu Monitoring menampilkan kolom baru Jenjang.",
+     "Kolom Jenjang diletakkan tepat setelah kolom No. Akun.",
+     "Kolom tampil untuk role admin, instruktur, dan fasilitator.",
+     "Data Jenjang sesuai dengan data masing-masing akun, dan tampil \"-\" jika kosong.",
+     "Kolom lain, fitur filter, pencarian, dan paginasi tetap berfungsi normal."
+    ],
+    "To Do": [
+     "Pastikan query/API data tab Pengawasan mengembalikan data Jenjang.",
+     "Tambahkan header dan sel kolom Jenjang setelah No. Akun pada tampilan tabel.",
+     "Verifikasi tampilan untuk role admin, instruktur, dan fasilitator.",
+     "Cek tampilan tabel (lebar kolom/responsif) tidak rusak.",
+     "Lakukan pengujian regresi pada filter, pencarian, dan paginasi."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
   }
  },
  "tiket_tanpa_salinan": [],
- "keputusan_terakhir": "KEP-018",
+ "keputusan_terakhir": "KEP-032",
  "id": {}
 }

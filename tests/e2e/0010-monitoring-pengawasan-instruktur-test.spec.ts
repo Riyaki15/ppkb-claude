@@ -30,6 +30,15 @@ import {
   runTC25E,
   runTC26E,
   runTC27E,
+  runTC28P,
+  runTC29P,
+  runTC30P,
+  runTC31P,
+  runTC32P,
+  runTC33P,
+  runTC34P,
+  runTC37E,
+  runTC36E,
 } from "../support/flows/monitoring-pengawasan-instruktur.flows";
 
 // CLEANUP SKIPPED: test ini hanya membaca (tidak ada POST data). Kursus K-1..K-6 dan akun I-1..I-6 milik test 0008;
@@ -179,6 +188,45 @@ test.describe("0010 Monitoring Pengawasan — tab Pengawasan role Instruktur", (
       });
       test("TC26-E Admin tetap melihat semua pelatihan di tab Pengawasan", { tag: "@p2" }, async ({ page }) => {
         await runTC26E({ page, ctx: specCtx });
+      });
+    });
+
+    test.describe("Kolom Jenjang (tiket 0016C1)", () => {
+      test.describe("Instruktur I-1", () => {
+        test.use({ storageState: authStatePath("instruktur_i1") });
+        test("TC28-P Instruktur melihat kolom JENJANG tepat setelah NO. AKUN", { tag: "@p1" }, async ({ page }) => {
+          await runTC28P({ page, ctx: specCtx });
+        });
+        test("TC31-P Jenjang tiap peserta sama dengan profil akunnya", { tag: "@p1" }, async ({ page }) => {
+          await runTC31P({ page, ctx: specCtx });
+        });
+        test("TC32-P Cari peserta tetap menyaring dan kolom Jenjang tetap tampil", { tag: "@p2" }, async ({ page }) => {
+          await runTC32P({ page, ctx: specCtx });
+        });
+        test("TC34-P Isi kolom lain dan Lihat Aktivitas tidak bergeser", { tag: "@p2" }, async ({ page }) => {
+          await runTC34P({ page, ctx: specCtx });
+        });
+        test("TC37-E Tabel tidak rusak pada layar 375px", { tag: "@p3" }, async ({ page }) => {
+          await runTC37E({ page, ctx: specCtx });
+        });
+      });
+      test.describe("Admin", () => {
+        test.use({ storageState: authStatePath("admin") });
+        test("TC29-P Admin melihat kolom JENJANG tepat setelah NO. AKUN", { tag: "@p1" }, async ({ page }) => {
+          await runTC29P({ page, ctx: specCtx });
+        });
+        test("TC33-P Halaman 2 tetap menampilkan kolom Jenjang", { tag: "@p2" }, async ({ page }) => {
+          await runTC33P({ page, ctx: specCtx });
+        });
+        test("TC36-E Kursus campuran menampilkan jenjang berbeda per baris", { tag: "@p3" }, async ({ page }) => {
+          await runTC36E({ page, ctx: specCtx });
+        });
+      });
+      test.describe("Fasilitator", () => {
+        test.use({ storageState: authStatePath("fasilitator") });
+        test("TC30-P Fasilitator melihat kolom JENJANG tepat setelah NO. AKUN", { tag: "@p1" }, async ({ page }) => {
+          await runTC30P({ page, ctx: specCtx });
+        });
       });
     });
   });
