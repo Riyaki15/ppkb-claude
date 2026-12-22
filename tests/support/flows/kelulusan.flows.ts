@@ -95,7 +95,7 @@ async function importAndSave(page: Page, rows: ImportRow[], kursusLabel?: string
 }
 
 /** Make sure there is at least one unsynced row (imports 3 fresh rows when the badge is 0). */
-async function ensureUnsynced(page: Page): Promise<number> {
+export async function ensureUnsynced(page: Page): Promise<number> {
   const k = new KelulusanPage(page);
   await k.openAndWait();
   let n = await k.syncBadgeCount();

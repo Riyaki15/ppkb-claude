@@ -1,6 +1,26 @@
 import { test } from "../support/fixtures";
 import { authStatePath, EMPTY_STATE } from "../support/helpers/auth-state";
 import {
+  runTC72P,
+  runTC73P,
+  runTC74P,
+  runTC75P,
+  runTC76P,
+  runTC77P,
+  runTC78P,
+  runTC79N,
+  runTC80N,
+  runTC81N,
+  runTC82N,
+  runTC83N,
+  runTC84N,
+  runTC85N,
+  runTC86N,
+  runTC87N,
+  runTC88E,
+  runTC89E,
+} from "../support/flows/kelulusan-instruktur.flows";
+import {
   createCtx,
   ensureSeed,
   runTC01P,
@@ -310,6 +330,66 @@ test.describe("0016 Kelulusan — daftar, impor, dan sinkronisasi ke SIAGA", () 
     });
     test("TC70-N Hasil tidak cocok (no. akun tanpa akun SIAGA) ditampilkan", { tag: "@p2" }, async ({ page }) => {
       await runTC70N({ page, ctx: specCtx });
+    });
+  });
+
+  // Tiket 0016BS: menu Kelulusan role Instruktur Nasional (baca saja). Sesi default = Nasional + SD (instruktur_i1); TC lain memakai konteks sendiri.
+  // Ditaruh sebelum kirim sungguhan: TC78-P butuh data belum dikirim, TC85-N membandingkan badge dan log sebelum/sesudah.
+  test.describe("Instruktur Nasional — menu Kelulusan baca saja (0016BS)", () => {
+    test.use({ storageState: authStatePath("instruktur_i1") });
+    test("TC72-P Menu Kelulusan tampil di sidebar Instruktur Nasional dan membuka halaman daftar", { tag: "@p1" }, async ({ page }) => {
+      await runTC72P({ page, ctx: specCtx });
+    });
+    test("TC73-P Kolom tabel dan baris Kursus LMS sama dengan menu admin", { tag: "@p2" }, async ({ page }) => {
+      await runTC73P({ page, ctx: specCtx });
+    });
+    test("TC74-P Cari berdasarkan sebagian nama dan sebagian no. akun", { tag: "@p2" }, async ({ page }) => {
+      await runTC74P({ page, ctx: specCtx });
+    });
+    test("TC75-P Filter Jenjang, filter Pelatihan, dan kombinasinya", { tag: "@p2" }, async ({ page }) => {
+      await runTC75P({ page, ctx: specCtx });
+    });
+    test("TC76-P Pagination, keterangan jumlah, dan pilihan baris per halaman", { tag: "@p2" }, async ({ page }) => {
+      await runTC76P({ page, ctx: specCtx });
+    });
+    test("TC77-P Isi daftar sama dengan menu admin dan tidak dibatasi jenjang akun", { tag: "@p2" }, async ({ page }) => {
+      await runTC77P({ page, ctx: specCtx });
+    });
+    test("TC78-P Tombol impor, tombol sinkronisasi, bilah status sinkron, dan penanda belum dikirim tidak tampil", { tag: "@p1" }, async ({ page }) => {
+      await runTC78P({ page, ctx: specCtx });
+    });
+    test("TC79-N Instruktur Provinsi tidak melihat menu dan akses langsung ditolak", { tag: "@p1" }, async ({ page }) => {
+      await runTC79N({ page, ctx: specCtx });
+    });
+    test("TC80-N Instruktur Kabupaten tidak melihat menu dan akses langsung ditolak", { tag: "@p1" }, async ({ page }) => {
+      await runTC80N({ page, ctx: specCtx });
+    });
+    test("TC81-N Instruktur tanpa Tingkat tidak melihat menu dan akses langsung ditolak", { tag: "@p2" }, async ({ page }) => {
+      await runTC81N({ page, ctx: specCtx });
+    });
+    test("TC82-N Peserta, Fasilitator, dan Admin membuka URL menu Instruktur langsung", { tag: "@p1" }, async ({ page }) => {
+      await runTC82N({ page, ctx: specCtx });
+    });
+    test("TC83-N Buka URL menu Kelulusan Instruktur tanpa login", { tag: "@p1" }, async ({ page }) => {
+      await runTC83N({ page, ctx: specCtx });
+    });
+    test("TC84-N Permintaan impor dari Instruktur Nasional ditolak 403", { tag: "@p1" }, async ({ page }) => {
+      await runTC84N({ page, ctx: specCtx });
+    });
+    test("TC85-N Permintaan sinkronisasi dari Instruktur Nasional ditolak 403", { tag: "@p1" }, async ({ page }) => {
+      await runTC85N({ page, ctx: specCtx });
+    });
+    test("TC86-N Instruktur Nasional membuka halaman Kelulusan admin dan log SIAGA langsung", { tag: "@p2" }, async ({ page }) => {
+      await runTC86N({ page, ctx: specCtx });
+    });
+    test("TC87-N Payload XSS dan SQL injection di kolom Cari halaman Instruktur", { tag: "@p2" }, async ({ page }) => {
+      await runTC87N({ page, ctx: specCtx });
+    });
+    test("TC88-E Parameter status sinkron di URL diabaikan", { tag: "@p2" }, async ({ page }) => {
+      await runTC88E({ page, ctx: specCtx });
+    });
+    test("TC89-E Parameter page, per_page, dan kursus tidak valid", { tag: "@p3" }, async ({ page }) => {
+      await runTC89E({ page, ctx: specCtx });
     });
   });
 

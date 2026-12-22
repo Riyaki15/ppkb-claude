@@ -175,9 +175,56 @@
      "Setiap pengiriman tercatat di log integrasi LMS"
     ]
    }
+  },
+  "0016BS": {
+   "asal": "salinan",
+   "disalin": "2026-12-22",
+   "sumber": "web",
+   "hash": "80bf74d02d34",
+   "sections": {
+    "Role User": [
+     "Instruktur Nasional (IN) di LMS PPKB"
+    ],
+    "User Stories": [
+     "Sebagai Instruktur Nasional, saya ingin melihat daftar peserta yang tercantum lulus dalam daftar Kemenag, agar saya mengetahui hasil kelulusan peserta tanpa harus meminta data ke admin."
+    ],
+    "Goal / Expected Result": [
+     "Menu Kelulusan tampil di menu role Instruktur Nasional.",
+     "Halaman sama dengan menu Kelulusan admin (0016BM): tabel No, Nama, No. Akun, Jenjang, Program (dengan baris Kursus LMS), Mode; pencarian nama/no. akun; filter Jenjang dan Pelatihan; pagination.",
+     "Bersifat lihat saja: tanpa tombol Import data lulus dan tanpa tombol Sinkronisasi ke SIAGA."
+    ],
+    "URL": [
+     "Menu Kelulusan pada area Instruktur LMS (mengikuti pola URL role instruktur yang ada)"
+    ],
+    "Fields": [
+     "Sama dengan 0016BM. Bilah status sinkron dan penanda \"Belum sinkron\" tidak ditampilkan."
+    ],
+    "Flow": [
+     "Instruktur Nasional login → membuka menu Kelulusan → melihat, mencari, dan menyaring data kelulusan."
+    ],
+    "Constraint": [
+     "Hak akses hanya untuk role Instruktur Nasional; Instruktur Provinsi dan Kab/Kota tidak melihat menu ini.",
+     "Endpoint impor dan sinkronisasi menolak (403) permintaan dari role Instruktur Nasional.",
+     "Pakai ulang komponen dan endpoint daftar dari 0016BM."
+    ],
+    "To Do": [
+     "Tambah permission lihat Kelulusan untuk role Instruktur Nasional.",
+     "Tambah menu Kelulusan di navigasi Instruktur Nasional.",
+     "Sembunyikan tombol impor, tombol sinkronisasi, bilah status sinkron, dan penanda belum sinkron untuk role ini."
+    ],
+    "Acceptance Criteria": [
+     "Menu Kelulusan tampil pada navigasi role Instruktur Nasional",
+     "Menu Kelulusan tidak tampil untuk Instruktur Provinsi dan Instruktur Kab/Kota",
+     "Halaman menampilkan tabel, pencarian, filter Jenjang, filter Pelatihan, dan pagination yang sama dengan menu Kelulusan admin",
+     "Tombol Import data lulus dan Sinkronisasi ke SIAGA tidak tampil untuk Instruktur Nasional",
+     "Bilah status sinkron dan penanda \"Belum sinkron\" tidak tampil untuk Instruktur Nasional",
+     "Permintaan impor atau sinkronisasi dari akun Instruktur Nasional ditolak dengan 403",
+     "Akses langsung ke URL menu Kelulusan oleh role tanpa izin ditolak"
+    ]
+   }
   }
  },
  "tiket_tanpa_salinan": [],
- "keputusan_terakhir": "KEP-029",
+ "keputusan_terakhir": "KEP-030",
  "id": {}
 }

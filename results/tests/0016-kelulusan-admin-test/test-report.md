@@ -1,11 +1,13 @@
 # Test Type: Functionality
 
-> ✅ **FINAL — Test Completed** (2026-12-22 10:20, version 3)
+> ✅ **FINAL — Test Completed** (2026-12-22 14:33, version 4)
 > Test selesai dengan hasil di bawah. Untuk re-run, jalankan `/imp.run 0016-kelulusan-admin-test` (update field hasil) atau `/imp.plan` ulang (file ini akan di-archive ke `test-report.{timestamp}.md.bak`).
 >
 > 🔄 **Revisi v2 (2026-12-21)** — /imp.replan — fitur Kelulusan digabung dari tiket 0016BM, 0016BN, 0016BO (KEP-025, KEP-026); KEP-024 dibatalkan; TC impor dan sinkronisasi ditambahkan. TC: 1 diubah (TC16-P); 39 ditambah (TC33-P, TC34-P, TC35-P, TC36-P, TC37-P, TC38-P, TC39-P, TC40-P, TC41-N, TC42-N, TC43-N, TC44-N, TC45-N, TC46-N, TC47-N, TC48-N, TC49-N, TC50-N, TC51-N, TC52-N, TC53-N, TC54-E, TC55-E, TC56-E, TC57-E, TC58-E, TC59-E, TC60-P, TC61-P, TC62-P, TC63-P, TC64-P, TC65-P, TC66-P, TC67-P, TC68-N, TC69-N, TC70-N, TC71-E); tabel tiket: 31 ditambah.
 >
 > 🔄 **Revisi v3 (2026-12-22)** — /imp.replan — keputusan BA 2026-12-22: no. akun tidak terdaftar boleh (KEP-027, TC43-N dihapus), label "Belum dikirim" diterima (KEP-028, TC16-P diubah), payload tidak wajib tampil (KEP-029, TC65-P dihapus). TC: 2 dihapus (TC43-N, TC65-P); 5 diubah (TC16-P, TC38-P, TC39-P, TC63-P, TC67-P); tabel tiket: 4 diubah. Perlu dijalankan ulang: TC16-P, TC38-P, TC39-P, TC63-P, TC67-P (`/imp.run`).
+>
+> 🔄 **Revisi v4 (2026-12-22)** — /imp.replan — tiket 0016BS (menu Kelulusan role Instruktur Nasional, lihat saja) digabung ke fitur Kelulusan (KEP-030); TC akses, daftar baca-saja, penolakan role lain, dan endpoint impor/sinkron 403 ditambahkan. TC: 18 ditambah (TC72-P, TC73-P, TC74-P, TC75-P, TC76-P, TC77-P, TC78-P, TC79-N, TC80-N, TC81-N, TC82-N, TC83-N, TC84-N, TC85-N, TC86-N, TC87-N, TC88-E, TC89-E); tabel tiket: 8 ditambah. Dijalankan 2026-12-22: TC72-P sampai TC89-E semuanya Pass (suite penuh 87/87).
 
 ## TITLE NAME
 Testing menu Kelulusan (Admin): daftar, pencarian, filter, pagination, Import data lulus, dan Sinkronisasi ke SIAGA
@@ -20,15 +22,16 @@ Rakib
 ✅ FINAL — Test Completed
 
 ## Group Menu
-Admin Panel → Sertifikat → Kelulusan
+Admin Panel → Sertifikat → Kelulusan; Instruktur → Kelulusan (tiket 0016BS)
 
 ## Description
-Memastikan fitur Kelulusan di Admin Panel berjalan: daftar peserta lulus beserta program dan kursus LMS-nya, pencarian, filter Jenjang dan Pelatihan, pagination di sisi server (tiket 0016BM); Import data lulus dengan validasi dan pratinjau (tiket 0016BN); dan Sinkronisasi ke SIAGA (tiket 0016BO).
+Memastikan fitur Kelulusan di Admin Panel berjalan: daftar peserta lulus beserta program dan kursus LMS-nya, pencarian, filter Jenjang dan Pelatihan, pagination di sisi server (tiket 0016BM); Import data lulus dengan validasi dan pratinjau (tiket 0016BN); dan Sinkronisasi ke SIAGA (tiket 0016BO); serta menu Kelulusan role Instruktur Nasional yang bersifat lihat saja (tiket 0016BS).
 
 ### Sumber validasi skenario
 0. Tiket [#0016BM](https://sentric.impstudio.id/ticket/0016BM/) — seluruh tiket: Role User, Goal, Fields, Flow, Constraint, To Do, Acceptance Criteria (dibaca 2026-12-21; terpotong di Acceptance Criteria — AC dari salinan `docs/tiket/0016BM.md`, diverifikasi nyambung dengan versi live, disalin 2026-12-21)
 0'. Tiket [#0016BN](https://sentric.impstudio.id/ticket/0016BN/) — seluruh tiket (Import data lulus: template, .xlsx/.csv maks. 5 MB, kursus LMS opsional, validasi per baris, duplikat, pratinjau, simpan); dibaca 2026-12-21 dari salinan `docs/tiket/0016BN.md` (tempel manual, lengkap sampai AC 13). Label tabel Ref: `BN-Flow n`, `BN-AC n`
 0''. Tiket [#0016BO](https://sentric.impstudio.id/ticket/0016BO/) — seluruh tiket (Sinkronisasi ke SIAGA: badge, bilah status, modal konfirmasi/progres/hasil, payload, log); dibaca 2026-12-21 dari salinan `docs/tiket/0016BO.md` (tempel manual, lengkap sampai AC 11). Label tabel Ref: `BO-Flow n`, `BO-AC n`
+0'''. Tiket [#0016BS](https://sentric.impstudio.id/ticket/0016BS/) — seluruh tiket (menu Kelulusan role Instruktur Nasional, lihat saja: tabel, pencarian, filter, pagination; tanpa impor, sinkronisasi, bilah status, dan penanda belum sinkron; endpoint impor/sinkron 403; Provinsi dan Kab/Kota tidak melihat menu); dibaca 2026-12-22 dari salinan `docs/tiket/0016BS.md` (tempel manual, lengkap sampai AC 7). Label tabel Ref: `BS-Flow n`, `BS-AC n`. URL staging `/instruktur/kelulusan/` (KEP-030)
 - Registri keputusan: KEP-023 (data uji lewat Import data lulus), KEP-025 (tiga tiket satu test, menggantikan KEP-024), KEP-026 (kirim SIAGA: satu sungguhan, sisanya mock)
 - Dokumen acuan lain (`dokumen_acuan` di `qa-kit.config.json`): tidak dikonfigurasi
 - Pengamatan staging 2026-12-21 (halaman `/moderation/kelulusan/` kosong): form GET dengan parameter `q`, `jenjang`, `kursus` (`none` untuk tanpa kursus), `per_page`, `page`; dropdown Jenjang: Semua jenjang, SD, SMP, SMA, SMK, SLB; dropdown Pelatihan baru berisi Semua pelatihan dan Tanpa kursus (di luar LMS) karena belum ada data berkursus; dropdown Baris per halaman 10/25/50; tombol Cari dan Reset
@@ -49,6 +52,7 @@ Memastikan fitur Kelulusan di Admin Panel berjalan: daftar peserta lulus beserta
 | BO-Flow1 | Admin klik Sinkronisasi ke SIAGA → modal konfirmasi berisi jumlah data yang akan dikirim; bila tidak ada data baru, modal menyatakan semua sudah tersinkron | TC53-N, TC62-P, TC64-P, TC68-N |
 | BO-Flow2 | Admin klik Kirim ke SIAGA → progres pengiriman → hasil: jumlah berhasil, gagal, dan tidak cocok | TC63-P, TC70-N |
 | BO-Flow3 | Data berhasil → status tersinkron + sinkron_at; data gagal tetap belum sinkron dan bisa dikirim ulang | TC63-P, TC69-N |
+| BS-Flow1 | 0016BS: Instruktur Nasional login → membuka menu Kelulusan → melihat, mencari, dan menyaring data kelulusan | TC72-P |
 
 ### AC Tiket
 | # | Kriteria | Dicakup oleh |
@@ -89,6 +93,13 @@ Memastikan fitur Kelulusan di Admin Panel berjalan: daftar peserta lulus beserta
 | BO-AC9 | 0016BO: Mengirim ulang data yang sama tidak membuat data ganda di SIAGA | TC71-E |
 | BO-AC10 | 0016BO: Hasil sinkronisasi menampilkan jumlah berhasil, gagal, dan tidak cocok | TC63-P, TC69-N, TC70-N |
 | BO-AC11 | 0016BO: Setiap pengiriman tercatat di log integrasi LMS | TC66-P |
+| BS-AC1 | 0016BS: Menu Kelulusan tampil pada navigasi role Instruktur Nasional | TC72-P |
+| BS-AC2 | 0016BS: Menu Kelulusan tidak tampil untuk Instruktur Provinsi dan Instruktur Kab/Kota | TC79-N, TC80-N, TC81-N |
+| BS-AC3 | 0016BS: Halaman menampilkan tabel, pencarian, filter Jenjang, filter Pelatihan, dan pagination yang sama dengan menu Kelulusan admin | TC73-P, TC74-P, TC75-P, TC76-P, TC77-P, TC87-N, TC89-E |
+| BS-AC4 | 0016BS: Tombol Import data lulus dan Sinkronisasi ke SIAGA tidak tampil untuk Instruktur Nasional | TC78-P |
+| BS-AC5 | 0016BS: Bilah status sinkron dan penanda "Belum sinkron" tidak tampil untuk Instruktur Nasional (staging: label "Belum dikirim", KEP-028) | TC78-P, TC88-E |
+| BS-AC6 | 0016BS: Permintaan impor atau sinkronisasi dari akun Instruktur Nasional ditolak dengan 403 | TC84-N, TC85-N, TC86-N |
+| BS-AC7 | 0016BS: Akses langsung ke URL menu Kelulusan oleh role tanpa izin ditolak | TC79-N, TC80-N, TC81-N, TC82-N, TC83-N, TC86-N |
 
 ## Pre-Condition
 1. Login sebagai Admin (sesi tersimpan `tests/fixtures/.auth/admin.json`; login form dilindungi Turnstile, buat manual dengan `save-auth-state.ts`)
@@ -96,10 +107,11 @@ Memastikan fitur Kelulusan di Admin Panel berjalan: daftar peserta lulus beserta
 3. Data uji Kelulusan (SEED-KLS) disiapkan lewat Import data lulus (KEP-023): ≥ 60 baris campuran jenjang SD/SMP/SMA/SMK/SLB dan mode Daring/Luring; sebagian baris dengan kursus LMS A, sebagian dengan kursus LMS B, sebagian tanpa kursus; No. Akun memakai akun peserta yang sudah terdaftar (satu akun boleh dipakai lebih dari satu baris dengan program/kursus berbeda); minimal satu No. Akun berawalan angka nol; nama berhuruf campuran besar/kecil
 4. Penyiapan data idempoten: impor ulang menolak duplikat, tidak menambah baris
 5. Urutan eksekusi serial (`--workers=1`): TC68-N (tanpa data belum sinkron) dijalankan sebelum seed; seed lewat TC38-P, TC39-P, TC55-E; TC63-P (kirim sungguhan) setelah seed dan sebelum TC64-P, TC66-P, TC71-E
-6. Aksi PERMANEN di staging (tidak ada fitur hapus di UI): TC38-P, TC39-P, TC55-E menambah data kelulusan; TC63-P mengirim ke SIAGA staging dan menjadikan data tersinkron (KEP-026)
+6. TC72-TC89 (menu Instruktur Nasional, tiket 0016BS) dijalankan setelah seed dan sebelum TC63-P: TC78-P butuh data belum dikirim (menambah 3 baris bila belum ada) dan TC85-N membandingkan badge dan log sebelum/sesudah permintaan sinkron ditolak
+7. Aksi PERMANEN di staging (tidak ada fitur hapus di UI): TC38-P, TC39-P, TC55-E menambah data kelulusan; TC63-P mengirim ke SIAGA staging dan menjadikan data tersinkron (KEP-026)
 
 ## User Role
-Admin (Admin Pusat LMS PPKB)
+Admin (Admin Pusat LMS PPKB); Instruktur Nasional (tiket 0016BS, baca saja)
 
 ## User Login Data
 username: admin (dari `tests/fixtures/credentials.ts`, role `admin`)
@@ -111,6 +123,7 @@ password: (dari `tests/fixtures/credentials.ts`)
 - Payload input: `<script>alert(1)</script>`, `' OR '1'='1`, `%` dan `_` (wildcard LIKE), string 500 karakter
 - Parameter URL: `?q=`, `?jenjang=`, `?kursus=<id|none>`, `?page=`, `?per_page=`
 - Akun role Peserta (`rakibpeserta@yopmail.com`) untuk uji akses ditolak
+- Akun Instruktur (sesi tersimpan, KEP-030): Nasional instruktur_i1 (SD), instruktur_i4 (SMP), instruktur_i7 (SMA), instruktur (TK-PAUD); Provinsi instruktur_i2; Kabupaten instruktur_i3; tanpa Tingkat instruktur_i5; plus Fasilitator dan Admin untuk uji akses ditolak
 
 **Lifecycle**: skipped (no delete UI) — TC Simpan impor dan TC kirim SIAGA menghasilkan data permanen; data unik per run (program dan nama bertanda tanggal) agar tidak terhitung duplikat
 
@@ -118,8 +131,8 @@ password: (dari `tests/fixtures/credentials.ts`)
 
 | Metric | Value |
 |--------|-------|
-| **Test Duration** | ±1,8 menit (1.6 menit jumlah per TC, 1 worker) |
-| **Total Test Cases** | 69 |
+| **Test Duration** | ±2,8 menit (1 worker, suite penuh 87 TC) |
+| **Total Test Cases** | 87 |
 | **Browser** | Chromium (Desktop Chrome 1280×720) |
 | **Playwright Version** | 1.65.2 |
 | **Node Version** | v22.14.0 |
@@ -130,15 +143,15 @@ password: (dari `tests/fixtures/credentials.ts`)
 | Status | Count |
 |--------|-------|
 | Ready to Test | 0 |
-| Pass | 69 |
+| Pass | 87 |
 | Fail | 0 |
 | Block | 0 |
-| **Total Test Case** | **69** |
+| **Total Test Case** | **87** |
 
-**Result**: 69/69 Pass (100%); 0 Fail; 0 Block. 14 TC P1 semuanya Pass. Run penuh setelah replan v3 (KEP-027/028/029).
+**Result**: 87/87 Pass (100%); 0 Fail; 0 Block. 22 TC P1 semuanya Pass. Run penuh setelah replan v4 (tiket 0016BS, KEP-030); sebelumnya 69/69 setelah replan v3 (KEP-027/028/029).
 
 ## Tiket / Reference
-[#0016BM](https://sentric.impstudio.id/ticket/0016BM/) · [#0016BN](https://sentric.impstudio.id/ticket/0016BN/) · [#0016BO](https://sentric.impstudio.id/ticket/0016BO/)
+[#0016BM](https://sentric.impstudio.id/ticket/0016BM/) · [#0016BN](https://sentric.impstudio.id/ticket/0016BN/) · [#0016BO](https://sentric.impstudio.id/ticket/0016BO/) · [#0016BS](https://sentric.impstudio.id/ticket/0016BS/)
 
 ## Tracker
 Feature
@@ -184,6 +197,13 @@ Feature
 | TC64-P | Sinkronisasi: kirim | Hanya data belum sinkron yang dikirim | Data yang sudah tersinkron tidak ikut dikirim | 1. Catat jumlah data total T dan belum sinkron N (N < T)<br>2. Buka modal konfirmasi, lalu kirim (digabung dengan TC pengiriman sungguhan) | Jumlah di modal dan total hasil = N, bukan T; data tersinkron sebelumnya tidak berubah (sinkron_at lama tetap) | Hasilnya sama | 0.7s | Positive | Pass | P1 | BO-Flow1, BO-AC5 |
 | TC66-P | Sinkronisasi: log | Setiap pengiriman tercatat di log integrasi | Entri baru muncul di Log Pengiriman SIAGA | 1. Catat jumlah entri log sebelum kirim<br>2. Lakukan pengiriman sungguhan<br>3. Buka Log Pengiriman SIAGA | Ada entri baru untuk pengiriman kelulusan dengan waktu dan hasil yang sesuai | Hasilnya sama | 0.8s | Positive | Pass | P2 | BO-AC11 |
 | TC67-P | Sinkronisasi: filter | Filter Status sinkron di tabel Kelulusan | Fitur staging: Belum dikirim, Berhasil, Tidak cocok, Gagal (KEP-025) | 1. Buka menu Kelulusan<br>2. Pilih Status sinkron "Belum dikirim", klik Cari<br>3. Pilih "Berhasil", klik Cari | Tiap pilihan hanya menampilkan baris berstatus itu; Belum dikirim = baris bertanda "Belum dikirim"; Berhasil = baris tersinkron. | Hasilnya sama | 1.8s | Positive | Pass | P2 | BO-AC7 |
+| TC72-P | Instruktur Nasional: menu | Menu Kelulusan tampil di sidebar Instruktur Nasional dan membuka halaman daftar | Akun Instruktur Nasional melihat menu Kelulusan di sidebar dan halamannya terbuka | 1. Login sebagai Instruktur Nasional (instruktur_i1: Nasional + SD)<br>2. Perhatikan sidebar Instruktur<br>3. Klik menu Kelulusan | Menu Kelulusan ada di sidebar Instruktur; klik membuka /instruktur/kelulusan/ berjudul "Kelulusan" dengan form filter, tabel, dan keterangan jumlah peserta; tidak ada halaman error | Hasilnya sama | 1.5s | Positive | Pass | P1 | BS-Flow1, BS-AC1 |
+| TC73-P | Instruktur Nasional: tabel | Kolom tabel dan baris Kursus LMS sama dengan menu admin | Tabel Instruktur Nasional memuat kolom yang sama dengan Admin, baris Program berkursus dan tanpa kursus | 1. Login sebagai Instruktur Nasional dan buka menu Kelulusan<br>2. Baca header tabel<br>3. Cari baris yang terhubung ke kursus dan baris tanpa kursus | Header: No, Nama, No. Akun, Jenjang, Program, Mode (tanpa kolom lain); kolom Program memuat teks program dan baris "Kursus LMS: [nama kursus]" bila terhubung atau "Kursus LMS: tidak terhubung (kegiatan di luar LMS)" bila tidak | Hasilnya sama | 1.9s | Positive | Pass | P2 | BS-AC3 |
+| TC74-P | Instruktur Nasional: pencarian | Cari berdasarkan sebagian nama dan sebagian no. akun | Pencarian di halaman Instruktur Nasional bekerja seperti di Admin | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Ketik sebagian nama data seed (huruf besar kecil berbeda), klik Cari<br>3. Ketik sebagian no. akun, klik Cari | Setiap pencarian hanya menampilkan baris yang memuat kata kunci pada nama atau no. akun, tanpa membedakan huruf; keterangan jumlah ikut berubah | Hasilnya sama | 1.9s | Positive | Pass | P2 | BS-AC3 |
+| TC75-P | Instruktur Nasional: filter | Filter Jenjang, filter Pelatihan, dan kombinasinya | Kedua filter bekerja sendiri dan bersamaan, serta mengembalikan tabel ke halaman 1 | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Pilih Jenjang SD lalu klik Cari<br>3. Pilih Pelatihan satu kursus LMS, lalu "Tanpa kursus (di luar LMS)"<br>4. Gabungkan pencarian, Jenjang, dan Pelatihan<br>5. Dari halaman 2 ubah filter | Semua baris sesuai jenjang terpilih; filter kursus hanya menampilkan data kursus itu, opsi Tanpa kursus hanya data tanpa kursus; kombinasi mempersempit hasil; mengubah filter kembali ke halaman 1; dropdown Jenjang berisi Semua jenjang, SD, SMP, SMA, SMK, SLB | Hasilnya sama | 4.7s | Positive | Pass | P2 | BS-AC3 |
+| TC76-P | Instruktur Nasional: pagination | Pagination, keterangan jumlah, dan pilihan baris per halaman | Pagination server-side sama dengan Admin: 10/25/50 baris, nomor urut melanjutkan antarhalaman | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Baca keterangan "Menampilkan x–y dari z peserta"<br>3. Pindah ke halaman 2<br>4. Ganti Baris per halaman ke 25 dan 50 | Keterangan sesuai jumlah baris; halaman 2 memakai nomor urut yang melanjutkan halaman 1; jumlah baris maksimal sama dengan pilihan 10/25/50 | Hasilnya sama | 2.0s | Positive | Pass | P2 | BS-AC3 |
+| TC77-P | Instruktur Nasional: isi daftar | Isi daftar sama dengan menu admin dan tidak dibatasi jenjang akun | Total peserta di halaman Instruktur Nasional sama dengan Admin, untuk akun Nasional berjenjang SD, SMP, SMA, dan TK-PAUD | 1. Buka menu Kelulusan sebagai Admin, catat jumlah peserta<br>2. Buka menu Kelulusan sebagai Instruktur Nasional SD, SMP, SMA, dan TK-PAUD, catat jumlahnya | Jumlah peserta di keempat akun Nasional sama dengan jumlah di Admin (halaman memakai data yang sama, tidak disaring menurut jenjang akun instruktur) | Hasilnya sama | 4.6s | Positive | Pass | P2 | BS-AC3 |
+| TC78-P | Instruktur Nasional: baca saja | Tombol impor, tombol sinkronisasi, bilah status sinkron, dan penanda belum dikirim tidak tampil | Saat Admin punya data belum dikirim ke SIAGA, halaman Instruktur Nasional tetap tanpa kontrol impor dan sinkron | 1. Pastikan ada data belum dikirim ke SIAGA (sebagai Admin: badge Belum dikirim > 0)<br>2. Buka menu Kelulusan sebagai Instruktur Nasional<br>3. Periksa area atas tabel dan kolom Program | Tidak ada tombol Import data lulus, tombol Sinkronisasi ke SIAGA, bilah status sinkron, atau penanda "Belum dikirim"/"Belum sinkron" pada baris; tidak ada filter Status sinkron; halaman hanya berisi tabel, pencarian, filter, dan pagination | Hasilnya sama | 3.4s | Positive | Pass | P1 | BS-AC4, BS-AC5 |
 
 ### Negative (TCxx-N)
 
@@ -211,6 +231,15 @@ Feature
 | TC68-N | Sinkronisasi: modal | Tanpa data belum sinkron modal menyatakan semua tersinkron | Tidak ada pengiriman bila nol | 1. Pastikan tidak ada data belum sinkron (jalankan sebelum seed atau setelah semua terkirim)<br>2. Klik Sinkronisasi ke SIAGA | Modal menyatakan semua data sudah tersinkron; tombol kirim tidak tersedia atau nonaktif; tidak ada permintaan pengiriman; badge tidak tampil. ⚠️ Bergantung urutan eksekusi (kondisi nol data belum sinkron) | Hasilnya sama | 2.2s | Negative | Pass | P2 | BO-Flow1, BO-AC3 |
 | TC69-N | Sinkronisasi: hasil | Hasil gagal ditampilkan dan data dapat dikirim ulang | Respons sinkronisasi dicegat (mock) agar melaporkan gagal (KEP-026) | 1. Pastikan ada data belum sinkron<br>2. Cegat respons endpoint sinkronisasi LMS: berhasil 0, gagal N, tidak cocok 0<br>3. Klik Sinkronisasi ke SIAGA lalu Kirim ke SIAGA<br>4. Muat ulang halaman | Hasil menampilkan jumlah gagal = N dan berhasil 0; setelah muat ulang data tetap bertanda Belum sinkron dan tombol kirim tetap tersedia. ⚠️ Mock hanya membuktikan tampilan; status data gagal di server tidak dapat dipastikan | Hasilnya sama | 4.0s | Negative | Pass | P2 | BO-Flow3, BO-AC8, BO-AC10 |
 | TC70-N | Sinkronisasi: hasil | Hasil tidak cocok (no. akun tanpa akun SIAGA) ditampilkan | Respons dicegat agar melaporkan tidak cocok (KEP-026) | 1. Pastikan ada data belum sinkron<br>2. Cegat respons endpoint: berhasil 0, gagal 0, tidak cocok N<br>3. Klik Sinkronisasi ke SIAGA lalu Kirim ke SIAGA | Hasil menampilkan jumlah tidak cocok = N bersama berhasil dan gagal; ringkasan konsisten. ⚠️ Tampilan saja (mock) | Hasilnya sama | 3.5s | Negative | Pass | P2 | BO-Flow2, BO-AC10 |
+| TC79-N | Instruktur Provinsi/Kabupaten: akses ditolak | Instruktur Provinsi tidak melihat menu dan akses langsung ditolak | Akun Instruktur Provinsi tidak punya menu Kelulusan dan URL-nya ditolak | 1. Login sebagai Instruktur Provinsi (instruktur_i2: Provinsi + SD)<br>2. Periksa sidebar<br>3. Buka langsung /instruktur/kelulusan/ | Sidebar tidak berisi menu Kelulusan; akses langsung ditolak (403) tanpa menampilkan tabel atau form filter | Hasilnya sama | 1.7s | Negative | Pass | P1 | BS-AC2, BS-AC7 |
+| TC80-N | Instruktur Provinsi/Kabupaten: akses ditolak | Instruktur Kabupaten tidak melihat menu dan akses langsung ditolak | Akun Instruktur Kab/Kota tidak punya menu Kelulusan dan URL-nya ditolak | 1. Login sebagai Instruktur Kabupaten (instruktur_i3: Kabupaten + SD)<br>2. Periksa sidebar<br>3. Buka langsung /instruktur/kelulusan/ | Sidebar tidak berisi menu Kelulusan; akses langsung ditolak (403) tanpa menampilkan tabel atau form filter | Hasilnya sama | 1.1s | Negative | Pass | P1 | BS-AC2, BS-AC7 |
+| TC81-N | Instruktur Provinsi/Kabupaten: akses ditolak | Instruktur tanpa Tingkat tidak melihat menu dan akses langsung ditolak | Akun Instruktur tanpa Tingkat Instruktur tidak dianggap Instruktur Nasional | 1. Login sebagai Instruktur tanpa Tingkat (instruktur_i5)<br>2. Periksa sidebar<br>3. Buka langsung /instruktur/kelulusan/ | Sidebar tidak berisi menu Kelulusan; akses langsung ditolak (403) | Hasilnya sama | 0.9s | Negative | Pass | P2 | BS-AC2, BS-AC7 |
+| TC82-N | Role lain: akses ditolak | Peserta, Fasilitator, dan Admin membuka URL menu Instruktur langsung | Role di luar Instruktur Nasional tidak bisa membuka /instruktur/kelulusan/ | 1. Login sebagai Peserta, buka /instruktur/kelulusan/<br>2. Ulangi sebagai Fasilitator<br>3. Ulangi sebagai Admin | Ketiganya ditolak (403 atau dialihkan), tanpa tabel atau form filter | Hasilnya sama | 1.9s | Negative | Pass | P1 | BS-AC7 |
+| TC83-N | Tanpa login: akses ditolak | Buka URL menu Kelulusan Instruktur tanpa login | Pengguna anonim diarahkan ke halaman login | 1. Tanpa sesi login, buka /instruktur/kelulusan/ | Dialihkan ke halaman login (atau ditolak); tidak ada data kelulusan yang tampil | Hasilnya sama | 2.1s | Negative | Pass | P1 | BS-AC7 |
+| TC84-N | Instruktur Nasional: endpoint impor | Permintaan impor dari Instruktur Nasional ditolak 403 | Endpoint modal impor, template, dan simpan impor menolak akun Instruktur Nasional, sedangkan Admin dilayani | 1. Sebagai Instruktur Nasional kirim GET /moderation/kelulusan/import/ dan /moderation/kelulusan/import/template/<br>2. Kirim POST /moderation/kelulusan/import/ dengan token CSRF yang sah<br>3. Bandingkan POST yang sama dengan sesi Admin | Ketiganya 403 dan tidak ada data tersimpan; POST yang sama dari Admin dijawab di tingkat aplikasi (400 "Pilih berkas…"), sehingga 403 berasal dari izin, bukan dari CSRF | Hasilnya sama | 1.8s | Negative | Pass | P1 | BS-AC6 |
+| TC85-N | Instruktur Nasional: endpoint sinkronisasi | Permintaan sinkronisasi dari Instruktur Nasional ditolak 403 | Endpoint modal dan kirim sinkronisasi menolak akun Instruktur Nasional | 1. Sebagai Instruktur Nasional kirim GET /moderation/kelulusan/sinkron/<br>2. Kirim POST /moderation/kelulusan/sinkron/ dengan token CSRF yang sah<br>3. Buka Log Pengiriman SIAGA sebagai Admin | GET dan POST dijawab 403; tidak ada entri log pengiriman baru dan jumlah data belum dikirim tidak berubah | Hasilnya sama | 3.3s | Negative | Pass | P1 | BS-AC6 |
+| TC86-N | Instruktur Nasional: halaman admin | Instruktur Nasional membuka halaman Kelulusan admin dan log SIAGA langsung | Halaman admin /moderation/kelulusan/ dan /moderation/log-siaga/kelulusan/ tidak terbuka untuk Instruktur Nasional | 1. Sebagai Instruktur Nasional buka /moderation/kelulusan/<br>2. Buka /moderation/log-siaga/kelulusan/ | Keduanya ditolak (403) tanpa tabel, tombol impor, atau tombol sinkron | Hasilnya sama | 0.6s | Negative | Pass | P2 | BS-AC6, BS-AC7 |
+| TC87-N | Instruktur Nasional: input berbahaya | Payload XSS dan SQL injection di kolom Cari halaman Instruktur | Kolom Cari halaman Instruktur menangani payload sebagai teks | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Cari `<script>alert(1)</script>` lalu `' OR '1'='1` | Tidak ada dialog alert, payload tidak dieksekusi dan tampil sebagai teks; tidak ada baris yang bocor; tidak ada error 500 | Hasilnya sama | 1.9s | Negative | Pass | P2 | BS-AC3 |
 
 ### Edge Case (TCxx-E)
 
@@ -230,12 +259,14 @@ Feature
 | TC58-E | Impor: modal | Batal pada pratinjau tidak menyimpan data | Pembatalan tidak berefek | 1. Unggah berkas valid sampai pratinjau<br>2. Catat jumlah data di tabel<br>3. Klik Batal / Tutup<br>4. Muat ulang halaman Kelulusan | Modal tertutup; jumlah data di tabel tidak berubah | Hasilnya sama | 1.7s | Edge Case | Pass | P2 | BN-Flow4 |
 | TC59-E | Impor: berkas | Berkas melebihi batas 1000 baris | Batas baris tertulis di modal staging (di luar teks tiket) | 1. Siapkan .csv 1001 baris<br>2. Unggah dan periksa | Berkas ditolak atau diberi pesan batas 1000 baris; tidak error 500. ⚠️ Batas 1000 baris dari modal staging, tidak ada di tiket 0016BN | Hasilnya sama | 1.3s | Edge Case | Pass | P3 | BN-Flow2 |
 | TC71-E | Sinkronisasi: idempoten | Kirim ulang setelah semua tersinkron tidak mengirim data lagi | Sisi LMS tidak mengirim ulang data tersinkron; keberadaan duplikat di SIAGA tidak terlihat dari UI | 1. Setelah TC pengiriman sungguhan dan semua data berhasil, klik Sinkronisasi ke SIAGA lagi<br>2. Amati modal dan Log Pengiriman SIAGA | Modal menyatakan semua data sudah tersinkron dan tidak ada entri pengiriman baru; data ganda di SIAGA tidak dapat diamati dari UI LMS (KEP-026) | Hasilnya sama | 1.2s | Edge Case | Pass | P2 | BO-AC9 |
+| TC88-E | Instruktur Nasional: parameter URL | Parameter status sinkron di URL diabaikan | Instruktur Nasional tidak bisa menyaring atau mengintip status sinkron lewat parameter status | 1. Buka /instruktur/kelulusan/?status=belum<br>2. Buka /instruktur/kelulusan/?status=berhasil | Daftar sama dengan tanpa parameter (jumlah peserta tidak berubah); tidak ada penanda status sinkron pada baris atau di halaman | Hasilnya sama | 2.1s | Edge Case | Pass | P2 | BS-AC5 |
+| TC89-E | Instruktur Nasional: parameter URL | Parameter page, per_page, dan kursus tidak valid | Nilai di luar jangkauan tidak menimbulkan error server | 1. Buka /instruktur/kelulusan/?page=9999<br>2. Buka ?per_page=7 dan ?per_page=abc<br>3. Buka ?kursus=bukan-uuid | Halaman tetap terbuka (status < 500), tanpa pesan error teknis | Hasilnya sama | 1.3s | Edge Case | Pass | P3 | BS-AC3 |
 
 ---
 
 ## Test Coverage Analysis
 
-**Prioritas**: P1 14 · P2 43 · P3 12 (rubrik risk-based-prioritization) — P1: TC38-P, TC39-P, TC63-P, TC64-P, TC21-N, TC22-N, TC23-N, TC24-N, TC48-N, TC49-N, TC50-N, TC52-N, TC53-N, TC55-E
+**Prioritas**: P1 22 · P2 52 · P3 13 (rubrik risk-based-prioritization) — P1: TC38-P, TC39-P, TC63-P, TC64-P, TC72-P, TC78-P, TC21-N, TC22-N, TC23-N, TC24-N, TC48-N, TC49-N, TC50-N, TC52-N, TC53-N, TC79-N, TC80-N, TC82-N, TC83-N, TC84-N, TC85-N, TC55-E
 
 ### Functional Coverage
 ✅ **Menu & halaman** - sidebar, kolom tabel, kolom Program berkursus/tanpa kursus, urutan terbaru di atas
@@ -244,6 +275,8 @@ Feature
 ✅ **Pagination** - keterangan x–y dari z, 10/25/50, nomor urut berlanjut, reset ke halaman 1, filter terbawa antar halaman
 ✅ **Penanda sinkron** - "Belum dikirim" (label staging, KEP-028) untuk data hasil impor
 ✅ **Akses** - Peserta dan anonim ditolak
+✅ **Instruktur Nasional (0016BS)** - menu di sidebar, tabel/pencarian/filter/pagination sama dengan Admin (total peserta sama untuk akun Nasional SD, SMP, SMA, TK-PAUD), tanpa tombol impor, tombol sinkronisasi, bilah status, dan penanda belum dikirim
+✅ **Penolakan akses (0016BS)** - Instruktur Provinsi, Kabupaten, tanpa Tingkat, Peserta, Fasilitator, Admin, dan anonim ditolak; Nasional ditolak 403 di endpoint impor, sinkronisasi, halaman admin, dan log SIAGA
 
 ### Technical Coverage
 ✅ **Server-side** - parameter URL q, jenjang, kursus, page, per_page
@@ -256,7 +289,7 @@ Feature
 
 ## Test Artifacts
 
-### Screenshots — Expected Result dari Positive Test (32 TC)
+### Screenshots — Expected Result dari Positive Test (39 TC)
 
 Bukti visual dari Positive test case; path relatif ke folder `screenshots/` (tracked di git). TC64-P hanya diverifikasi lewat assertion di Log Pengiriman SIAGA.
 
@@ -495,6 +528,55 @@ _Langkah 1: log pengiriman_
 
 ![filter status sinkron](./screenshots/positive-TC67-filter-status-sinkron.png)
 _Langkah 1: filter status sinkron_
+
+#### TC72-P — Menu Kelulusan tampil di sidebar Instruktur Nasional dan membuka halaman daftar
+
+**Expected Result**: Menu Kelulusan ada di sidebar Instruktur; halaman /instruktur/kelulusan/ terbuka dengan form filter, tabel, dan keterangan jumlah.
+
+![menu kelulusan instruktur nasional](./screenshots/positive-TC72-menu-kelulusan-instruktur-nasional.png)
+_Langkah 1: menu kelulusan instruktur nasional_
+
+#### TC73-P — Kolom tabel dan baris Kursus LMS sama dengan menu admin
+
+**Expected Result**: Header No, Nama, No. Akun, Jenjang, Program, Mode; baris Program memuat "Kursus LMS: [nama]" atau "tidak terhubung".
+
+![tabel program kursus](./screenshots/positive-TC73-tabel-program-kursus.png)
+_Langkah 1: tabel program kursus_
+
+#### TC74-P — Cari berdasarkan sebagian nama dan sebagian no. akun
+
+**Expected Result**: Baris hanya yang memuat kata kunci pada nama atau no. akun, tanpa membedakan huruf.
+
+![cari nama](./screenshots/positive-TC74-cari-nama.png)
+_Langkah 1: cari nama_
+
+#### TC75-P — Filter Jenjang, filter Pelatihan, dan kombinasinya
+
+**Expected Result**: Filter menyaring sesuai pilihan; kombinasi mempersempit hasil.
+
+![kombinasi filter](./screenshots/positive-TC75-kombinasi-filter.png)
+_Langkah 1: kombinasi filter_
+
+#### TC76-P — Pagination, keterangan jumlah, dan pilihan baris per halaman
+
+**Expected Result**: Halaman 2 melanjutkan nomor urut; 10/25/50 baris per halaman.
+
+![halaman 2](./screenshots/positive-TC76-halaman-2.png)
+_Langkah 1: halaman 2_
+
+#### TC77-P — Isi daftar sama dengan menu admin dan tidak dibatasi jenjang akun
+
+**Expected Result**: Total peserta akun Nasional SD, SMP, SMA, dan TK-PAUD sama dengan Admin.
+
+![total sama dengan admin](./screenshots/positive-TC77-total-sama-dengan-admin.png)
+_Langkah 1: total sama dengan admin_
+
+#### TC78-P — Tombol impor, tombol sinkronisasi, bilah status sinkron, dan penanda belum dikirim tidak tampil
+
+**Expected Result**: Halaman hanya berisi tabel, pencarian, filter, dan pagination; tanpa kontrol impor/sinkron dan penanda status.
+
+![tanpa kontrol impor dan sinkron](./screenshots/positive-TC78-tanpa-kontrol-impor-dan-sinkron.png)
+_Langkah 1: tanpa kontrol impor dan sinkron_
 
 _(Negative & Edge Case tidak ditampilkan di section ini — verify cukup via assertion. Kalau test fail, Playwright auto-screenshot tersimpan di `test-results/`.)_
 
@@ -1017,6 +1099,131 @@ _(Negative & Edge Case tidak ditampilkan di section ini — verify cukup via ass
 
 **Hasil**: Pass
 
+### TC72-P: Menu Kelulusan tampil di sidebar Instruktur Nasional dan membuka halaman daftar (1.5s)
+**Step-by-Step Execution:**
+1. ✅ Login sebagai Instruktur Nasional (instruktur_i1)
+2. ✅ Buka dashboard Instruktur dan klik menu Kelulusan di sidebar
+3. ✅ Periksa judul, form filter, tabel, dan keterangan jumlah
+
+**Hasil**: Pass
+
+### TC73-P: Kolom tabel dan baris Kursus LMS sama dengan menu admin (1.9s)
+**Step-by-Step Execution:**
+1. ✅ Buka menu Kelulusan sebagai Instruktur Nasional
+2. ✅ Baca header tabel dan jumlah kolom tiap baris
+3. ✅ Filter kursus A dan "Tanpa kursus", baca baris Program
+
+**Hasil**: Pass
+
+### TC74-P: Cari berdasarkan sebagian nama dan sebagian no. akun (1.9s)
+**Step-by-Step Execution:**
+1. ✅ Cari sebagian nama (huruf kecil lalu besar)
+2. ✅ Cari sebagian no. akun
+
+**Hasil**: Pass
+
+### TC75-P: Filter Jenjang, filter Pelatihan, dan kombinasinya (4.7s)
+**Step-by-Step Execution:**
+1. ✅ Filter tiap jenjang SD, SMP, SMA, SMK, SLB
+2. ✅ Gabungkan pencarian, Jenjang SD, dan kursus A
+3. ✅ Dari halaman 2 ubah filter, kembali ke halaman 1
+
+**Hasil**: Pass
+
+### TC76-P: Pagination, keterangan jumlah, dan pilihan baris per halaman (2.0s)
+**Step-by-Step Execution:**
+1. ✅ Baca keterangan jumlah dan pindah ke halaman 2
+2. ✅ Ganti baris per halaman ke 25 dan 50
+
+**Hasil**: Pass
+
+### TC77-P: Isi daftar sama dengan menu admin dan tidak dibatasi jenjang akun (4.6s)
+**Step-by-Step Execution:**
+1. ✅ Baca total peserta di menu Admin
+2. ✅ Baca total peserta di menu Instruktur Nasional SD, SMP, SMA, dan TK-PAUD
+
+**Hasil**: Pass
+
+### TC78-P: Tombol impor, tombol sinkronisasi, bilah status sinkron, dan penanda belum dikirim tidak tampil (3.4s)
+**Step-by-Step Execution:**
+1. ✅ Pastikan ada data belum dikirim di Admin
+2. ✅ Buka menu Kelulusan Instruktur Nasional
+3. ✅ Periksa tombol, bilah status, filter Status, dan penanda per baris
+
+**Hasil**: Pass
+
+### TC79-N: Instruktur Provinsi tidak melihat menu dan akses langsung ditolak (1.7s)
+**Step-by-Step Execution:**
+1. ✅ Login sebagai Instruktur Provinsi (instruktur_i2) dan periksa sidebar
+2. ✅ Buka langsung /instruktur/kelulusan/
+
+**Hasil**: Pass
+
+### TC80-N: Instruktur Kabupaten tidak melihat menu dan akses langsung ditolak (1.1s)
+**Step-by-Step Execution:**
+1. ✅ Login sebagai Instruktur Kabupaten (instruktur_i3) dan periksa sidebar
+2. ✅ Buka langsung /instruktur/kelulusan/
+
+**Hasil**: Pass
+
+### TC81-N: Instruktur tanpa Tingkat tidak melihat menu dan akses langsung ditolak (0.9s)
+**Step-by-Step Execution:**
+1. ✅ Login sebagai Instruktur tanpa Tingkat (instruktur_i5) dan periksa sidebar
+2. ✅ Buka langsung /instruktur/kelulusan/
+
+**Hasil**: Pass
+
+### TC82-N: Peserta, Fasilitator, dan Admin membuka URL menu Instruktur langsung (1.9s)
+**Step-by-Step Execution:**
+1. ✅ Buka /instruktur/kelulusan/ sebagai Peserta, Fasilitator, dan Admin
+
+**Hasil**: Pass
+
+### TC83-N: Buka URL menu Kelulusan Instruktur tanpa login (2.1s)
+**Step-by-Step Execution:**
+1. ✅ Buka /instruktur/kelulusan/ tanpa login
+
+**Hasil**: Pass
+
+### TC84-N: Permintaan impor dari Instruktur Nasional ditolak 403 (1.8s)
+**Step-by-Step Execution:**
+1. ✅ Sebagai Instruktur Nasional: GET modal impor, GET template, POST impor dengan CSRF sah
+2. ✅ Bandingkan POST yang sama dari Admin
+
+**Hasil**: Pass
+
+### TC85-N: Permintaan sinkronisasi dari Instruktur Nasional ditolak 403 (3.3s)
+**Step-by-Step Execution:**
+1. ✅ Catat badge dan jumlah log SIAGA di Admin
+2. ✅ Sebagai Instruktur Nasional: GET dan POST sinkron dengan CSRF sah
+3. ✅ Bandingkan badge dan log setelahnya
+
+**Hasil**: Pass
+
+### TC86-N: Instruktur Nasional membuka halaman Kelulusan admin dan log SIAGA langsung (0.6s)
+**Step-by-Step Execution:**
+1. ✅ Sebagai Instruktur Nasional buka /moderation/kelulusan/ dan /moderation/log-siaga/kelulusan/
+
+**Hasil**: Pass
+
+### TC87-N: Payload XSS dan SQL injection di kolom Cari halaman Instruktur (1.9s)
+**Step-by-Step Execution:**
+1. ✅ Cari payload XSS lalu SQL injection di halaman Instruktur
+
+**Hasil**: Pass
+
+### TC88-E: Parameter status sinkron di URL diabaikan (2.1s)
+**Step-by-Step Execution:**
+1. ✅ Buka ?status=belum, berhasil, gagal, tidak_cocok
+2. ✅ Bandingkan daftar dengan tanpa parameter
+
+**Hasil**: Pass
+
+### TC89-E: Parameter page, per_page, dan kursus tidak valid (1.3s)
+**Step-by-Step Execution:**
+1. ✅ Buka ?page=9999, per_page=7, per_page=abc, kursus tidak valid, page=-1
+
+**Hasil**: Pass
 ---
 
 ## Technical Implementation Details
@@ -1095,8 +1302,8 @@ Fitur Kelulusan (tiket 0016BM daftar, 0016BN impor, 0016BO sinkronisasi ke SIAGA
 ✅ Akses Peserta dan pengunjung tanpa login ditolak
 
 ### Quality Assessment:
-- **Functionality**: ✅ Sesuai tiket dan keputusan BA (KEP-027, KEP-028, KEP-029)
-- **Performance**: ✅ Seluruh suite ±1,8 menit
+- **Functionality**: ✅ Sesuai tiket dan keputusan BA (KEP-027, KEP-028, KEP-029, KEP-030)
+- **Performance**: ✅ Seluruh suite ±2,8 menit
 - **User Experience**: ✅ Pesan keadaan kosong, notifikasi simpan, dan hasil sinkronisasi jelas
 
 **Overall Status**: Layak. Data QA0016 di staging bersifat permanen.
