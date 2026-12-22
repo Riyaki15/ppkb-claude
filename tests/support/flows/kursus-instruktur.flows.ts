@@ -50,7 +50,6 @@ const ADMIN_LESSONS = [
   { key: "a1", title: "QA0015 A1 teks", type: "article" },
   { key: "a2", title: "QA0015 A2 link", type: "video" },
   { key: "a3", title: "QA0015 A3 pdf", type: "pdf" },
-  { key: "a5", title: "QA0015 A5 quiz", type: "quiz" },
 ] as const;
 
 const SERVER_ERROR_RE = /Server Error \(500\)|Traceback|OperationalError|ProgrammingError|SQLSTATE/i;
@@ -79,7 +78,7 @@ interface Fixtures {
   a1: string;
   a2: string;
   a3: string;
-  a5: string;
+  a4: string;
   sqA: string;
 }
 
@@ -254,7 +253,10 @@ export async function ensureFixtures(browser: Browser, ctx: SuiteContext) {
     const sqHref = await s.subRow(SQ_A_TITLE).first().locator("a").first().getAttribute("href");
     const sqA = new RegExp(`/lesson/(${ID_RE})/sub/edit/`).exec(sqHref ?? "")?.[1];
     if (!sqA) throw new Error("Sub Quiz Admin SQ-A tidak ditemukan/dibuat di K-1");
-    const fx: Fixtures = { sectionId, a1: ids.a1, a2: ids.a2, a3: ids.a3, a5: ids.a5, sqA };
+    const a4Href = await s.lessonRow(SQ_A_LESSON).getByTestId("fasilitator-lesson-item-link-lesson-edit").first().getAttribute("href");
+    const a4 = new RegExp(`/lesson/(${ID_RE})/edit/`).exec(a4Href ?? "")?.[1];
+    if (!a4) throw new Error("Pelajaran A4 (pembawa SQ-A) tidak ditemukan di K-1");
+    const fx: Fixtures = { sectionId, a1: ids.a1, a2: ids.a2, a3: ids.a3, a4, sqA };
     Object.assign(saved, fx);
     fs.mkdirSync(path.dirname(FIXTURE_FILE), { recursive: true });
     fs.writeFileSync(FIXTURE_FILE, JSON.stringify(saved, null, 2));
@@ -269,15 +271,20 @@ export async function cleanupCreated(browser: Browser, ctx: SuiteContext): Promi
     const s = new AdminCourseSectionsPage(page);
     await s.visit(K1);
     for (const c of created.filter((x) => x.kind === "sub")) await adminDeleteSub(page, c.id);
-    // Sweep leftovers of earlier runs: only rows whose own title starts with a test prefix (never Admin course content).
-    await s.visit(K1);
-    // Deleting the lesson also removes its sub-lessons. Re-read the list after each delete (it re-renders).
-    for (let guard = 0; guard < 40; guard++) {
-      const titles = (await s.lessonTitles()).filter((t) => /^QA0015 (tmb|probe|xss|adm)/.test(t));
-      if (titles.length === 0) break;
-      await adminDeleteLesson(page, titles[0]);
-    }
+    await sweepTestLessons(page);
   });
+}
+
+// Sweeps leftovers of earlier tests/runs: only rows whose own title starts with a test prefix (never Admin course content).
+async function sweepTestLessons(page: Page): Promise<void> {
+  const s = new AdminCourseSectionsPage(page);
+  await s.visit(K1);
+  // Deleting the lesson also removes its sub-lessons. Re-read the list after each delete (it re-renders).
+  for (let guard = 0; guard < 40; guard++) {
+    const titles = (await s.lessonTitles()).filter((t) => /^QA0015 (tmb|probe|xss|adm)/.test(t));
+    if (titles.length === 0) break;
+    await adminDeleteLesson(page, titles[0]);
+  }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -348,6 +355,53 @@ async function readPesertaProgress(page: Page): Promise<number> {
     expect(resp?.status(), "peserta2 harus terdaftar di K-1 (KEP-022)").toBe(200);
     return pesertaProgress(await p.locator("body").innerText());
   });
+}
+
+// Lesson "4" of K-1: an Admin Quiz that peserta2 already took and passed ("Lulus"); the lesson type is locked because it was worked on.
+const K1_QUIZ = "c37e3ef0-d8bf-408d-9d43-384fb6cd1483";
+
+// Marks one lesson complete as the participant. Video lessons only reveal "Tandai Selesai" after playback ends, so the player's own
+// "media ended" step is reproduced by unhiding the real button and firing its HTMX click (the POST and CSRF are the app's own).
+// Returns false when there is nothing to mark (already complete, or a Quiz that completes by passing).
+async function pesertaComplete(p: Page, lessonId: string): Promise<boolean> {
+  await p.goto(`${K1_LEARN}?lesson=${lessonId}`, { waitUntil: "domcontentloaded" });
+  await expect(p.locator("body"), "pelajaran terkunci: pelajaran sebelumnya belum selesai").not.toContainText("Selesaikan terlebih dahulu");
+  const btn = p.locator("[data-testid^='complete-button-btn-mark-complete']").first();
+  if ((await btn.count()) === 0) return false;
+  const posted = p.waitForResponse((r) => r.request().method() === "POST" && /\/complete\//.test(r.url()));
+  if (await btn.isVisible()) await btn.click();
+  else
+    await p.evaluate(() => {
+      const b = document.getElementById("btn-mark-complete");
+      if (!b) throw new Error("tombol Tandai Selesai tidak ditemukan");
+      b.classList.remove("hidden");
+      (window as unknown as { htmx: { trigger: (e: Element, n: string) => void } }).htmx.trigger(b, "click");
+    });
+  expect((await posted).status(), "POST Tandai Selesai").toBeLessThan(400);
+  return true;
+}
+
+interface PesertaLesson {
+  id: string;
+  title: string;
+}
+
+async function pesertaLessons(p: Page): Promise<PesertaLesson[]> {
+  await p.goto(K1_LEARN, { waitUntil: "domcontentloaded" });
+  const items = await p
+    .locator("[data-testid^='player-link-lesson-content']")
+    .evaluateAll((a) => a.map((x) => ({ text: (x.textContent ?? "").replace(/\s+/g, " ").trim(), href: x.getAttribute("href") ?? "" })));
+  return items
+    .filter((i) => !i.text.startsWith("↳"))
+    .map((i) => ({ id: new RegExp(`lesson=(${ID_RE})`).exec(i.href)?.[1] ?? "", title: i.text.replace(/\s*(Terkunci|Lulus)$/, "") }));
+}
+
+// Walks the course in order (lessons are sequential) and completes every pending lesson up to and including the target title.
+async function pesertaCompleteUntil(p: Page, targetTitle: string): Promise<void> {
+  const lessons = await pesertaLessons(p);
+  const at = lessons.findIndex((l) => l.title === targetTitle);
+  expect(at, `pelajaran "${targetTitle}" tampil di daftar materi peserta`).toBeGreaterThanOrEqual(0);
+  for (const l of lessons.slice(0, at + 1)) await pesertaComplete(p, l.id);
 }
 
 const PDF_BYTES = Buffer.from(
@@ -1208,13 +1262,33 @@ export async function runTC42N(args: { page: Page; ctx?: SuiteContext }) {
 export async function runTC43E(args: { page: Page; ctx?: SuiteContext }) {
   const { page, ctx } = args;
   const sections = new InstrukturCourseSectionsPage(page);
-  const before = await readPesertaProgress(page);
+  const browser = page.context().browser();
+  if (!browser) throw new Error("Browser instance not available");
   const title = uniqueId(`${PREFIX} p43`);
+  const fixtureTitles = ["QA0015 A1 teks", "QA0015 A2 link", "QA0015 A3 pdf", SQ_A_LESSON];
   let id = "";
-  await test.step("I-1 membuat lalu mengarsipkan pelajaran tambahan", async () => {
+  // Lessons are sequential for the participant: pelajaran tambahan uji dari TC lain (terutama yang memuat Sub Quiz tanpa soal)
+  // akan mengunci pelajaran berikutnya, jadi sapu dulu sebelum TC ini membuat pelajarannya.
+  await test.step("Admin menyapu sisa pelajaran uji TC lain agar urutan peserta bersih", async () => {
+    await withRole(browser, "admin", sweepTestLessons);
+    if (ctx) for (const k of ["own_i1", "own_i2", "ownsub_i1", "ownsub_i2"]) delete ctx[k];
+  });
+  await test.step("I-1 membuat pelajaran tambahan", async () => {
     await sections.visit(K1);
     id = await sections.addLesson(title, "article");
     track(ctx, "lesson", id);
+  });
+  let progressBefore = 0;
+  await test.step("Peserta menyelesaikan pelajaran secara berurutan sampai pelajaran tambahan", async () => {
+    await withRole(browser, PESERTA_ROLE, async (p) => {
+      await pesertaCompleteUntil(p, title);
+      expect(await pesertaComplete(p, id), "pelajaran tambahan sudah selesai").toBe(false);
+      progressBefore = pesertaProgress(await p.locator("body").innerText());
+      expect(progressBefore).toBeGreaterThan(0);
+    });
+  });
+  await test.step("I-1 mengarsipkan pelajaran tambahan", async () => {
+    await sections.visit(K1);
     page.once("dialog", (d) => void d.accept());
     await Promise.all([
       page.waitForResponse((r) => r.request().method() === "POST" && /\/delete\//.test(r.url())),
@@ -1223,19 +1297,21 @@ export async function runTC43E(args: { page: Page; ctx?: SuiteContext }) {
     await page.waitForLoadState("load");
     await expectLessonGone(sections, title, "pelajaran terarsip hilang dari Struktur Konten");
   });
-  await test.step("Progres peserta K-1 tidak hilang dan pelajaran terarsip tidak tampil bagi peserta", async () => {
-    expect(await readPesertaProgress(page), "progres peserta tetap setelah pengarsipan").toBe(before);
-    const browser = page.context().browser();
-    if (!browser) throw new Error("Browser instance not available");
+  await test.step("Peserta: pelajaran terarsip tidak tampil, progres pelajaran lain tetap", async () => {
     await withRole(browser, PESERTA_ROLE, async (p) => {
+      const lessons = await pesertaLessons(p);
+      expect(lessons.map((l) => l.title), "pelajaran terarsip tidak tampil bagi peserta").not.toContain(title);
+      for (const t of fixtureTitles) {
+        const l = lessons.find((x) => x.title === t);
+        expect(l, `${t} masih tampil`).toBeTruthy();
+        await p.goto(`${K1_LEARN}?lesson=${l!.id}`, { waitUntil: "domcontentloaded" });
+        await expect(p.locator("[data-testid^='complete-button-btn-mark-complete']"), `${t} tetap tercatat selesai`).toHaveCount(0);
+      }
       await p.goto(K1_LEARN, { waitUntil: "domcontentloaded" });
-      await expect(p.locator("body")).not.toContainText(title);
+      const after = pesertaProgress(await p.locator("body").innerText());
+      expect(after, "progres peserta tidak hilang setelah pengarsipan").toBeGreaterThan(0);
+      expect(after, "progres tidak turun di bawah progres sebelum pelajaran tambahan selesai").toBeGreaterThanOrEqual(progressBefore - 15);
     });
-  });
-  test.info().annotations.push({
-    type: "block",
-    description:
-      "Langkah 'peserta menyelesaikan pelajaran tambahan' tidak bisa dijalankan: pelajaran peserta2 berurutan dan terkunci. Hanya kekekalan progres K-1 setelah pengarsipan yang diverifikasi.",
   });
 }
 
@@ -1361,16 +1437,37 @@ export async function runTC49E(args: { page: Page; ctx?: SuiteContext }) {
 }
 
 export async function runTC50E(args: { page: Page; ctx?: SuiteContext }) {
-  const { page, ctx } = args;
-  const fx = loadFixtures(ctx);
+  const { page } = args;
+  const browser = page.context().browser();
+  if (!browser) throw new Error("Browser instance not available");
+  const quizRow = (p: Page) => p.locator(`[data-testid^='player-link-lesson-content'][href*='${K1_QUIZ}']`);
+  const snapshot = () =>
+    withRole(browser, PESERTA_ROLE, async (p) => {
+      await p.goto(K1_LEARN, { waitUntil: "domcontentloaded" });
+      await expect(quizRow(p), 'Quiz "4" tetap berstatus Lulus').toContainText("Lulus");
+      return { progress: pesertaProgress(await p.locator("body").innerText()), quiz: ((await quizRow(p).textContent()) ?? "").replace(/\s+/g, " ").trim() };
+    });
+  const before = await snapshot();
+  let adminTitle = "";
   await test.step("Pelajaran Quiz Admin bersifat baca-saja bagi Instruktur", async () => {
-    const resp = await page.goto(`/instruktur/courses/${K1}/lesson/${fx.a5}/edit/`, { waitUntil: "domcontentloaded" });
+    const resp = await page.goto(`/instruktur/courses/${K1}/lesson/${K1_QUIZ}/edit/`, { waitUntil: "domcontentloaded" });
     expect(resp?.status()).toBe(200);
     await expect(page.locator("button[type='submit'][data-testid^='courses-fasilitator-lesson-edit-btn-submit']")).toHaveCount(0);
+    adminTitle = await withActor(page, "admin", async (p) => {
+      await p.goto(`/moderation/all-courses/${K1}/lesson/${K1_QUIZ}/edit/`, { waitUntil: "domcontentloaded" });
+      return p.locator("input[name='title']").inputValue();
+    });
   });
-  test.info().annotations.push({
-    type: "block",
-    description:
-      "Langkah 'Instruktur mengubah isi pelajaran Quiz' tidak dapat dijalankan: pelajaran Quiz Admin baca-saja bagi Instruktur, dan Quiz peserta2 masih terkunci (berurutan) sehingga jawaban belum bisa dibuat.",
+  await test.step("Percobaan ubah langsung ke endpoint Edit ditolak atau tidak mengubah apa pun", async () => {
+    const r = await postForm(page, `/instruktur/courses/${K1}/lesson/${K1_QUIZ}/edit/`, { title: "QA0015 judul Quiz diubah paksa" });
+    expect(r.status(), "respons tidak boleh 5xx").toBeLessThan(500);
+    const nowTitle = await withActor(page, "admin", async (p) => {
+      await p.goto(`/moderation/all-courses/${K1}/lesson/${K1_QUIZ}/edit/`, { waitUntil: "domcontentloaded" });
+      return p.locator("input[name='title']").inputValue();
+    });
+    expect(nowTitle, "judul Quiz Admin tidak berubah").toBe(adminTitle);
+  });
+  await test.step("Hasil Quiz peserta tetap Lulus dan progres tidak berubah", async () => {
+    expect(await snapshot()).toEqual(before);
   });
 }
