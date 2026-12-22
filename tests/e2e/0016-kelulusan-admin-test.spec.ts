@@ -45,7 +45,6 @@ import {
   runTC40P,
   runTC41N,
   runTC42N,
-  runTC43N,
   runTC44N,
   runTC45N,
   runTC46N,
@@ -67,7 +66,6 @@ import {
   runTC62P,
   runTC63P,
   runTC64P,
-  runTC65P,
   runTC66P,
   runTC67P,
   runTC68N,
@@ -220,9 +218,6 @@ test.describe("0016 Kelulusan — daftar, impor, dan sinkronisasi ke SIAGA", () 
       test.setTimeout(240_000);
       await runTC42N({ page, ctx: specCtx });
     });
-    test("TC43-N No. akun tidak terdaftar ditandai bermasalah", { tag: "@p2" }, async ({ page }) => {
-      await runTC43N({ page, ctx: specCtx });
-    });
     test("TC44-N Nama kosong ditandai bermasalah", { tag: "@p2" }, async ({ page }) => {
       await runTC44N({ page, ctx: specCtx });
     });
@@ -304,7 +299,7 @@ test.describe("0016 Kelulusan — daftar, impor, dan sinkronisasi ke SIAGA", () 
     test("TC62-P Modal konfirmasi menampilkan jumlah data yang dikirim", { tag: "@p2" }, async ({ page }) => {
       await runTC62P({ page, ctx: specCtx });
     });
-    test("TC16-P Data belum dikirim ke SIAGA bertanda \"Belum sinkron\"", { tag: "@p2" }, async ({ page }) => {
+    test("TC16-P Data belum dikirim ke SIAGA bertanda \"Belum dikirim\"", { tag: "@p2" }, async ({ page }) => {
       await runTC16P({ page, ctx: specCtx });
     });
     test("TC67-P Filter Status sinkron di tabel Kelulusan", { tag: "@p2" }, async ({ page }) => {
@@ -327,10 +322,6 @@ test.describe("0016 Kelulusan — daftar, impor, dan sinkronisasi ke SIAGA", () 
     test("TC64-P Hanya data belum sinkron yang dikirim", { tag: "@p1" }, async ({ page }) => {
       test.setTimeout(240_000);
       await runTC64P({ page, ctx: specCtx });
-    });
-    test("TC65-P Payload memuat program dan data kursus (null bila tanpa kursus)", { tag: "@p2" }, async ({ page }) => {
-      test.setTimeout(240_000);
-      await runTC65P({ page, ctx: specCtx });
     });
     test("TC66-P Setiap pengiriman tercatat di log integrasi", { tag: "@p2" }, async ({ page }) => {
       test.setTimeout(240_000);

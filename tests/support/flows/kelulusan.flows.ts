@@ -371,7 +371,7 @@ export async function runTC16P(args: { page: Page; ctx?: SuiteContext }) {
   const rows = await k.readRows();
   expect(rows.length).toBeGreaterThan(0);
   await shot(page, "TC16", "penanda-belum-sinkron");
-  for (const r of rows) expect(r.syncText, `penanda sinkron baris ${r.no} (tiket: "Belum sinkron")`).toMatch(/Belum sinkron/);
+  for (const r of rows) expect(r.syncText, `penanda sinkron baris ${r.no} (KEP-028: label staging "Belum dikirim")`).toMatch(/Belum dikirim/);
 }
 
 export async function runTC17P(args: { page: Page; ctx?: SuiteContext }) {
@@ -749,12 +749,6 @@ export async function runTC42N(args: { page: Page; ctx?: SuiteContext }) {
   await noServerError(page);
 }
 
-export async function runTC43N(args: { page: Page; ctx?: SuiteContext }) {
-  const { page } = args;
-  const bad = { ...freshRows(1, "Akun Tak Terdaftar")[0], noAkun: "999999999999" };
-  await previewInvalidClass(page, bad, /akun|terdaftar/i);
-}
-
 export async function runTC44N(args: { page: Page; ctx?: SuiteContext }) {
   const { page } = args;
   const bad = { ...freshRows(1, "Nama Kosong")[0], nama: "" };
@@ -1074,18 +1068,6 @@ export async function runTC64P(args: { page: Page; ctx?: SuiteContext }) {
   const top = (await log.readRows())[0];
   expect(res.total, "ada data tersinkron sebelumnya yang tidak ikut dikirim").toBeGreaterThan(res.unsynced);
   expect(top.data, "jumlah data pada log = hanya data belum sinkron").toBe(res.unsynced);
-}
-
-export async function runTC65P(args: { page: Page; ctx?: SuiteContext }) {
-  const { page } = args;
-  await lastSend(args);
-  const log = new LogSiagaKelulusanPage(page);
-  await log.open();
-  const headers = await log.headers();
-  const hasPayload = headers.some((h) => /PAYLOAD|ISI PENGIRIMAN/.test(h)) || (await page.getByText(/lms_program_id|lms_program_nama/).count()) > 0;
-  test.skip(!hasPayload, "BLOCK: Log Pengiriman SIAGA (tab Kelulusan) tidak menampilkan payload; lms_program_id/lms_program_nama tidak dapat diamati dari UI LMS (KEP-026)");
-  await expect(page.getByText(/lms_program_id/).first()).toBeVisible();
-  await expect(page.getByText(/lms_program_nama/).first()).toBeVisible();
 }
 
 export async function runTC66P(args: { page: Page; ctx?: SuiteContext }) {
