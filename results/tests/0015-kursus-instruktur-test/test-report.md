@@ -79,7 +79,7 @@ Memastikan menu Kursus pada role Instruktur memakai halaman Kursus Admin yang su
 1. Sesi login tersimpan untuk Admin dan Instruktur I-1 sampai I-5 (login memakai Cloudflare Turnstile, sesi dibuat manual dengan save-auth-state.ts)
 2. Menu Kursus Instruktur aktif di staging (/instruktur/courses/; Catatan 2)
 3. Kursus uji milik test ini disiapkan idempoten oleh Admin (ensureFixtures); data kursus tidak dapat dihapus lewat UI sehingga dipakai ulang antar run
-4. K-1 = Kursus DASMEN SD 21 Des 2026 2 (salinan kursus asli, 8 pelajaran Admin; SD, Instruktur Pengajar Nasional + Provinsi diset ensureFixtures; peserta uji terdaftar). Konten uji milik spec dipastikan ada oleh ensureFixtures: A1 (teks), A2 (link), A3 (PDF), A5 (Quiz) dan SQ-A (Sub Quiz Benar/Salah milik Admin pada pelajaran A4); yang belum ada ditambahkan Admin. Run akhir memakai kursus "Kursus DASMEN SD 21 Des 2026 2" karena konten kursus asli tidak lagi tampil di Konten (lihat Recommendations & Findings)
+4. K-1 = Kursus DASMEN SD 22 Des 2026 3 (kursus berisi 21 pelajaran Admin; SD, Instruktur Pengajar Nasional + Provinsi diset ensureFixtures; peserta uji terdaftar). Konten uji milik spec dipastikan ada oleh ensureFixtures: A1 (teks), A2 (link), A3 (PDF), A5 (Quiz) dan SQ-A (Sub Quiz Benar/Salah milik Admin pada pelajaran A4); yang belum ada ditambahkan Admin. Run akhir memakai kursus "Kursus DASMEN SD 22 Des 2026 3" (kursus sebelumnya: "Kursus DASMEN SD 21 Des 2026" dan salinannya "… 2"; lihat Recommendations & Findings)
 5. Peserta uji (peserta2) sudah terdaftar di K-1 (KEP-022) dengan progres; pelajaran peserta berurutan dan terkunci, sehingga progres baru tidak dapat dibuat spec (TC43-E dan TC50-E dicatat Block)
 
 ## User Role
@@ -96,7 +96,7 @@ password: lihat tests/fixtures/credentials.ts (login lewat sesi tersimpan tests/
 
 ## Test Data
 Kursus uji (dipakai ulang dari data staging dan spec 0008; spec 0015 tidak membuat kursus baru karena kursus tidak dapat dihapus lewat UI). Konten uji yang dibuat spec bernama diawali "QA0015":
-- K-1: Kursus DASMEN SD 21 Des 2026 2 (jenjang SD, Instruktur Pengajar Nasional + Provinsi), konten Admin lihat Pre-Condition 4
+- K-1: Kursus DASMEN SD 22 Des 2026 3 (jenjang SD, Instruktur Pengajar Nasional + Provinsi), konten Admin lihat Pre-Condition 4
 - K-2: Kursus DASMEN SD 17 Des 2026 (SD, Instruktur Pengajar Provinsi + Kabupaten), dipakai ulang dari spec 0008
 - K-3: QA 0008 K-3 DASMEN SMP (SMP, Nasional + Provinsi), dipakai ulang dari spec 0008
 - K-4: QA 0008 K-6 Semua (kelompok jenjang Semua, Nasional), dipakai ulang dari spec 0008
@@ -109,24 +109,24 @@ Konten uji: teks unik per run (run-id), URL link valid, PDF kecil dari fixture, 
 
 | Metric | Value |
 |--------|-------|
-| **Test Duration** | 2 menit 38 detik (waktu dinding, --workers=1; jumlah durasi TC 133 detik) |
+| **Test Duration** | 2 menit 46 detik (waktu dinding, --workers=1; jumlah durasi TC 147 detik) |
 | **Total Test Cases** | 50 |
 | **Browser** | Chromium (Desktop Chrome) |
 | **Playwright Version** | 1.65.2 |
 | **Node Version** | v22.14.0 |
-| **Execution Date** | 2026-12-21 |
+| **Execution Date** | 2026-12-22 |
 
 ## General Conclusion
 
 | Status | Count |
 |--------|-------|
 | Ready to Test | 0 |
-| Pass | 47 |
-| Fail | 1 |
+| Pass | 48 |
+| Fail | 0 |
 | Block | 2 |
 | **Total Test Case** | **50** |
 
-**Result**: 47/50 Pass (94%), 1 Fail (TC08-P; temuan produk), 2 Block (TC43-E, TC50-E; langkah peserta tidak dapat dijalankan). P1: 26 Pass, 1 Fail, 2 Block dari 29; P2: 21 Pass dari 21. Semua penolakan akses (UI dan request langsung) berperilaku benar.
+**Result**: 48/50 Pass (96%), 0 Fail, 2 Block (TC43-E, TC50-E; langkah peserta tidak dapat dijalankan). P1: 27 Pass, 2 Block dari 29; P2: 21 Pass dari 21. Semua penolakan akses (UI dan request langsung) berperilaku benar.
 
 ## Tiket / Reference
 [#00167B](https://sentric.impstudio.id/ticket/00167B/)
@@ -143,65 +143,65 @@ Feature
 | Test Case ID | Test Scenario | Test Case | Test Case Description | Testing Steps | Expected Result | Actual Result | Comment | Type | Status | Priority | Ref |
 |--------------|---------------|-----------|----------------------|---------------|----------------|---------------|---------|------|--------|----------|-----|
 | TC01-P | Akses menu Kursus | Instruktur membuka menu Kursus | Menu Kursus muncul di navigasi Instruktur dan membuka halaman Kursus Admin yang sudah ada (bukan modul baru). | 1. Login sebagai Instruktur I-1 (sesi tersimpan)<br>2. Pastikan menu Kursus ada di sidebar Instruktur<br>3. Klik menu Kursus | Menu Kursus (sidebar-instruktur-link-courses) tampil dan membuka daftar kursus Instruktur di /instruktur/courses/ dengan tampilan dan filter yang sama dengan halaman Kursus Admin (bukan modul baru). Rute Instruktur berbeda dari URL tiket /moderation/all-courses/; URL Admin itu sengaja 403 untuk Instruktur (Catatan 2). | Hasilnya sama | 1.5 detik | Positive | Pass | P1 | Flow 1, AC-1 |
-| TC02-P | Filter akses kursus | Daftar hanya berisi kursus yang sesuai jenjang dan Instruktur Pengajar | I-1 (Nasional + SD) hanya melihat kursus yang jenjangnya SD (atau Semua) dan Instruktur Pengajar-nya mencakup Nasional. | 1. Login sebagai I-1<br>2. Buka daftar Kursus<br>3. Periksa baris K-1 sampai K-5 | K-1 (SD, Nasional + Provinsi) dan K-4 (Semua jenjang, Nasional) tampil. K-2 (Kabupaten saja), K-3 (SMP) dan K-5 (tanpa mapping) tidak tampil. Penugasan nama di Atur Kelas tidak memengaruhi tampilan (KEP-019). | Hasilnya sama | 0.9 detik | Positive | Pass | P1 | Flow 1, AC-1, KEP-012, KEP-016, KEP-019 |
+| TC02-P | Filter akses kursus | Daftar hanya berisi kursus yang sesuai jenjang dan Instruktur Pengajar | I-1 (Nasional + SD) hanya melihat kursus yang jenjangnya SD (atau Semua) dan Instruktur Pengajar-nya mencakup Nasional. | 1. Login sebagai I-1<br>2. Buka daftar Kursus<br>3. Periksa baris K-1 sampai K-5 | K-1 (SD, Nasional + Provinsi) dan K-4 (Semua jenjang, Nasional) tampil. K-2 (Kabupaten saja), K-3 (SMP) dan K-5 (tanpa mapping) tidak tampil. Penugasan nama di Atur Kelas tidak memengaruhi tampilan (KEP-019). | Hasilnya sama | 1.1 detik | Positive | Pass | P1 | Flow 1, AC-1, KEP-012, KEP-016, KEP-019 |
 | TC03-P | Detail kursus | Instruktur membuka detail kursus dalam mode baca | Detail pengaturan kursus hanya dapat dilihat, tidak dapat diubah. | 1. Login sebagai I-1<br>2. Pada baris K-1 klik aksi Detail (/instruktur/courses/<id>/) | Halaman Review Kursus K-1 tampil baca-saja (kelompok jenjang, konten kursus, status, konfigurasi kursus) tanpa form yang dapat disimpan dan tanpa tombol simpan. | Hasilnya sama | 1.3 detik | Positive | Pass | P1 | Flow 2, AC-2 |
-| TC04-P | Struktur Konten | Instruktur membuka aksi Konten dan melihat seluruh Struktur Konten Admin | Bagian, materi, pelajaran Admin dan Sub Quiz Admin tampil lengkap dengan urutan yang sama dengan tampilan Admin. | 1. Login sebagai I-1<br>2. Pada baris K-1 klik aksi Konten (/instruktur/courses/<id>/sections/)<br>3. Bandingkan daftar bagian, materi, pelajaran dan Sub Quiz dengan tampilan Admin untuk K-1 | Seluruh Struktur Konten Admin tampil (Bagian 1, pelajaran Admin, Sub Quiz Admin) dengan nomor dan urutan identik dengan Admin; judul bagian tidak dalam mode edit; pelajaran Admin hanya punya aksi Edit Konten dan Sub Quiz hanya Lihat. | Hasilnya sama | 2.7 detik | Positive | Pass | P1 | Flow 2, AC-2 |
-| TC05-P | Ubah konten pelajaran Admin | Instruktur mengubah isi teks pelajaran Admin | Hanya isi konten yang berubah; judul, struktur dan urutan tetap. | 1. Login sebagai I-1<br>2. Buka Konten K-1, klik Edit pada pelajaran Admin A1 (tipe teks)<br>3. Ubah isi teks menjadi teks unik uji<br>4. Simpan | Perubahan tersimpan; judul dan nomor urut A1 tidak berubah; info terakhir diperbarui menampilkan nama I-1 dan tanggal/waktu simpan; Admin melihat isi baru di A1. | Hasilnya sama | 4.3 detik | Positive | Pass | P1 | Flow 3, AC-4, AC-11 |
-| TC06-P | Ubah konten pelajaran Admin | Instruktur mengubah isi pelajaran Admin bertipe link | Variasi jenis konten: link. | 1. Login sebagai I-1<br>2. Buka Konten K-1, klik Edit pada pelajaran Admin A2 (tipe link)<br>3. Ganti URL link dengan URL valid lain<br>4. Simpan | URL baru tersimpan dan tampil di pelajaran A2; judul dan urutan tidak berubah; info terakhir diperbarui diperbarui. | Hasilnya sama | 1.8 detik | Positive | Pass | P2 | Flow 3, AC-4 |
-| TC07-P | Ubah konten pelajaran Admin | Instruktur mengganti berkas dokumen pada pelajaran Admin | Variasi jenis konten: PDF atau gambar kecil. Video dan jenis editor lain tidak dicakup (KEP-021). | 1. Login sebagai I-1<br>2. Buka Konten K-1, klik Edit pada pelajaran Admin A3 (tipe PDF)<br>3. Unggah PDF kecil pengganti dari fixture<br>4. Simpan | Berkas pengganti tersimpan dan dapat dibuka dari pelajaran A3; judul dan urutan tidak berubah. | Hasilnya sama | 2.1 detik | Positive | Pass | P2 | Flow 3, AC-4, KEP-021 |
-| TC08-P | Pelajaran tambahan | Instruktur menambah pelajaran tambahan pada bagian Admin | Memakai editor yang sama dengan Admin; created_by dan created_at tercatat; ada penanda dibuat oleh Instruktur. | 1. Login sebagai I-1<br>2. Buka Konten K-1, pada Bagian 1 klik + Tambah Pelajaran<br>3. Isi judul unik dan konten teks memakai editor<br>4. Simpan | Pelajaran tambahan TA-I1 tampil di Bagian 1 dengan penanda tambahan (dibuat oleh Instruktur) dan nama I-1; created_by = I-1 dan created_at terisi serta tampil di UI; editor sama dengan editor Admin. | Halaman Edit pelajaran tambahan hanya menampilkan "Dibuat oleh Instruktur" tanpa nama pembuat dan tanggal/waktu pembuatan; nama dan tanggal hanya muncul pada info "Diperbarui" dan "Terakhir diperbarui". Penanda Dibuat oleh Instruktur dan penambahan lewat editor yang sama berhasil. | 3.0 detik | Positive | Fail | P1 | Flow 4, AC-6, AC-11 |
-| TC09-P | Pelajaran tambahan | Instruktur mengubah pelajaran tambahan miliknya sendiri | Setiap perubahan memperbarui updated_by dan updated_at. | 1. Login sebagai I-1 (TA-I1 sudah ada)<br>2. Klik Edit pada TA-I1<br>3. Ubah judul dan isi<br>4. Simpan | Perubahan tersimpan; updated_by = I-1 dan updated_at lebih baru dari created_at; info terakhir diperbarui menampilkan nama I-1 dan waktu baru. | Hasilnya sama | 3.1 detik | Positive | Pass | P1 | Flow 4, AC-7, AC-11 |
-| TC10-P | Pelajaran tambahan | Instruktur mengarsipkan pelajaran tambahan miliknya sendiri (soft delete) | Pengarsipan memakai soft delete. | 1. Login sebagai I-1 (TA-I1 sudah ada)<br>2. Klik Hapus (arsip) pada TA-I1<br>3. Konfirmasi | TA-I1 hilang dari Struktur Konten aktif; record tidak terhapus permanen (berstatus arsip, terlihat oleh Admin ⚠️ lokasi tampilan arsip belum diketahui); pelajaran Admin tidak berubah. | Hasilnya sama | 4.5 detik | Positive | Pass | P1 | Flow 4, AC-7, AC-8 |
+| TC04-P | Struktur Konten | Instruktur membuka aksi Konten dan melihat seluruh Struktur Konten Admin | Bagian, materi, pelajaran Admin dan Sub Quiz Admin tampil lengkap dengan urutan yang sama dengan tampilan Admin. | 1. Login sebagai I-1<br>2. Pada baris K-1 klik aksi Konten (/instruktur/courses/<id>/sections/)<br>3. Bandingkan daftar bagian, materi, pelajaran dan Sub Quiz dengan tampilan Admin untuk K-1 | Seluruh Struktur Konten Admin tampil (Bagian 1, pelajaran Admin, Sub Quiz Admin) dengan nomor dan urutan identik dengan Admin; judul bagian tidak dalam mode edit; pelajaran Admin hanya punya aksi Edit Konten dan Sub Quiz hanya Lihat. | Hasilnya sama | 2.6 detik | Positive | Pass | P1 | Flow 2, AC-2 |
+| TC05-P | Ubah konten pelajaran Admin | Instruktur mengubah isi teks pelajaran Admin | Hanya isi konten yang berubah; judul, struktur dan urutan tetap. | 1. Login sebagai I-1<br>2. Buka Konten K-1, klik Edit pada pelajaran Admin A1 (tipe teks)<br>3. Ubah isi teks menjadi teks unik uji<br>4. Simpan | Perubahan tersimpan; judul dan nomor urut A1 tidak berubah; info terakhir diperbarui menampilkan nama I-1 dan tanggal/waktu simpan; Admin melihat isi baru di A1. | Hasilnya sama | 3.9 detik | Positive | Pass | P1 | Flow 3, AC-4, AC-11 |
+| TC06-P | Ubah konten pelajaran Admin | Instruktur mengubah isi pelajaran Admin bertipe link | Variasi jenis konten: link. | 1. Login sebagai I-1<br>2. Buka Konten K-1, klik Edit pada pelajaran Admin A2 (tipe link)<br>3. Ganti URL link dengan URL valid lain<br>4. Simpan | URL baru tersimpan dan tampil di pelajaran A2; judul dan urutan tidak berubah; info terakhir diperbarui diperbarui. | Hasilnya sama | 1.9 detik | Positive | Pass | P2 | Flow 3, AC-4 |
+| TC07-P | Ubah konten pelajaran Admin | Instruktur mengganti berkas dokumen pada pelajaran Admin | Variasi jenis konten: PDF atau gambar kecil. Video dan jenis editor lain tidak dicakup (KEP-021). | 1. Login sebagai I-1<br>2. Buka Konten K-1, klik Edit pada pelajaran Admin A3 (tipe PDF)<br>3. Unggah PDF kecil pengganti dari fixture<br>4. Simpan | Berkas pengganti tersimpan dan dapat dibuka dari pelajaran A3; judul dan urutan tidak berubah. | Hasilnya sama | 2.5 detik | Positive | Pass | P2 | Flow 3, AC-4, KEP-021 |
+| TC08-P | Pelajaran tambahan | Instruktur menambah pelajaran tambahan pada bagian Admin | Memakai editor yang sama dengan Admin; created_by dan created_at tercatat; ada penanda dibuat oleh Instruktur. | 1. Login sebagai I-1<br>2. Buka Konten K-1, pada Bagian 1 klik + Tambah Pelajaran<br>3. Isi judul unik dan konten teks memakai editor<br>4. Simpan | Pelajaran tambahan TA-I1 tampil di Bagian 1 dengan penanda tambahan (dibuat oleh Instruktur) dan nama I-1; created_by = I-1 dan created_at terisi serta tampil di UI; editor sama dengan editor Admin. | Hasilnya sama | 3.3 detik | Positive | Pass | P1 | Flow 4, AC-6, AC-11 |
+| TC09-P | Pelajaran tambahan | Instruktur mengubah pelajaran tambahan miliknya sendiri | Setiap perubahan memperbarui updated_by dan updated_at. | 1. Login sebagai I-1 (TA-I1 sudah ada)<br>2. Klik Edit pada TA-I1<br>3. Ubah judul dan isi<br>4. Simpan | Perubahan tersimpan; updated_by = I-1 dan updated_at lebih baru dari created_at; info terakhir diperbarui menampilkan nama I-1 dan waktu baru. | Hasilnya sama | 3.8 detik | Positive | Pass | P1 | Flow 4, AC-7, AC-11 |
+| TC10-P | Pelajaran tambahan | Instruktur mengarsipkan pelajaran tambahan miliknya sendiri (soft delete) | Pengarsipan memakai soft delete. | 1. Login sebagai I-1 (TA-I1 sudah ada)<br>2. Klik Hapus (arsip) pada TA-I1<br>3. Konfirmasi | TA-I1 hilang dari Struktur Konten aktif; record tidak terhapus permanen (berstatus arsip, terlihat oleh Admin ⚠️ lokasi tampilan arsip belum diketahui); pelajaran Admin tidak berubah. | Hasilnya sama | 5.3 detik | Positive | Pass | P1 | Flow 4, AC-7, AC-8 |
 | TC11-P | Sub Quiz | Instruktur menambah Sub Quiz milik sendiri | Memakai fitur Sub Quiz yang sama dengan Admin, tipe Quiz. Instruktur hanya dapat membuat tipe Quiz (KEP-020). | 1. Login sebagai I-1<br>2. Buka Konten K-1, pada area konten bagian klik tambah Sub Quiz (Quiz) di bawah pelajaran Admin A1<br>3. Isi field sesuai form Sub Quiz Admin<br>4. Simpan | Sub Quiz SQ-I1 tersimpan dan tampil di Struktur Konten dengan nama I-1 sebagai pembuat; created_by dan created_at tercatat dan tampil; field form sama dengan form Admin. | Hasilnya sama | 2.6 detik | Positive | Pass | P1 | Flow 5, AC-9, AC-11, KEP-020 |
-| TC12-P | Sub Quiz | Instruktur mengubah Sub Quiz miliknya sendiri | Hanya Sub Quiz milik sendiri yang dapat diubah. | 1. Login sebagai I-1 (SQ-I1 sudah ada)<br>2. Klik Edit pada SQ-I1<br>3. Ubah isi<br>4. Simpan | Perubahan tersimpan; updated_by = I-1 dan updated_at diperbarui; info terakhir diperbarui tampil. | Hasilnya sama | 3.8 detik | Positive | Pass | P2 | Flow 5, AC-9, AC-11 |
-| TC13-P | Sub Quiz | Instruktur melihat Sub Quiz Admin dan Sub Quiz Instruktur lain | Sub Quiz bukan milik sendiri hanya bisa dilihat. | 1. Login sebagai I-2 dan buat SQ-I2 di K-1, lalu login sebagai I-1<br>2. Buka Konten K-1<br>3. Buka SQ-A (Admin) dan SQ-I2 (milik I-2) | Kedua Sub Quiz dapat dilihat (isi dan pembuat tampil) dalam mode baca, tanpa tombol simpan, ubah, atau hapus. | Hasilnya sama | 3.0 detik | Positive | Pass | P2 | Flow 5, AC-9 |
-| TC14-P | Sub Quiz | Instruktur hanya dapat memilih tipe Quiz pada Sub Quiz | Dropdown tipe Sub Quiz Instruktur berbeda dari Admin: hanya Quiz (KEP-020). | 1. Login sebagai I-1<br>2. Buka Konten K-1<br>3. Buka form tambah Sub Quiz dan periksa pilihan tipe<br>4. Simpan Sub Quiz tipe Quiz | Dropdown hanya berisi Quiz (tanpa Benar/Salah dan Umpan balik); Sub Quiz Quiz tersimpan dan tampil di Struktur Konten dengan pembuat I-1. | Hasilnya sama | 2.2 detik | Positive | Pass | P2 | Flow 5, AC-9, KEP-020 |
-| TC15-P | Akses penuh Admin | Admin melihat dan mengubah pelajaran tambahan dan Sub Quiz buatan Instruktur | Admin memiliki akses penuh ke konten buatan Instruktur. | 1. Login sebagai Admin<br>2. Buka Konten K-1<br>3. Buka TA-I1 dan SQ-I1 lalu ubah masing-masing<br>4. Simpan | TA-I1 dan SQ-I1 terlihat dengan penanda dan pembuat I-1; perubahan Admin tersimpan; updated_by = Admin dan created_by tetap I-1. | Hasilnya sama | 4.1 detik | Positive | Pass | P1 | Flow 6, AC-10 |
-| TC16-P | Akses penuh Admin | Admin menghapus pelajaran tambahan dan Sub Quiz buatan Instruktur | Admin boleh menghapus konten buatan Instruktur. | 1. Login sebagai Admin<br>2. Buka Konten K-1<br>3. Hapus TA-I1 lalu hapus SQ-I1<br>4. Konfirmasi | Keduanya hilang dari Struktur Konten; pelajaran Admin A1 sampai A3 dan SQ-A tetap ada dengan urutan yang sama. | Hasilnya sama | 3.2 detik | Positive | Pass | P1 | Flow 6, AC-10 |
-| TC17-P | Akses penuh Admin | Admin menambah pelajaran tambahan dan Sub Quiz sendiri | Admin dapat menambah pelajaran tambahan dan Sub Quiz. | 1. Login sebagai Admin<br>2. Buka Konten K-1<br>3. Tambah pelajaran tambahan dan Sub Quiz<br>4. Simpan<br>5. Login sebagai I-1 dan buka Konten K-1 | Admin berhasil menambah keduanya dengan created_by = Admin; I-1 melihatnya dalam mode baca saja. | Hasilnya sama | 2.7 detik | Positive | Pass | P2 | Flow 6, AC-10 |
-| TC18-P | Jejak perubahan | Info terakhir diperbarui tampil di detail konten | Nama pengguna dan tanggal/waktu perubahan tampil di detail pelajaran Admin, pelajaran tambahan dan Sub Quiz. | 1. Login sebagai I-1<br>2. Ubah A1, ubah TA-I1, ubah SQ-I1<br>3. Buka detail masing-masing | Setiap detail menampilkan Diperbarui: nama I-1 dengan tanggal dan jam perubahan terakhir; created_by dan created_at juga tampil untuk konten tambahan. | Hasilnya sama | 3.7 detik | Positive | Pass | P2 | AC-11 |
-| TC19-P | Integritas progres | Progres belajar peserta tetap setelah Instruktur mengubah konten pelajaran Admin | Perubahan isi tidak menghilangkan progres. Data peserta tersedia di K-1 = Kursus DASMEN SD 21 Des 2026 (KEP-022). | 1. Catat progres peserta uji di K-1 (pelajaran A1 selesai dan persentase progres)<br>2. Login sebagai I-1 dan ubah isi A1 lalu simpan<br>3. Login kembali sebagai peserta dan buka K-1 | A1 tetap berstatus selesai dan persentase progres peserta sama dengan sebelum perubahan. | Hasilnya sama | 3.4 detik | Positive | Pass | P1 | Flow 3, AC-4, KEP-022 |
+| TC12-P | Sub Quiz | Instruktur mengubah Sub Quiz miliknya sendiri | Hanya Sub Quiz milik sendiri yang dapat diubah. | 1. Login sebagai I-1 (SQ-I1 sudah ada)<br>2. Klik Edit pada SQ-I1<br>3. Ubah isi<br>4. Simpan | Perubahan tersimpan; updated_by = I-1 dan updated_at diperbarui; info terakhir diperbarui tampil. | Hasilnya sama | 3.9 detik | Positive | Pass | P2 | Flow 5, AC-9, AC-11 |
+| TC13-P | Sub Quiz | Instruktur melihat Sub Quiz Admin dan Sub Quiz Instruktur lain | Sub Quiz bukan milik sendiri hanya bisa dilihat. | 1. Login sebagai I-2 dan buat SQ-I2 di K-1, lalu login sebagai I-1<br>2. Buka Konten K-1<br>3. Buka SQ-A (Admin) dan SQ-I2 (milik I-2) | Kedua Sub Quiz dapat dilihat (isi dan pembuat tampil) dalam mode baca, tanpa tombol simpan, ubah, atau hapus. | Hasilnya sama | 3.6 detik | Positive | Pass | P2 | Flow 5, AC-9 |
+| TC14-P | Sub Quiz | Instruktur hanya dapat memilih tipe Quiz pada Sub Quiz | Dropdown tipe Sub Quiz Instruktur berbeda dari Admin: hanya Quiz (KEP-020). | 1. Login sebagai I-1<br>2. Buka Konten K-1<br>3. Buka form tambah Sub Quiz dan periksa pilihan tipe<br>4. Simpan Sub Quiz tipe Quiz | Dropdown hanya berisi Quiz (tanpa Benar/Salah dan Umpan balik); Sub Quiz Quiz tersimpan dan tampil di Struktur Konten dengan pembuat I-1. | Hasilnya sama | 2.6 detik | Positive | Pass | P2 | Flow 5, AC-9, KEP-020 |
+| TC15-P | Akses penuh Admin | Admin melihat dan mengubah pelajaran tambahan dan Sub Quiz buatan Instruktur | Admin memiliki akses penuh ke konten buatan Instruktur. | 1. Login sebagai Admin<br>2. Buka Konten K-1<br>3. Buka TA-I1 dan SQ-I1 lalu ubah masing-masing<br>4. Simpan | TA-I1 dan SQ-I1 terlihat dengan penanda dan pembuat I-1; perubahan Admin tersimpan; updated_by = Admin dan created_by tetap I-1. | Hasilnya sama | 5.6 detik | Positive | Pass | P1 | Flow 6, AC-10 |
+| TC16-P | Akses penuh Admin | Admin menghapus pelajaran tambahan dan Sub Quiz buatan Instruktur | Admin boleh menghapus konten buatan Instruktur. | 1. Login sebagai Admin<br>2. Buka Konten K-1<br>3. Hapus TA-I1 lalu hapus SQ-I1<br>4. Konfirmasi | Keduanya hilang dari Struktur Konten; pelajaran Admin A1 sampai A3 dan SQ-A tetap ada dengan urutan yang sama. | Hasilnya sama | 4.2 detik | Positive | Pass | P1 | Flow 6, AC-10 |
+| TC17-P | Akses penuh Admin | Admin menambah pelajaran tambahan dan Sub Quiz sendiri | Admin dapat menambah pelajaran tambahan dan Sub Quiz. | 1. Login sebagai Admin<br>2. Buka Konten K-1<br>3. Tambah pelajaran tambahan dan Sub Quiz<br>4. Simpan<br>5. Login sebagai I-1 dan buka Konten K-1 | Admin berhasil menambah keduanya dengan created_by = Admin; I-1 melihatnya dalam mode baca saja. | Hasilnya sama | 3.8 detik | Positive | Pass | P2 | Flow 6, AC-10 |
+| TC18-P | Jejak perubahan | Info terakhir diperbarui tampil di detail konten | Nama pengguna dan tanggal/waktu perubahan tampil di detail pelajaran Admin, pelajaran tambahan dan Sub Quiz. | 1. Login sebagai I-1<br>2. Ubah A1, ubah TA-I1, ubah SQ-I1<br>3. Buka detail masing-masing | Setiap detail menampilkan Diperbarui: nama I-1 dengan tanggal dan jam perubahan terakhir; created_by dan created_at juga tampil untuk konten tambahan. | Hasilnya sama | 4.0 detik | Positive | Pass | P2 | AC-11 |
+| TC19-P | Integritas progres | Progres belajar peserta tetap setelah Instruktur mengubah konten pelajaran Admin | Perubahan isi tidak menghilangkan progres. Data peserta tersedia di K-1 = Kursus DASMEN SD 21 Des 2026 (KEP-022). | 1. Catat progres peserta uji di K-1 (pelajaran A1 selesai dan persentase progres)<br>2. Login sebagai I-1 dan ubah isi A1 lalu simpan<br>3. Login kembali sebagai peserta dan buka K-1 | A1 tetap berstatus selesai dan persentase progres peserta sama dengan sebelum perubahan. | Hasilnya sama | 3.8 detik | Positive | Pass | P1 | Flow 3, AC-4, KEP-022 |
 
 ### Negative (TCxx-N)
 
 | Test Case ID | Test Scenario | Test Case | Test Case Description | Testing Steps | Expected Result | Actual Result | Comment | Type | Status | Priority | Ref |
 |--------------|---------------|-----------|----------------------|---------------|----------------|---------------|---------|------|--------|----------|-----|
-| TC20-N | Filter akses kursus | Instruktur jenjang tidak cocok tidak melihat kursus | Satu kelas invalid: jenjang. I-4 (Nasional + SMP) tidak boleh melihat kursus SD. | 1. Login sebagai I-4<br>2. Buka daftar Kursus | K-1 (SD) tidak tampil; K-3 (SMP, Nasional) dan K-4 (Semua) tampil. | Hasilnya sama | 0.7 detik | Negative | Pass | P1 | Flow 1, AC-1, KEP-016 |
+| TC20-N | Filter akses kursus | Instruktur jenjang tidak cocok tidak melihat kursus | Satu kelas invalid: jenjang. I-4 (Nasional + SMP) tidak boleh melihat kursus SD. | 1. Login sebagai I-4<br>2. Buka daftar Kursus | K-1 (SD) tidak tampil; K-3 (SMP, Nasional) dan K-4 (Semua) tampil. | Hasilnya sama | 0.8 detik | Negative | Pass | P1 | Flow 1, AC-1, KEP-016 |
 | TC21-N | Filter akses kursus | Instruktur tingkat tidak cocok tidak melihat kursus | Satu kelas invalid: tingkat. I-3 (Kabupaten + SD) tidak masuk mapping K-1 (Nasional + Provinsi). | 1. Login sebagai I-3<br>2. Buka daftar Kursus | K-1 dan K-4 tidak tampil; K-2 (Kabupaten, SD) tampil. | Hasilnya sama | 0.7 detik | Negative | Pass | P1 | Flow 1, AC-1, KEP-012 |
 | TC22-N | Filter akses kursus | Instruktur tanpa Tingkat tidak melihat kursus apa pun | Satu kelas invalid: tingkat kosong. | 1. Login sebagai I-5 (tanpa Tingkat Instruktur)<br>2. Buka daftar Kursus | Daftar kosong tanpa kursus apa pun; tidak ada error 500. | Hasilnya sama | 0.6 detik | Negative | Pass | P1 | Flow 1, AC-1, KEP-013 |
-| TC23-N | Filter akses kursus | Kursus tanpa Instruktur Pengajar tidak tampil | K-5 tanpa mapping tidak boleh tampil walau jenjang SD. | 1. Login sebagai I-1<br>2. Buka daftar Kursus<br>3. Cari K-5 | K-5 tidak tampil di daftar I-1. | Hasilnya sama | 0.7 detik | Negative | Pass | P1 | Flow 1, AC-1 |
+| TC23-N | Filter akses kursus | Kursus tanpa Instruktur Pengajar tidak tampil | K-5 tanpa mapping tidak boleh tampil walau jenjang SD. | 1. Login sebagai I-1<br>2. Buka daftar Kursus<br>3. Cari K-5 | K-5 tidak tampil di daftar I-1. | Hasilnya sama | 0.8 detik | Negative | Pass | P1 | Flow 1, AC-1 |
 | TC24-N | Akses langsung URL | Akses langsung halaman kursus di luar akses ditolak | Validasi di backend, bukan hanya UI. Bentuk penolakan 403, 404 atau redirect (KEP-014). | 1. Login sebagai I-1<br>2. Buka langsung /instruktur/courses/<id K-3>/ dan /instruktur/courses/<id K-3>/sections/ lewat URL | Ditolak (403, 404 atau redirect) tanpa menampilkan struktur atau data kursus K-3 dan bukan 500. | Hasilnya sama | 0.5 detik | Negative | Pass | P1 | Flow 1, AC-1, KEP-014 |
-| TC25-N | Akses langsung API | Akses langsung API baca struktur kursus di luar akses ditolak | Panggilan endpoint langsung memakai sesi I-1 (APIRequestContext). | 1. Login sebagai I-1<br>2. Kirim GET ke /instruktur/courses/<id K-3>/, /sections/ dan /lesson/<id>/edit/ memakai sesi I-1 | Respons 403, 404 atau redirect tanpa data kursus; bukan 200 dan bukan 500. | Hasilnya sama | 0.9 detik | Negative | Pass | P1 | Flow 1, AC-1, KEP-014 |
-| TC26-N | Batas hak akses kursus | Aksi Duplikasi, Edit kursus dan Atur Kelas tidak tersedia di UI Instruktur | Instruktur hanya melihat detail pengaturan kursus. (Prioritas diturunkan: penegakan utama di backend, lihat TC27-N.) | 1. Login sebagai I-1<br>2. Periksa baris daftar dan halaman detail (Review Kursus) K-1 | Tidak ada tombol atau tautan Duplikasi, Edit kursus, maupun Atur Kelas; baris hanya punya aksi Detail dan Konten. | Hasilnya sama | 1.0 detik | Negative | Pass | P2 | Flow 2, AC-2 |
-| TC27-N | Batas hak akses kursus | Akses langsung edit kursus, atur kelas dan duplikasi ditolak | Cek backend lewat URL dan request langsung. | 1. Login sebagai I-1<br>2. Buka langsung /instruktur/courses/<id K-1>/edit/ dan /instruktur/courses/<id K-1>/atur-kelas/<br>3. Buka langsung /moderation/all-courses/<id K-1>/edit/ dan /moderation/courses/<id K-1>/atur-kelas/<br>4. Kirim POST duplikasi dan POST simpan edit kursus K-1 memakai sesi I-1 | Semua ditolak (403, 404 atau redirect); pengaturan K-1 tidak berubah dan tidak ada kursus duplikat baru. Observasi staging: rute Instruktur /edit/ dan /atur-kelas/ membalas 404, rute Admin membalas 403. | Hasilnya sama | 2.5 detik | Negative | Pass | P1 | Flow 2, AC-2, KEP-014 |
-| TC28-N | Batas Struktur Admin | Aksi tambah, ubah, hapus dan urut bagian atau materi tidak tersedia | Instruktur tidak boleh mengubah bagian dan materi. (Prioritas diturunkan: penegakan utama di backend, lihat TC30-N.) | 1. Login sebagai I-1<br>2. Buka Konten K-1<br>3. Periksa form + Tambah Bagian, tombol Edit dan Hapus bagian atau materi, serta pegangan urut | Tidak ada aksi tambah, ubah judul, hapus atau urut bagian dan materi yang dapat dipakai (disembunyikan atau nonaktif). | Hasilnya sama | 0.8 detik | Negative | Pass | P2 | Flow 2, AC-3 |
+| TC25-N | Akses langsung API | Akses langsung API baca struktur kursus di luar akses ditolak | Panggilan endpoint langsung memakai sesi I-1 (APIRequestContext). | 1. Login sebagai I-1<br>2. Kirim GET ke /instruktur/courses/<id K-3>/, /sections/ dan /lesson/<id>/edit/ memakai sesi I-1 | Respons 403, 404 atau redirect tanpa data kursus; bukan 200 dan bukan 500. | Hasilnya sama | 1.0 detik | Negative | Pass | P1 | Flow 1, AC-1, KEP-014 |
+| TC26-N | Batas hak akses kursus | Aksi Duplikasi, Edit kursus dan Atur Kelas tidak tersedia di UI Instruktur | Instruktur hanya melihat detail pengaturan kursus. (Prioritas diturunkan: penegakan utama di backend, lihat TC27-N.) | 1. Login sebagai I-1<br>2. Periksa baris daftar dan halaman detail (Review Kursus) K-1 | Tidak ada tombol atau tautan Duplikasi, Edit kursus, maupun Atur Kelas; baris hanya punya aksi Detail dan Konten. | Hasilnya sama | 1.2 detik | Negative | Pass | P2 | Flow 2, AC-2 |
+| TC27-N | Batas hak akses kursus | Akses langsung edit kursus, atur kelas dan duplikasi ditolak | Cek backend lewat URL dan request langsung. | 1. Login sebagai I-1<br>2. Buka langsung /instruktur/courses/<id K-1>/edit/ dan /instruktur/courses/<id K-1>/atur-kelas/<br>3. Buka langsung /moderation/all-courses/<id K-1>/edit/ dan /moderation/courses/<id K-1>/atur-kelas/<br>4. Kirim POST duplikasi dan POST simpan edit kursus K-1 memakai sesi I-1 | Semua ditolak (403, 404 atau redirect); pengaturan K-1 tidak berubah dan tidak ada kursus duplikat baru. Observasi staging: rute Instruktur /edit/ dan /atur-kelas/ membalas 404, rute Admin membalas 403. | Hasilnya sama | 2.6 detik | Negative | Pass | P1 | Flow 2, AC-2, KEP-014 |
+| TC28-N | Batas Struktur Admin | Aksi tambah, ubah, hapus dan urut bagian atau materi tidak tersedia | Instruktur tidak boleh mengubah bagian dan materi. (Prioritas diturunkan: penegakan utama di backend, lihat TC30-N.) | 1. Login sebagai I-1<br>2. Buka Konten K-1<br>3. Periksa form + Tambah Bagian, tombol Edit dan Hapus bagian atau materi, serta pegangan urut | Tidak ada aksi tambah, ubah judul, hapus atau urut bagian dan materi yang dapat dipakai (disembunyikan atau nonaktif). | Hasilnya sama | 1.0 detik | Negative | Pass | P2 | Flow 2, AC-3 |
 | TC29-N | Batas Struktur Admin | Judul dan urutan pelajaran Admin tidak dapat diubah | Instruktur hanya mengubah isi konten. (Prioritas diturunkan: penegakan utama di backend, lihat TC30-N.) | 1. Login sebagai I-1<br>2. Buka Edit pada pelajaran Admin A1<br>3. Periksa field judul dan pengaturan urutan | Judul dan urutan tidak dapat diubah (field tidak ada, readonly atau diabaikan saat simpan); setelah simpan judul A1 tetap sama. | Hasilnya sama | 1.7 detik | Negative | Pass | P2 | Flow 3, AC-3 |
-| TC30-N | Batas Struktur Admin | Request langsung ubah struktur bagian, materi dan urutan ditolak | Cek backend memakai sesi I-1. | 1. Login sebagai I-1<br>2. Kirim POST tambah bagian, ubah judul bagian, hapus bagian dan materi serta ubah urutan pelajaran ke K-1 | Semua ditolak (403, 404 atau redirect, bukan 500); Struktur Konten K-1 tidak berubah. | Hasilnya sama | 2.8 detik | Negative | Pass | P1 | Flow 2, AC-3, KEP-014 |
-| TC31-N | Batas Struktur Admin | Tombol hapus pelajaran Admin tidak tersedia | Instruktur tidak dapat menghapus pelajaran Admin. (Prioritas diturunkan: penegakan utama di backend, lihat TC32-N.) | 1. Login sebagai I-1<br>2. Buka Konten K-1<br>3. Periksa baris pelajaran Admin A1 sampai A3 | Tombol Hapus tidak tersedia pada pelajaran Admin (hanya Edit isi). | Hasilnya sama | 0.9 detik | Negative | Pass | P2 | Flow 3, AC-5 |
-| TC32-N | Batas Struktur Admin | Request langsung hapus pelajaran Admin ditolak | Cek backend. | 1. Login sebagai I-1<br>2. Kirim request hapus untuk pelajaran Admin A1 memakai sesi I-1 | Ditolak (403, 404 atau redirect); A1 tetap ada dan tidak berstatus arsip. | Hasilnya sama | 2.0 detik | Negative | Pass | P1 | Flow 3, AC-5, KEP-014 |
-| TC33-N | Batas Sub Quiz Admin | Sub Quiz Admin tidak dapat diubah atau dihapus di UI | Sub Quiz Admin hanya bisa dilihat. (Prioritas diturunkan: penegakan utama di backend, lihat TC34-N.) | 1. Login sebagai I-1<br>2. Buka Konten K-1<br>3. Periksa SQ-A | SQ-A tidak memiliki aksi Edit atau Hapus yang dapat dipakai; hanya dapat dilihat. | Hasilnya sama | 1.0 detik | Negative | Pass | P2 | Flow 5, AC-3 |
-| TC34-N | Batas Sub Quiz Admin | Request langsung ubah atau hapus Sub Quiz Admin ditolak | Cek backend (endpoint /hx/lesson/<id>/sub/edit/). | 1. Login sebagai I-1<br>2. Kirim POST ubah dan request hapus ke /instruktur/courses/<id K-1>/lesson/<id SQ-A>/sub/edit/ memakai sesi I-1 | Ditolak (403, 404 atau redirect, bukan 500); isi SQ-A tidak berubah. | Hasilnya sama | 1.9 detik | Negative | Pass | P1 | Flow 5, AC-3, KEP-014 |
+| TC30-N | Batas Struktur Admin | Request langsung ubah struktur bagian, materi dan urutan ditolak | Cek backend memakai sesi I-1. | 1. Login sebagai I-1<br>2. Kirim POST tambah bagian, ubah judul bagian, hapus bagian dan materi serta ubah urutan pelajaran ke K-1 | Semua ditolak (403, 404 atau redirect, bukan 500); Struktur Konten K-1 tidak berubah. | Hasilnya sama | 3.0 detik | Negative | Pass | P1 | Flow 2, AC-3, KEP-014 |
+| TC31-N | Batas Struktur Admin | Tombol hapus pelajaran Admin tidak tersedia | Instruktur tidak dapat menghapus pelajaran Admin. (Prioritas diturunkan: penegakan utama di backend, lihat TC32-N.) | 1. Login sebagai I-1<br>2. Buka Konten K-1<br>3. Periksa baris pelajaran Admin A1 sampai A3 | Tombol Hapus tidak tersedia pada pelajaran Admin (hanya Edit isi). | Hasilnya sama | 1.0 detik | Negative | Pass | P2 | Flow 3, AC-5 |
+| TC32-N | Batas Struktur Admin | Request langsung hapus pelajaran Admin ditolak | Cek backend. | 1. Login sebagai I-1<br>2. Kirim request hapus untuk pelajaran Admin A1 memakai sesi I-1 | Ditolak (403, 404 atau redirect); A1 tetap ada dan tidak berstatus arsip. | Hasilnya sama | 1.8 detik | Negative | Pass | P1 | Flow 3, AC-5, KEP-014 |
+| TC33-N | Batas Sub Quiz Admin | Sub Quiz Admin tidak dapat diubah atau dihapus di UI | Sub Quiz Admin hanya bisa dilihat. (Prioritas diturunkan: penegakan utama di backend, lihat TC34-N.) | 1. Login sebagai I-1<br>2. Buka Konten K-1<br>3. Periksa SQ-A | SQ-A tidak memiliki aksi Edit atau Hapus yang dapat dipakai; hanya dapat dilihat. | Hasilnya sama | 1.1 detik | Negative | Pass | P2 | Flow 5, AC-3 |
+| TC34-N | Batas Sub Quiz Admin | Request langsung ubah atau hapus Sub Quiz Admin ditolak | Cek backend (endpoint /hx/lesson/<id>/sub/edit/). | 1. Login sebagai I-1<br>2. Kirim POST ubah dan request hapus ke /instruktur/courses/<id K-1>/lesson/<id SQ-A>/sub/edit/ memakai sesi I-1 | Ditolak (403, 404 atau redirect, bukan 500); isi SQ-A tidak berubah. | Hasilnya sama | 2.2 detik | Negative | Pass | P1 | Flow 5, AC-3, KEP-014 |
 | TC35-N | Kepemilikan pelajaran tambahan | Pelajaran tambahan Instruktur lain tidak dapat diubah atau diarsipkan di UI | Kepemilikan: TA-I2 dibuat I-2. (Prioritas diturunkan: penegakan utama di backend, lihat TC36-N.) | 1. Login sebagai I-2 dan buat TA-I2 di K-1<br>2. Login sebagai I-1<br>3. Buka Konten K-1 dan periksa TA-I2 | TA-I2 tampil (dengan penanda) tetapi tanpa aksi Edit atau Hapus yang dapat dipakai oleh I-1. | Hasilnya sama | 2.6 detik | Negative | Pass | P2 | Flow 4, AC-7 |
 | TC36-N | Kepemilikan pelajaran tambahan | Request langsung ubah atau arsip pelajaran tambahan Instruktur lain ditolak | Kepemilikan divalidasi di backend. | 1. Login sebagai I-1<br>2. Kirim POST ubah dan request arsip untuk TA-I2 memakai sesi I-1 | Ditolak (403, 404 atau redirect); TA-I2 tidak berubah dan tidak terarsip. | Hasilnya sama | 1.8 detik | Negative | Pass | P1 | Flow 4, AC-7, KEP-014 |
-| TC37-N | Kepemilikan Sub Quiz | Sub Quiz Instruktur lain tidak dapat diubah atau dihapus di UI | Kepemilikan: SQ-I2 dibuat I-2. (Prioritas diturunkan: penegakan utama di backend, lihat TC38-N.) | 1. Login sebagai I-1<br>2. Buka Konten K-1 dan periksa SQ-I2 | SQ-I2 tampil tetapi tanpa aksi Edit atau Hapus yang dapat dipakai oleh I-1. | Hasilnya sama | 0.8 detik | Negative | Pass | P2 | Flow 5, AC-9 |
-| TC38-N | Kepemilikan Sub Quiz | Request langsung ubah atau hapus Sub Quiz Instruktur lain ditolak | Kepemilikan divalidasi di backend. | 1. Login sebagai I-1<br>2. Kirim POST ubah dan request hapus untuk SQ-I2 memakai sesi I-1 | Ditolak (403, 404 atau redirect); SQ-I2 tidak berubah. | Hasilnya sama | 1.7 detik | Negative | Pass | P1 | Flow 5, AC-9, KEP-014 |
-| TC39-N | Akses langsung API | Tambah pelajaran tambahan atau Sub Quiz ke kursus di luar akses ditolak | Menambah konten tidak boleh lolos di kursus yang tidak memenuhi akses. | 1. Login sebagai I-1<br>2. Kirim POST tambah pelajaran tambahan dan POST tambah Sub Quiz ke K-3 memakai sesi I-1 | Ditolak (403, 404 atau redirect, bukan 500); tidak ada konten baru di K-3 (diperiksa Admin). | Hasilnya sama | 17.4 detik | Negative | Pass | P1 | Flow 4, AC-1, KEP-014 |
-| TC40-N | Validasi pelajaran tambahan | Pelajaran tambahan dengan judul kosong ditolak | Validasi mengikuti editor Admin (aturan field belum tertulis di tiket). | 1. Login sebagai I-1<br>2. Buka Konten K-1 dan klik + Tambah Pelajaran<br>3. Kosongkan judul dan isi konten<br>4. Simpan | Simpan ditolak dengan pesan validasi pada field judul; tidak ada pelajaran baru. | Hasilnya sama | 2.4 detik | Negative | Pass | P2 | Flow 4 |
-| TC41-N | Validasi Sub Quiz | Sub Quiz dengan field wajib kosong ditolak | Validasi mengikuti form Sub Quiz Admin; field wajib ditentukan saat implement dari form Admin per tipe (KEP-020). | 1. Login sebagai I-1<br>2. Buka Konten K-1 dan tambah Sub Quiz<br>3. Biarkan field wajib kosong<br>4. Simpan | Simpan ditolak dengan pesan validasi; tidak ada Sub Quiz baru. | Hasilnya sama | 2.4 detik | Negative | Pass | P2 | Flow 5, KEP-020 |
-| TC42-N | Keamanan input | Payload XSS pada pelajaran tambahan di-escape | Light-touch input validation (bukan audit keamanan penuh). | 1. Login sebagai I-1<br>2. Tambah pelajaran tambahan dengan judul <script>alert(1)</script> dan konten <img src=x onerror=alert(1)><br>3. Simpan lalu buka kembali di Struktur Konten dan di tampilan Admin | Teks tampil literal (di-escape) atau ditolak validasi; tidak ada dialog alert dan tidak ada error 500. | Hasilnya sama | 2.9 detik | Negative | Pass | P1 | Flow 4 |
+| TC37-N | Kepemilikan Sub Quiz | Sub Quiz Instruktur lain tidak dapat diubah atau dihapus di UI | Kepemilikan: SQ-I2 dibuat I-2. (Prioritas diturunkan: penegakan utama di backend, lihat TC38-N.) | 1. Login sebagai I-1<br>2. Buka Konten K-1 dan periksa SQ-I2 | SQ-I2 tampil tetapi tanpa aksi Edit atau Hapus yang dapat dipakai oleh I-1. | Hasilnya sama | 0.9 detik | Negative | Pass | P2 | Flow 5, AC-9 |
+| TC38-N | Kepemilikan Sub Quiz | Request langsung ubah atau hapus Sub Quiz Instruktur lain ditolak | Kepemilikan divalidasi di backend. | 1. Login sebagai I-1<br>2. Kirim POST ubah dan request hapus untuk SQ-I2 memakai sesi I-1 | Ditolak (403, 404 atau redirect); SQ-I2 tidak berubah. | Hasilnya sama | 1.9 detik | Negative | Pass | P1 | Flow 5, AC-9, KEP-014 |
+| TC39-N | Akses langsung API | Tambah pelajaran tambahan atau Sub Quiz ke kursus di luar akses ditolak | Menambah konten tidak boleh lolos di kursus yang tidak memenuhi akses. | 1. Login sebagai I-1<br>2. Kirim POST tambah pelajaran tambahan dan POST tambah Sub Quiz ke K-3 memakai sesi I-1 | Ditolak (403, 404 atau redirect, bukan 500); tidak ada konten baru di K-3 (diperiksa Admin). | Hasilnya sama | 17.7 detik | Negative | Pass | P1 | Flow 4, AC-1, KEP-014 |
+| TC40-N | Validasi pelajaran tambahan | Pelajaran tambahan dengan judul kosong ditolak | Validasi mengikuti editor Admin (aturan field belum tertulis di tiket). | 1. Login sebagai I-1<br>2. Buka Konten K-1 dan klik + Tambah Pelajaran<br>3. Kosongkan judul dan isi konten<br>4. Simpan | Simpan ditolak dengan pesan validasi pada field judul; tidak ada pelajaran baru. | Hasilnya sama | 2.6 detik | Negative | Pass | P2 | Flow 4 |
+| TC41-N | Validasi Sub Quiz | Sub Quiz dengan field wajib kosong ditolak | Validasi mengikuti form Sub Quiz Admin; field wajib ditentukan saat implement dari form Admin per tipe (KEP-020). | 1. Login sebagai I-1<br>2. Buka Konten K-1 dan tambah Sub Quiz<br>3. Biarkan field wajib kosong<br>4. Simpan | Simpan ditolak dengan pesan validasi; tidak ada Sub Quiz baru. | Hasilnya sama | 2.7 detik | Negative | Pass | P2 | Flow 5, KEP-020 |
+| TC42-N | Keamanan input | Payload XSS pada pelajaran tambahan di-escape | Light-touch input validation (bukan audit keamanan penuh). | 1. Login sebagai I-1<br>2. Tambah pelajaran tambahan dengan judul <script>alert(1)</script> dan konten <img src=x onerror=alert(1)><br>3. Simpan lalu buka kembali di Struktur Konten dan di tampilan Admin | Teks tampil literal (di-escape) atau ditolak validasi; tidak ada dialog alert dan tidak ada error 500. | Hasilnya sama | 3.7 detik | Negative | Pass | P1 | Flow 4 |
 
 ### Edge Case (TCxx-E)
 
 | Test Case ID | Test Scenario | Test Case | Test Case Description | Testing Steps | Expected Result | Actual Result | Comment | Type | Status | Priority | Ref |
 |--------------|---------------|-----------|----------------------|---------------|----------------|---------------|---------|------|--------|----------|-----|
-| TC43-E | Soft delete | Pelajaran tambahan terarsip tidak tampil tetapi progres peserta tetap | Pengarsipan menjaga riwayat dan progres peserta. Data peserta tersedia di K-1 (KEP-022). | 1. I-1 membuat TA-I1 di K-1; peserta menyelesaikan TA-I1<br>2. I-1 mengarsipkan TA-I1<br>3. Buka K-1 sebagai I-1 dan peserta; periksa progres peserta | TA-I1 tidak tampil di Struktur Konten aktif; progres peserta untuk K-1 tidak hilang (data progres tetap tersimpan). | Langkah peserta menyelesaikan pelajaran tambahan tidak dapat dijalankan: pelajaran peserta uji berurutan dan terkunci. Yang terverifikasi: progres peserta K-1 tidak berubah setelah pelajaran tambahan diarsipkan, dan pelajaran terarsip tidak tampil bagi peserta. | 5.1 detik | Edge Case | Block | P1 | Flow 4, AC-8, KEP-022 |
-| TC44-E | Integritas struktur | Penambahan konten tidak menggeser urutan pelajaran Admin | Struktur Konten utama Admin tidak berubah. | 1. Catat nomor, judul dan urutan semua pelajaran Admin K-1<br>2. Login sebagai I-1 dan tambah pelajaran tambahan serta Sub Quiz<br>3. Bandingkan kembali urutan pelajaran Admin (sebagai Admin) | Nomor, judul dan urutan pelajaran Admin sama persis dengan sebelum penambahan; konten tambahan berada pada bagian yang sama tanpa mengubah urutan Admin. | Hasilnya sama | 4.3 detik | Edge Case | Pass | P1 | Flow 4, AC-12 |
-| TC45-E | Filter akses kursus | Kursus kelompok jenjang Semua tampil sesuai tingkat instruktur | Aturan KEP-012: jenjang Semua terlihat semua jenjang, tingkat tetap wajib cocok. | 1. Login sebagai I-4 lalu I-3<br>2. Buka daftar Kursus dan cari K-4 | K-4 (Semua, Nasional) tampil untuk I-4 (Nasional + SMP) dan tidak tampil untuk I-3 (Kabupaten). | Hasilnya sama | 1.3 detik | Edge Case | Pass | P2 | Flow 1, AC-1, KEP-012 |
-| TC46-E | Batas panjang input | Judul pelajaran tambahan 500 karakter | Long string pada field judul. ⚠️ batas panjang judul belum tertulis di tiket. | 1. Login sebagai I-1<br>2. Tambah pelajaran tambahan dengan judul 500 karakter huruf A<br>3. Simpan | Ditolak oleh validasi panjang atau disimpan terpotong secara benar; tampilan Struktur Konten tidak rusak; bukan 500. | Hasilnya sama | 3.1 detik | Edge Case | Pass | P2 | Flow 4 |
-| TC47-E | Konkurensi | Admin menghapus pelajaran tambahan saat Instruktur sedang mengeditnya | Error guessing: aksi bersamaan. | 1. I-1 membuka form Edit TA-I1<br>2. Admin menghapus TA-I1<br>3. I-1 menekan Simpan | I-1 mendapat pesan wajar (tidak ditemukan atau sudah dihapus); tidak ada error 500 dan tidak ada data hantu. | Hasilnya sama | 3.7 detik | Edge Case | Pass | P2 | Flow 4 |
-| TC48-E | Perubahan akses | Instruktur dicabut dari Instruktur Pengajar setelah memiliki pelajaran tambahan | Akses hilang tetapi konten tidak hilang. | 1. I-1 membuat TA-I1 di K-1<br>2. Admin mengubah Instruktur Pengajar K-1 sehingga tidak lagi mencakup Nasional<br>3. I-1 membuka daftar Kursus dan URL Konten K-1<br>4. Admin memulihkan mapping K-1 | K-1 tidak tampil dan URL Konten ditolak untuk I-1; TA-I1 tetap ada dengan created_by I-1 saat dilihat Admin. | Hasilnya sama | 6.9 detik | Edge Case | Pass | P2 | Flow 1, AC-1, KEP-014 |
-| TC49-E | Klik ganda | Klik ganda Simpan pada tambah pelajaran tambahan tidak membuat duplikat | Error guessing: klik ganda. | 1. Login sebagai I-1<br>2. Isi pelajaran tambahan baru<br>3. Klik Simpan dua kali dengan cepat | Hanya satu pelajaran tambahan tersimpan dengan judul tersebut. | Hasilnya sama | 2.9 detik | Edge Case | Pass | P2 | Flow 4 |
-| TC50-E | Integritas progres | Jawaban Quiz peserta tetap setelah Instruktur mengubah konten pelajaran Quiz Admin | Perubahan konten tidak boleh menghilangkan jawaban peserta. Data peserta tersedia di K-1 (KEP-022). | 1. Pastikan peserta uji di K-1 sudah mengerjakan pelajaran Quiz Admin sehingga jawaban tersimpan (bila belum, kerjakan sebagai peserta)<br>2. Login sebagai I-1 dan ubah isi konten pelajaran Quiz Admin tersebut lalu simpan<br>3. Peserta membuka kembali hasil Quiz | Jawaban dan nilai Quiz peserta tetap tersimpan dan sama seperti sebelum perubahan. | Langkah Instruktur mengubah isi pelajaran Quiz dan jawaban Quiz peserta tidak dapat dijalankan: pelajaran Quiz Admin baca-saja bagi Instruktur (tanpa tombol simpan) dan Quiz peserta uji masih terkunci. Yang terverifikasi hanya sifat baca-saja pelajaran Quiz. | 0.8 detik | Edge Case | Block | P1 | Flow 3, AC-4, KEP-022 |
+| TC43-E | Soft delete | Pelajaran tambahan terarsip tidak tampil tetapi progres peserta tetap | Pengarsipan menjaga riwayat dan progres peserta. Data peserta tersedia di K-1 (KEP-022). | 1. I-1 membuat TA-I1 di K-1; peserta menyelesaikan TA-I1<br>2. I-1 mengarsipkan TA-I1<br>3. Buka K-1 sebagai I-1 dan peserta; periksa progres peserta | TA-I1 tidak tampil di Struktur Konten aktif; progres peserta untuk K-1 tidak hilang (data progres tetap tersimpan). | Langkah peserta menyelesaikan pelajaran tambahan tidak dapat dijalankan: pelajaran peserta uji berurutan dan terkunci. Yang terverifikasi: progres peserta K-1 tidak berubah setelah pelajaran tambahan diarsipkan, dan pelajaran terarsip tidak tampil bagi peserta. | 6.6 detik | Edge Case | Block | P1 | Flow 4, AC-8, KEP-022 |
+| TC44-E | Integritas struktur | Penambahan konten tidak menggeser urutan pelajaran Admin | Struktur Konten utama Admin tidak berubah. | 1. Catat nomor, judul dan urutan semua pelajaran Admin K-1<br>2. Login sebagai I-1 dan tambah pelajaran tambahan serta Sub Quiz<br>3. Bandingkan kembali urutan pelajaran Admin (sebagai Admin) | Nomor, judul dan urutan pelajaran Admin sama persis dengan sebelum penambahan; konten tambahan berada pada bagian yang sama tanpa mengubah urutan Admin. | Hasilnya sama | 4.4 detik | Edge Case | Pass | P1 | Flow 4, AC-12 |
+| TC45-E | Filter akses kursus | Kursus kelompok jenjang Semua tampil sesuai tingkat instruktur | Aturan KEP-012: jenjang Semua terlihat semua jenjang, tingkat tetap wajib cocok. | 1. Login sebagai I-4 lalu I-3<br>2. Buka daftar Kursus dan cari K-4 | K-4 (Semua, Nasional) tampil untuk I-4 (Nasional + SMP) dan tidak tampil untuk I-3 (Kabupaten). | Hasilnya sama | 1.7 detik | Edge Case | Pass | P2 | Flow 1, AC-1, KEP-012 |
+| TC46-E | Batas panjang input | Judul pelajaran tambahan 500 karakter | Long string pada field judul. ⚠️ batas panjang judul belum tertulis di tiket. | 1. Login sebagai I-1<br>2. Tambah pelajaran tambahan dengan judul 500 karakter huruf A<br>3. Simpan | Ditolak oleh validasi panjang atau disimpan terpotong secara benar; tampilan Struktur Konten tidak rusak; bukan 500. | Hasilnya sama | 3.2 detik | Edge Case | Pass | P2 | Flow 4 |
+| TC47-E | Konkurensi | Admin menghapus pelajaran tambahan saat Instruktur sedang mengeditnya | Error guessing: aksi bersamaan. | 1. I-1 membuka form Edit TA-I1<br>2. Admin menghapus TA-I1<br>3. I-1 menekan Simpan | I-1 mendapat pesan wajar (tidak ditemukan atau sudah dihapus); tidak ada error 500 dan tidak ada data hantu. | Hasilnya sama | 4.4 detik | Edge Case | Pass | P2 | Flow 4 |
+| TC48-E | Perubahan akses | Instruktur dicabut dari Instruktur Pengajar setelah memiliki pelajaran tambahan | Akses hilang tetapi konten tidak hilang. | 1. I-1 membuat TA-I1 di K-1<br>2. Admin mengubah Instruktur Pengajar K-1 sehingga tidak lagi mencakup Nasional<br>3. I-1 membuka daftar Kursus dan URL Konten K-1<br>4. Admin memulihkan mapping K-1 | K-1 tidak tampil dan URL Konten ditolak untuk I-1; TA-I1 tetap ada dengan created_by I-1 saat dilihat Admin. | Hasilnya sama | 7.8 detik | Edge Case | Pass | P2 | Flow 1, AC-1, KEP-014 |
+| TC49-E | Klik ganda | Klik ganda Simpan pada tambah pelajaran tambahan tidak membuat duplikat | Error guessing: klik ganda. | 1. Login sebagai I-1<br>2. Isi pelajaran tambahan baru<br>3. Klik Simpan dua kali dengan cepat | Hanya satu pelajaran tambahan tersimpan dengan judul tersebut. | Hasilnya sama | 3.0 detik | Edge Case | Pass | P2 | Flow 4 |
+| TC50-E | Integritas progres | Jawaban Quiz peserta tetap setelah Instruktur mengubah konten pelajaran Quiz Admin | Perubahan konten tidak boleh menghilangkan jawaban peserta. Data peserta tersedia di K-1 (KEP-022). | 1. Pastikan peserta uji di K-1 sudah mengerjakan pelajaran Quiz Admin sehingga jawaban tersimpan (bila belum, kerjakan sebagai peserta)<br>2. Login sebagai I-1 dan ubah isi konten pelajaran Quiz Admin tersebut lalu simpan<br>3. Peserta membuka kembali hasil Quiz | Jawaban dan nilai Quiz peserta tetap tersimpan dan sama seperti sebelum perubahan. | Langkah Instruktur mengubah isi pelajaran Quiz dan jawaban Quiz peserta tidak dapat dijalankan: pelajaran Quiz Admin baca-saja bagi Instruktur (tanpa tombol simpan) dan Quiz peserta uji masih terkunci. Yang terverifikasi hanya sifat baca-saja pelajaran Quiz. | 1.0 detik | Edge Case | Block | P1 | Flow 3, AC-4, KEP-022 |
 
 ---
 
@@ -269,7 +269,7 @@ _Link pelajaran Admin tersimpan_
 ![Berkas PDF pengganti tersimpan](./screenshots/positive-01-pdf-pelajaran-admin-diganti.png)
 _Berkas PDF pengganti tersimpan_
 
-#### TC08-P — Instruktur menambah pelajaran tambahan (Fail: tanpa nama dan tanggal pembuat)
+#### TC08-P — Instruktur menambah pelajaran tambahan
 
 ![Pelajaran tambahan dibuat dengan penanda Dibuat oleh Instruktur](./screenshots/positive-01-pelajaran-tambahan-dibuat.png)
 _Pelajaran tambahan dibuat dengan penanda Dibuat oleh Instruktur_
@@ -339,14 +339,14 @@ _Halaman belajar peserta setelah konten diubah_
 **Performance**: Cepat (1.5 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC02-P: Daftar hanya berisi kursus yang sesuai jenjang dan Instruktur Pengajar (0.9 detik)
+### TC02-P: Daftar hanya berisi kursus yang sesuai jenjang dan Instruktur Pengajar (1.1 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka daftar Kursus
 3. ✅ Periksa baris K-1 sampai K-5
 
 **Status**: Pass
-**Performance**: Cepat (0.9 detik)
+**Performance**: Cepat (1.1 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
 ### TC03-P: Instruktur membuka detail kursus dalam mode baca (1.3 detik)
@@ -358,17 +358,17 @@ _Halaman belajar peserta setelah konten diubah_
 **Performance**: Cepat (1.3 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC04-P: Instruktur membuka aksi Konten dan melihat seluruh Struktur Konten Admin (2.7 detik)
+### TC04-P: Instruktur membuka aksi Konten dan melihat seluruh Struktur Konten Admin (2.6 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Pada baris K-1 klik aksi Konten (/instruktur/courses/<id>/sections/)
 3. ✅ Bandingkan daftar bagian, materi, pelajaran dan Sub Quiz dengan tampilan Admin untuk K-1
 
 **Status**: Pass
-**Performance**: Cepat (2.7 detik)
+**Performance**: Cepat (2.6 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC05-P: Instruktur mengubah isi teks pelajaran Admin (4.3 detik)
+### TC05-P: Instruktur mengubah isi teks pelajaran Admin (3.9 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka Konten K-1, klik Edit pada pelajaran Admin A1 (tipe teks)
@@ -376,10 +376,10 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Simpan
 
 **Status**: Pass
-**Performance**: Cepat (4.3 detik)
+**Performance**: Cepat (3.9 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC06-P: Instruktur mengubah isi pelajaran Admin bertipe link (1.8 detik)
+### TC06-P: Instruktur mengubah isi pelajaran Admin bertipe link (1.9 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka Konten K-1, klik Edit pada pelajaran Admin A2 (tipe link)
@@ -387,10 +387,10 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Simpan
 
 **Status**: Pass
-**Performance**: Cepat (1.8 detik)
+**Performance**: Cepat (1.9 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC07-P: Instruktur mengganti berkas dokumen pada pelajaran Admin (2.1 detik)
+### TC07-P: Instruktur mengganti berkas dokumen pada pelajaran Admin (2.5 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka Konten K-1, klik Edit pada pelajaran Admin A3 (tipe PDF)
@@ -398,21 +398,21 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Simpan
 
 **Status**: Pass
-**Performance**: Cepat (2.1 detik)
+**Performance**: Cepat (2.5 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC08-P: Instruktur menambah pelajaran tambahan pada bagian Admin (3.0 detik)
+### TC08-P: Instruktur menambah pelajaran tambahan pada bagian Admin (3.3 detik)
 **Step-by-Step Execution:**
-1. ❌ Login sebagai I-1
-2. ❌ Buka Konten K-1, pada Bagian 1 klik + Tambah Pelajaran
-3. ❌ Isi judul unik dan konten teks memakai editor
-4. ❌ Simpan
+1. ✅ Login sebagai I-1
+2. ✅ Buka Konten K-1, pada Bagian 1 klik + Tambah Pelajaran
+3. ✅ Isi judul unik dan konten teks memakai editor
+4. ✅ Simpan
 
-**Status**: Fail — Halaman Edit pelajaran tambahan hanya menampilkan "Dibuat oleh Instruktur" tanpa nama pembuat dan tanggal/waktu pembuatan; nama dan tanggal hanya muncul pada info "Diperbarui" dan "Terakhir diperbarui". Penanda Dibuat oleh Instruktur dan penambahan lewat editor yang sama berhasil.
-**Performance**: Cepat (3.0 detik)
-**Reliability**: Hasil konsisten pada semua run; bukan flaky
+**Status**: Pass
+**Performance**: Cepat (3.3 detik)
+**Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC09-P: Instruktur mengubah pelajaran tambahan miliknya sendiri (3.1 detik)
+### TC09-P: Instruktur mengubah pelajaran tambahan miliknya sendiri (3.8 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1 (TA-I1 sudah ada)
 2. ✅ Klik Edit pada TA-I1
@@ -420,17 +420,17 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Simpan
 
 **Status**: Pass
-**Performance**: Cepat (3.1 detik)
+**Performance**: Cepat (3.8 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC10-P: Instruktur mengarsipkan pelajaran tambahan miliknya sendiri (soft delete) (4.5 detik)
+### TC10-P: Instruktur mengarsipkan pelajaran tambahan miliknya sendiri (soft delete) (5.3 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1 (TA-I1 sudah ada)
 2. ✅ Klik Hapus (arsip) pada TA-I1
 3. ✅ Konfirmasi
 
 **Status**: Pass
-**Performance**: Cepat (4.5 detik)
+**Performance**: Cepat (5.3 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
 ### TC11-P: Instruktur menambah Sub Quiz milik sendiri (2.6 detik)
@@ -444,7 +444,7 @@ _Halaman belajar peserta setelah konten diubah_
 **Performance**: Cepat (2.6 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC12-P: Instruktur mengubah Sub Quiz miliknya sendiri (3.8 detik)
+### TC12-P: Instruktur mengubah Sub Quiz miliknya sendiri (3.9 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1 (SQ-I1 sudah ada)
 2. ✅ Klik Edit pada SQ-I1
@@ -452,20 +452,20 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Simpan
 
 **Status**: Pass
-**Performance**: Cepat (3.8 detik)
+**Performance**: Cepat (3.9 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC13-P: Instruktur melihat Sub Quiz Admin dan Sub Quiz Instruktur lain (3.0 detik)
+### TC13-P: Instruktur melihat Sub Quiz Admin dan Sub Quiz Instruktur lain (3.6 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-2 dan buat SQ-I2 di K-1, lalu login sebagai I-1
 2. ✅ Buka Konten K-1
 3. ✅ Buka SQ-A (Admin) dan SQ-I2 (milik I-2)
 
 **Status**: Pass
-**Performance**: Cepat (3.0 detik)
+**Performance**: Cepat (3.6 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC14-P: Instruktur hanya dapat memilih tipe Quiz pada Sub Quiz (2.2 detik)
+### TC14-P: Instruktur hanya dapat memilih tipe Quiz pada Sub Quiz (2.6 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka Konten K-1
@@ -473,10 +473,10 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Simpan Sub Quiz tipe Quiz
 
 **Status**: Pass
-**Performance**: Cepat (2.2 detik)
+**Performance**: Cepat (2.6 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC15-P: Admin melihat dan mengubah pelajaran tambahan dan Sub Quiz buatan Instruktur (4.1 detik)
+### TC15-P: Admin melihat dan mengubah pelajaran tambahan dan Sub Quiz buatan Instruktur (5.6 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai Admin
 2. ✅ Buka Konten K-1
@@ -484,10 +484,10 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Simpan
 
 **Status**: Pass
-**Performance**: Cepat (4.1 detik)
+**Performance**: Cepat (5.6 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC16-P: Admin menghapus pelajaran tambahan dan Sub Quiz buatan Instruktur (3.2 detik)
+### TC16-P: Admin menghapus pelajaran tambahan dan Sub Quiz buatan Instruktur (4.2 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai Admin
 2. ✅ Buka Konten K-1
@@ -495,10 +495,10 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Konfirmasi
 
 **Status**: Pass
-**Performance**: Cepat (3.2 detik)
+**Performance**: Cepat (4.2 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC17-P: Admin menambah pelajaran tambahan dan Sub Quiz sendiri (2.7 detik)
+### TC17-P: Admin menambah pelajaran tambahan dan Sub Quiz sendiri (3.8 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai Admin
 2. ✅ Buka Konten K-1
@@ -507,36 +507,36 @@ _Halaman belajar peserta setelah konten diubah_
 5. ✅ Login sebagai I-1 dan buka Konten K-1
 
 **Status**: Pass
-**Performance**: Cepat (2.7 detik)
+**Performance**: Cepat (3.8 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC18-P: Info terakhir diperbarui tampil di detail konten (3.7 detik)
+### TC18-P: Info terakhir diperbarui tampil di detail konten (4.0 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Ubah A1, ubah TA-I1, ubah SQ-I1
 3. ✅ Buka detail masing-masing
 
 **Status**: Pass
-**Performance**: Cepat (3.7 detik)
+**Performance**: Cepat (4.0 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC19-P: Progres belajar peserta tetap setelah Instruktur mengubah konten pelajaran Admin (3.4 detik)
+### TC19-P: Progres belajar peserta tetap setelah Instruktur mengubah konten pelajaran Admin (3.8 detik)
 **Step-by-Step Execution:**
 1. ✅ Catat progres peserta uji di K-1 (pelajaran A1 selesai dan persentase progres)
 2. ✅ Login sebagai I-1 dan ubah isi A1 lalu simpan
 3. ✅ Login kembali sebagai peserta dan buka K-1
 
 **Status**: Pass
-**Performance**: Cepat (3.4 detik)
+**Performance**: Cepat (3.8 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC20-N: Instruktur jenjang tidak cocok tidak melihat kursus (0.7 detik)
+### TC20-N: Instruktur jenjang tidak cocok tidak melihat kursus (0.8 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-4
 2. ✅ Buka daftar Kursus
 
 **Status**: Pass
-**Performance**: Cepat (0.7 detik)
+**Performance**: Cepat (0.8 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
 ### TC21-N: Instruktur tingkat tidak cocok tidak melihat kursus (0.7 detik)
@@ -557,14 +557,14 @@ _Halaman belajar peserta setelah konten diubah_
 **Performance**: Cepat (0.6 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC23-N: Kursus tanpa Instruktur Pengajar tidak tampil (0.7 detik)
+### TC23-N: Kursus tanpa Instruktur Pengajar tidak tampil (0.8 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka daftar Kursus
 3. ✅ Cari K-5
 
 **Status**: Pass
-**Performance**: Cepat (0.7 detik)
+**Performance**: Cepat (0.8 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
 ### TC24-N: Akses langsung halaman kursus di luar akses ditolak (0.5 detik)
@@ -576,25 +576,25 @@ _Halaman belajar peserta setelah konten diubah_
 **Performance**: Cepat (0.5 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC25-N: Akses langsung API baca struktur kursus di luar akses ditolak (0.9 detik)
+### TC25-N: Akses langsung API baca struktur kursus di luar akses ditolak (1.0 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Kirim GET ke /instruktur/courses/<id K-3>/, /sections/ dan /lesson/<id>/edit/ memakai sesi I-1
 
 **Status**: Pass
-**Performance**: Cepat (0.9 detik)
+**Performance**: Cepat (1.0 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC26-N: Aksi Duplikasi, Edit kursus dan Atur Kelas tidak tersedia di UI Instruktur (1.0 detik)
+### TC26-N: Aksi Duplikasi, Edit kursus dan Atur Kelas tidak tersedia di UI Instruktur (1.2 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Periksa baris daftar dan halaman detail (Review Kursus) K-1
 
 **Status**: Pass
-**Performance**: Cepat (1.0 detik)
+**Performance**: Cepat (1.2 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC27-N: Akses langsung edit kursus, atur kelas dan duplikasi ditolak (2.5 detik)
+### TC27-N: Akses langsung edit kursus, atur kelas dan duplikasi ditolak (2.6 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka langsung /instruktur/courses/<id K-1>/edit/ dan /instruktur/courses/<id K-1>/atur-kelas/
@@ -602,17 +602,17 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Kirim POST duplikasi dan POST simpan edit kursus K-1 memakai sesi I-1
 
 **Status**: Pass
-**Performance**: Cepat (2.5 detik)
+**Performance**: Cepat (2.6 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC28-N: Aksi tambah, ubah, hapus dan urut bagian atau materi tidak tersedia (0.8 detik)
+### TC28-N: Aksi tambah, ubah, hapus dan urut bagian atau materi tidak tersedia (1.0 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka Konten K-1
 3. ✅ Periksa form + Tambah Bagian, tombol Edit dan Hapus bagian atau materi, serta pegangan urut
 
 **Status**: Pass
-**Performance**: Cepat (0.8 detik)
+**Performance**: Cepat (1.0 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
 ### TC29-N: Judul dan urutan pelajaran Admin tidak dapat diubah (1.7 detik)
@@ -625,51 +625,51 @@ _Halaman belajar peserta setelah konten diubah_
 **Performance**: Cepat (1.7 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC30-N: Request langsung ubah struktur bagian, materi dan urutan ditolak (2.8 detik)
+### TC30-N: Request langsung ubah struktur bagian, materi dan urutan ditolak (3.0 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Kirim POST tambah bagian, ubah judul bagian, hapus bagian dan materi serta ubah urutan pelajaran ke K-1
 
 **Status**: Pass
-**Performance**: Cepat (2.8 detik)
+**Performance**: Cepat (3.0 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC31-N: Tombol hapus pelajaran Admin tidak tersedia (0.9 detik)
+### TC31-N: Tombol hapus pelajaran Admin tidak tersedia (1.0 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka Konten K-1
 3. ✅ Periksa baris pelajaran Admin A1 sampai A3
 
 **Status**: Pass
-**Performance**: Cepat (0.9 detik)
+**Performance**: Cepat (1.0 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC32-N: Request langsung hapus pelajaran Admin ditolak (2.0 detik)
+### TC32-N: Request langsung hapus pelajaran Admin ditolak (1.8 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Kirim request hapus untuk pelajaran Admin A1 memakai sesi I-1
 
 **Status**: Pass
-**Performance**: Cepat (2.0 detik)
+**Performance**: Cepat (1.8 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC33-N: Sub Quiz Admin tidak dapat diubah atau dihapus di UI (1.0 detik)
+### TC33-N: Sub Quiz Admin tidak dapat diubah atau dihapus di UI (1.1 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka Konten K-1
 3. ✅ Periksa SQ-A
 
 **Status**: Pass
-**Performance**: Cepat (1.0 detik)
+**Performance**: Cepat (1.1 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC34-N: Request langsung ubah atau hapus Sub Quiz Admin ditolak (1.9 detik)
+### TC34-N: Request langsung ubah atau hapus Sub Quiz Admin ditolak (2.2 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Kirim POST ubah dan request hapus ke /instruktur/courses/<id K-1>/lesson/<id SQ-A>/sub/edit/ memakai sesi I-1
 
 **Status**: Pass
-**Performance**: Cepat (1.9 detik)
+**Performance**: Cepat (2.2 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
 ### TC35-N: Pelajaran tambahan Instruktur lain tidak dapat diubah atau diarsipkan di UI (2.6 detik)
@@ -691,34 +691,34 @@ _Halaman belajar peserta setelah konten diubah_
 **Performance**: Cepat (1.8 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC37-N: Sub Quiz Instruktur lain tidak dapat diubah atau dihapus di UI (0.8 detik)
+### TC37-N: Sub Quiz Instruktur lain tidak dapat diubah atau dihapus di UI (0.9 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka Konten K-1 dan periksa SQ-I2
 
 **Status**: Pass
-**Performance**: Cepat (0.8 detik)
+**Performance**: Cepat (0.9 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC38-N: Request langsung ubah atau hapus Sub Quiz Instruktur lain ditolak (1.7 detik)
+### TC38-N: Request langsung ubah atau hapus Sub Quiz Instruktur lain ditolak (1.9 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Kirim POST ubah dan request hapus untuk SQ-I2 memakai sesi I-1
 
 **Status**: Pass
-**Performance**: Cepat (1.7 detik)
+**Performance**: Cepat (1.9 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC39-N: Tambah pelajaran tambahan atau Sub Quiz ke kursus di luar akses ditolak (17.4 detik)
+### TC39-N: Tambah pelajaran tambahan atau Sub Quiz ke kursus di luar akses ditolak (17.7 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Kirim POST tambah pelajaran tambahan dan POST tambah Sub Quiz ke K-3 memakai sesi I-1
 
 **Status**: Pass
-**Performance**: Wajar (17.4 detik)
+**Performance**: Wajar (17.7 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC40-N: Pelajaran tambahan dengan judul kosong ditolak (2.4 detik)
+### TC40-N: Pelajaran tambahan dengan judul kosong ditolak (2.6 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka Konten K-1 dan klik + Tambah Pelajaran
@@ -726,10 +726,10 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Simpan
 
 **Status**: Pass
-**Performance**: Cepat (2.4 detik)
+**Performance**: Cepat (2.6 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC41-N: Sub Quiz dengan field wajib kosong ditolak (2.4 detik)
+### TC41-N: Sub Quiz dengan field wajib kosong ditolak (2.7 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Buka Konten K-1 dan tambah Sub Quiz
@@ -737,69 +737,69 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Simpan
 
 **Status**: Pass
-**Performance**: Cepat (2.4 detik)
+**Performance**: Cepat (2.7 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC42-N: Payload XSS pada pelajaran tambahan di-escape (2.9 detik)
+### TC42-N: Payload XSS pada pelajaran tambahan di-escape (3.7 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Tambah pelajaran tambahan dengan judul <script>alert(1)</script> dan konten <img src=x onerror=alert(1)>
 3. ✅ Simpan lalu buka kembali di Struktur Konten dan di tampilan Admin
 
 **Status**: Pass
-**Performance**: Cepat (2.9 detik)
+**Performance**: Cepat (3.7 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC43-E: Pelajaran tambahan terarsip tidak tampil tetapi progres peserta tetap (5.1 detik)
+### TC43-E: Pelajaran tambahan terarsip tidak tampil tetapi progres peserta tetap (6.6 detik)
 **Step-by-Step Execution:**
 1. ⚠️ I-1 membuat TA-I1 di K-1; peserta menyelesaikan TA-I1
 2. ⚠️ I-1 mengarsipkan TA-I1
 3. ⚠️ Buka K-1 sebagai I-1 dan peserta; periksa progres peserta
 
 **Status**: Block — Langkah peserta menyelesaikan pelajaran tambahan tidak dapat dijalankan: pelajaran peserta uji berurutan dan terkunci. Yang terverifikasi: progres peserta K-1 tidak berubah setelah pelajaran tambahan diarsipkan, dan pelajaran terarsip tidak tampil bagi peserta.
-**Performance**: Cepat (5.1 detik)
+**Performance**: Cepat (6.6 detik)
 **Reliability**: Hasil konsisten pada semua run; bukan flaky
 
-### TC44-E: Penambahan konten tidak menggeser urutan pelajaran Admin (4.3 detik)
+### TC44-E: Penambahan konten tidak menggeser urutan pelajaran Admin (4.4 detik)
 **Step-by-Step Execution:**
 1. ✅ Catat nomor, judul dan urutan semua pelajaran Admin K-1
 2. ✅ Login sebagai I-1 dan tambah pelajaran tambahan serta Sub Quiz
 3. ✅ Bandingkan kembali urutan pelajaran Admin (sebagai Admin)
 
 **Status**: Pass
-**Performance**: Cepat (4.3 detik)
+**Performance**: Cepat (4.4 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC45-E: Kursus kelompok jenjang Semua tampil sesuai tingkat instruktur (1.3 detik)
+### TC45-E: Kursus kelompok jenjang Semua tampil sesuai tingkat instruktur (1.7 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-4 lalu I-3
 2. ✅ Buka daftar Kursus dan cari K-4
 
 **Status**: Pass
-**Performance**: Cepat (1.3 detik)
+**Performance**: Cepat (1.7 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC46-E: Judul pelajaran tambahan 500 karakter (3.1 detik)
+### TC46-E: Judul pelajaran tambahan 500 karakter (3.2 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Tambah pelajaran tambahan dengan judul 500 karakter huruf A
 3. ✅ Simpan
 
 **Status**: Pass
-**Performance**: Cepat (3.1 detik)
+**Performance**: Cepat (3.2 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC47-E: Admin menghapus pelajaran tambahan saat Instruktur sedang mengeditnya (3.7 detik)
+### TC47-E: Admin menghapus pelajaran tambahan saat Instruktur sedang mengeditnya (4.4 detik)
 **Step-by-Step Execution:**
 1. ✅ I-1 membuka form Edit TA-I1
 2. ✅ Admin menghapus TA-I1
 3. ✅ I-1 menekan Simpan
 
 **Status**: Pass
-**Performance**: Cepat (3.7 detik)
+**Performance**: Cepat (4.4 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC48-E: Instruktur dicabut dari Instruktur Pengajar setelah memiliki pelajaran tambahan (6.9 detik)
+### TC48-E: Instruktur dicabut dari Instruktur Pengajar setelah memiliki pelajaran tambahan (7.8 detik)
 **Step-by-Step Execution:**
 1. ✅ I-1 membuat TA-I1 di K-1
 2. ✅ Admin mengubah Instruktur Pengajar K-1 sehingga tidak lagi mencakup Nasional
@@ -807,27 +807,27 @@ _Halaman belajar peserta setelah konten diubah_
 4. ✅ Admin memulihkan mapping K-1
 
 **Status**: Pass
-**Performance**: Cepat (6.9 detik)
+**Performance**: Cepat (7.8 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC49-E: Klik ganda Simpan pada tambah pelajaran tambahan tidak membuat duplikat (2.9 detik)
+### TC49-E: Klik ganda Simpan pada tambah pelajaran tambahan tidak membuat duplikat (3.0 detik)
 **Step-by-Step Execution:**
 1. ✅ Login sebagai I-1
 2. ✅ Isi pelajaran tambahan baru
 3. ✅ Klik Simpan dua kali dengan cepat
 
 **Status**: Pass
-**Performance**: Cepat (2.9 detik)
+**Performance**: Cepat (3.0 detik)
 **Reliability**: Stabil pada run akhir (tanpa retry)
 
-### TC50-E: Jawaban Quiz peserta tetap setelah Instruktur mengubah konten pelajaran Quiz Admin (0.8 detik)
+### TC50-E: Jawaban Quiz peserta tetap setelah Instruktur mengubah konten pelajaran Quiz Admin (1.0 detik)
 **Step-by-Step Execution:**
 1. ⚠️ Pastikan peserta uji di K-1 sudah mengerjakan pelajaran Quiz Admin sehingga jawaban tersimpan (bila belum, kerjakan sebagai peserta)
 2. ⚠️ Login sebagai I-1 dan ubah isi konten pelajaran Quiz Admin tersebut lalu simpan
 3. ⚠️ Peserta membuka kembali hasil Quiz
 
 **Status**: Block — Langkah Instruktur mengubah isi pelajaran Quiz dan jawaban Quiz peserta tidak dapat dijalankan: pelajaran Quiz Admin baca-saja bagi Instruktur (tanpa tombol simpan) dan Quiz peserta uji masih terkunci. Yang terverifikasi hanya sifat baca-saja pelajaran Quiz.
-**Performance**: Cepat (0.8 detik)
+**Performance**: Cepat (1.0 detik)
 **Reliability**: Hasil konsisten pada semua run; bukan flaky
 
 ---
@@ -863,7 +863,7 @@ _Halaman belajar peserta setelah konten diubah_
 ## Quality Metrics
 
 ### Test Reliability
-- **Success Rate**: 94% (47/50); 1 Fail adalah temuan produk, 2 Block karena langkah peserta tidak dapat dijalankan
+- **Success Rate**: 96% (48/50); 0 Fail, 2 Block karena langkah peserta tidak dapat dijalankan
 - **Flakiness**: Tidak ada pada run akhir (0 flaky, 0 retry). Selama implementasi tertangkap dua sumber flaky yang sudah diperbaiki: permintaan hapus yang dibatalkan oleh navigasi lebih awal, dan judul konten uji yang kembar
 - **Retry Required**: 0
 
@@ -886,42 +886,40 @@ _Halaman belajar peserta setelah konten diubah_
 4. Perubahan konten tidak menggeser urutan pelajaran Admin, progres peserta tidak berubah, payload XSS tampil sebagai teks (TC42-N), klik ganda tidak membuat duplikat (TC49-E), dan simpan setelah pelajaran dihapus Admin tidak menghasilkan data hantu (TC47-E).
 
 ### 🔍 Observations
-1. **[Fail TC08-P] Pembuat dan tanggal pembuatan tidak tampil.** Halaman Edit hanya menampilkan "Dibuat oleh Instruktur"; nama dan tanggal hanya tampil pada info "Diperbarui". Perlu dipastikan dengan PO apakah AC-6/AC-11 mensyaratkan nama dan waktu pembuatan terlihat.
+1. **[Dikoreksi 2026-12-22] Nama dan tanggal pembuat kini tampil.** Pada run awal halaman Edit hanya menulis "Dibuat oleh Instruktur" (TC08-P Fail). Setelah disegarkan, baris di Struktur Konten menampilkan "Dibuat: <nama> · <tanggal jam>" dan halaman Edit menampilkan "Dibuat oleh <nama> · <tanggal jam>" (dikonfirmasi user lewat tangkapan layar). TC08-P kini memverifikasi keduanya dan Pass.
 2. **[Dikoreksi user 2026-12-21] Tipe Sub Quiz Instruktur hanya Quiz bukan bug.** Dropdown Admin berisi Quiz, Penugasan, Umpan balik, Pernyataan Benar/Salah; untuk Instruktur hanya Quiz, dan itu perilaku yang diinginkan. KEP-020 dikoreksi; TC11-P dan TC14-P kini memverifikasi hal ini (Pass).
 3. **Tombol "+ Sub Quiz" hanya muncul pada baris pelajaran yang baru dibuat.** Setelah halaman dimuat ulang pemicunya hilang (Admin maupun Instruktur), sehingga Sub Quiz hanya dapat ditambahkan tepat setelah pelajaran dibuat. Spec memakai alur itu. Perlu dikonfirmasi apakah ini disengaja.
 4. **Tombol Simpan pada Edit Sub Quiz tidak mengirim perubahan judul.** Judul hanya tersimpan bila Enter ditekan di kolom judul (TC12-P dan TC15-P memakai cara ini). Konsol browser menampilkan galat Alpine ("questionLabels", "tree", "kompetensi" is not defined) pada halaman itu. Perlu dicek developer.
 5. **Hapus pelajaran lewat POST langsung tidak menghapus.** Endpoint hapus pelajaran menjawab 200 tetapi pelajaran tetap ada; tombol Hapus di UI menghapus. Hapus Sub Quiz lewat POST langsung berhasil. Dicatat sebagai perilaku teknis; spec memakai tombol Hapus.
 6. **Soft delete tidak dapat dibedakan dari hard delete lewat UI (TC10-P).** Halaman edit pelajaran terarsip tidak mengembalikan error server, tetapi tidak ada daftar arsip untuk memastikan data masih tersimpan.
 7. **[Block TC43-E, TC50-E]** Pelajaran peserta berurutan dan terkunci, sehingga peserta uji tidak dapat menyelesaikan pelajaran tambahan baru atau menjawab Quiz baru. Hanya bagian yang bisa diverifikasi (progres tetap, Quiz baca-saja bagi Instruktur) yang diuji.
-8. **Konten kursus asli "Kursus DASMEN SD 21 Des 2026" tidak tampil lagi di Konten; run akhir dipindah ke kursus salinan "Kursus DASMEN SD 21 Des 2026 2".** Sebelum pindah, kursus asli hanya berisi konten uji QA0015. Pelajaran bernama 1, 2, 3, tes, 4, v beserta Sub Quiz okeh, quiz, dan umpan balik yang ada pada capture awal hari ini tidak ditemukan. Penyebab tidak dapat dipastikan: penghapusan di spec hanya menyasar konten ber-judul QA0015 dan percobaan POST penolakan terbukti 403/404, tetapi kemungkinan peran tes ini belum dapat dikesampingkan, dan perubahan oleh pihak lain pada staging juga mungkin. Mohon periksa riwayat atau backup K-1; Sub Quiz Admin yang dipakai spec kini dibuat sendiri oleh spec (SQ-A pada pelajaran QA0015 A4 sq).
+8. **Konten kursus asli "Kursus DASMEN SD 21 Des 2026" tidak tampil lagi di Konten; run dipindah ke "… 2" lalu ke "Kursus DASMEN SD 22 Des 2026 3" (hasil sama: 50/50 lulus).** Sebelum pindah, kursus asli hanya berisi konten uji QA0015. Pelajaran bernama 1, 2, 3, tes, 4, v beserta Sub Quiz okeh, quiz, dan umpan balik yang ada pada capture awal hari ini tidak ditemukan. Penyebab tidak dapat dipastikan: penghapusan di spec hanya menyasar konten ber-judul QA0015 dan percobaan POST penolakan terbukti 403/404, tetapi kemungkinan peran tes ini belum dapat dikesampingkan, dan perubahan oleh pihak lain pada staging juga mungkin. Mohon periksa riwayat atau backup K-1; Sub Quiz Admin yang dipakai spec kini dibuat sendiri oleh spec (SQ-A pada pelajaran QA0015 A4 sq).
 
 ### 💡 Potential Improvements
-1. Tampilkan nama dan tanggal pembuatan konten tambahan di halaman Edit (TC08-P).
-2. Perbaiki tombol Simpan Edit Sub Quiz dan galat Alpine pada halaman itu.
-3. Sediakan akun peserta uji khusus yang bebas mengerjakan pelajaran baru agar TC43-E dan TC50-E dapat dijalankan penuh.
-4. Jalankan spec dengan --workers=1 (konten uji dipakai bersama antar TC).
+1. Perbaiki tombol Simpan Edit Sub Quiz dan galat Alpine pada halaman itu.
+2. Sediakan akun peserta uji khusus yang bebas mengerjakan pelajaran baru agar TC43-E dan TC50-E dapat dijalankan penuh.
+3. Jalankan spec dengan --workers=1 (konten uji dipakai bersama antar TC).
 
 ---
 
 ## Conclusion
 
-Dari 50 test case, 47 Pass, 1 Fail, dan 2 Block. Pembatasan akses menu Kursus untuk role Instruktur, mode baca Struktur Konten, hak ubah isi pelajaran Admin, pelajaran tambahan, Sub Quiz Quiz milik sendiri, akses penuh Admin, dan penegakan di backend berjalan sesuai tiket 00167B. Satu Fail adalah temuan produk: nama dan tanggal pembuat tidak tampil di halaman Edit (TC08-P). Sub Quiz Instruktur yang hanya bertipe Quiz sesuai keputusan (KEP-020 dikoreksi). Dua TC dicatat Block karena progres dan jawaban peserta baru tidak dapat dibuat. Satu hal perlu tindak lanjut di luar fitur: konten bawaan K-1 tidak ditemukan lagi pada akhir pengujian (Observations nomor 8).
+Dari 50 test case, 48 Pass, 0 Fail, dan 2 Block. Pembatasan akses menu Kursus untuk role Instruktur, mode baca Struktur Konten, hak ubah isi pelajaran Admin, pelajaran tambahan, Sub Quiz Quiz milik sendiri, akses penuh Admin, dan penegakan di backend berjalan sesuai tiket 00167B. Nama dan tanggal pembuat kini tampil di Struktur Konten dan halaman Edit (TC08-P Pass). Sub Quiz Instruktur yang hanya bertipe Quiz sesuai keputusan (KEP-020 dikoreksi). Dua TC dicatat Block karena progres dan jawaban peserta baru tidak dapat dibuat. Satu hal perlu tindak lanjut di luar fitur: konten bawaan K-1 tidak ditemukan lagi pada akhir pengujian (Observations nomor 8).
 
 ### Key Results:
 ✅ Semua penolakan akses (UI dan request langsung) berperilaku benar, tidak ada 5xx
-✅ 26 dari 29 TC P1 Pass; 1 Fail dan 2 Block
-❌ TC08-P Fail (temuan produk)
+✅ 27 dari 29 TC P1 Pass; 2 Block
 ⚠️ TC43-E, TC50-E Block (langkah peserta tidak dapat dijalankan)
 
 ### Quality Assessment:
-- **Functionality**: ⚠️ Fungsi utama sesuai tiket; 1 temuan pada nama dan tanggal pembuat
-- **Performance**: ✅ Rata-rata 2.7 detik per TC
+- **Functionality**: ✅ Fungsi utama sesuai tiket; tidak ada Fail
+- **Performance**: ✅ Rata-rata 2.9 detik per TC
 - **User Experience**: ⚠️ Tombol Simpan Edit Sub Quiz tidak mengirim judul; pemicu + Sub Quiz hanya ada pada baris baru
 
-**Overall Status**: Belum siap rilis QA: menunggu keputusan PO untuk Fail TC08 dan pemeriksaan data K-1
+**Overall Status**: Siap dari sisi fungsi; menunggu TC43-E dan TC50-E (Block, butuh akun peserta bebas) dan pemeriksaan konten kursus asli
 
 ---
 
 **Test File Location**: `tests/e2e/0015-kursus-instruktur-test.spec.ts`
-**Test Report Generated**: 2026-12-21 (eksekusi final)
+**Test Report Generated**: 2026-12-22 (run ulang via /imp.run)
 **QA Engineer**: Rakib

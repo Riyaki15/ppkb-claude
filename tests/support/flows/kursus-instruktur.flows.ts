@@ -26,12 +26,13 @@ const FIXTURE_FILE = path.resolve(__dirname, `../../../results/tests/${TEST_NAME
 // ---------------------------------------------------------------------------------------------
 // Test data (see Pre-Condition in test-report.md). Courses are reused from 0008 because courses cannot be deleted.
 // ---------------------------------------------------------------------------------------------
-const K1 = "f1aee4e0-db32-4379-9f92-bf8e6afc6f59"; // Kursus DASMEN SD 21 Des 2026 2 (copy of the original K-1; SD, Nasional + Provinsi set by ensureFixtures)
+const K1 = "e1d2d033-b551-43fd-9f08-fe8a338cf78f"; // Kursus DASMEN SD 22 Des 2026 3 (SD, Nasional + Provinsi set by ensureFixtures)
 const K2 = "83e4aa2f-cfdb-46d6-9c10-d0048e2adffa"; // Kursus DASMEN SD 17 Des 2026: SD, Provinsi + Kabupaten
 const K3 = "4cabb855-e87e-40ab-a8ab-2a55e28ee32a"; // QA 0008 K-3 DASMEN SMP: SMP, Nasional + Provinsi
 const K4 = "dcf1f980-82c8-428b-9577-02e353ae025d"; // QA 0008 K-6 Semua: all jenjang, Nasional
 const K5 = "05345ed7-07fb-4c1c-a754-90b0c6b7fa88"; // legacy course without Instruktur Pengajar (KEP-011)
-const K1_LEARN = "/learn/kursus-dasmen-sd-21-des-2026-2/";
+const K1_LEARN = "/learn/kursus-dasmen-sd-22-des-2026-3/";
+const K1_TITLE = "Kursus DASMEN SD 22 Des 2026 3";
 
 type Actor = "i1" | "i2" | "i3" | "i4" | "i5" | "admin";
 const ROLE_OF: Record<Actor, Role> = {
@@ -533,11 +534,12 @@ export async function runTC08P(args: { page: Page; ctx?: SuiteContext }) {
     const row = sections.lessonRow(title);
     await expect(row.getByTestId("lesson-badge-instruktur")).toContainText(/Dibuat oleh Instruktur/);
     await expect(row.getByTestId("lesson-text-updated-by")).toContainText(/Diperbarui:\s+\S+/);
+    await expect(row.first()).toContainText(/Dibuat:\s+\S+[^\n]* · \d{1,2} \w{3} \d{4}/);
     await edit.visit(K1, lessonId);
-    // AC-6/AC-11: created_by dan created_at tampil di UI (nama pembuat + tanggal/waktu pada baris "Dibuat oleh").
-    await expect(page.locator("body")).toContainText(/Dibuat oleh\s+Instruktur/);
-    const createdLine = (await page.locator("body").innerText()).split("\n").find((l) => /Dibuat oleh/.test(l)) ?? "";
-    expect(createdLine, "baris Dibuat oleh menampilkan nama pembuat dan tanggal/waktu").toMatch(UPDATED_RE);
+    // AC-6/AC-11: created_by and created_at are shown: "Dibuat oleh <nama> · <tanggal jam>" on the edit page.
+    await expect(page.locator("body")).toContainText(/Dibuat oleh Instruktur/);
+    const body = await page.locator("body").innerText();
+    expect(body, "halaman Edit menampilkan nama pembuat dan tanggal/waktu pembuatan").toMatch(/Dibuat oleh [^\n]+ · \d{1,2} \w{3} \d{4}/);
   });
 }
 
@@ -913,7 +915,7 @@ export async function runTC27N(args: { page: Page; ctx?: SuiteContext }) {
   await test.step("Pengaturan K-1 tidak berubah", async () => {
     await withActor(page, "admin", async (p) => {
       await p.goto("/moderation/all-courses/", { waitUntil: "domcontentloaded" });
-      await expect(p.getByTestId(`course-row-${K1}`)).toContainText("Kursus DASMEN SD 21 Des 2026");
+      await expect(p.getByTestId(`course-row-${K1}`)).toContainText(K1_TITLE);
       await expect(p.getByTestId(`course-row-${K1}`)).not.toContainText("diubah paksa");
     });
   });

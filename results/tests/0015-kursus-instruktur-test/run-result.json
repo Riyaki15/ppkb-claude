@@ -1,7 +1,7 @@
 {
  "TC01-P": {
   "status": "passed",
-  "ms": 1483,
+  "ms": 1463,
   "errs": [],
   "ann": [],
   "tags": [
@@ -10,7 +10,7 @@
  },
  "TC02-P": {
   "status": "passed",
-  "ms": 926,
+  "ms": 1073,
   "errs": [],
   "ann": [],
   "tags": [
@@ -19,7 +19,7 @@
  },
  "TC03-P": {
   "status": "passed",
-  "ms": 1291,
+  "ms": 1276,
   "errs": [],
   "ann": [],
   "tags": [
@@ -28,7 +28,7 @@
  },
  "TC04-P": {
   "status": "passed",
-  "ms": 2685,
+  "ms": 2633,
   "errs": [],
   "ann": [],
   "tags": [
@@ -37,7 +37,7 @@
  },
  "TC05-P": {
   "status": "passed",
-  "ms": 4252,
+  "ms": 3936,
   "errs": [],
   "ann": [],
   "tags": [
@@ -46,7 +46,7 @@
  },
  "TC06-P": {
   "status": "passed",
-  "ms": 1789,
+  "ms": 1924,
   "errs": [],
   "ann": [],
   "tags": [
@@ -55,7 +55,7 @@
  },
  "TC07-P": {
   "status": "passed",
-  "ms": 2138,
+  "ms": 2509,
   "errs": [],
   "ann": [],
   "tags": [
@@ -63,11 +63,9 @@
   ]
  },
  "TC08-P": {
-  "status": "failed",
-  "ms": 3009,
-  "errs": [
-   "Error: baris Dibuat oleh menampilkan nama pembuat dan tanggal/waktu | expect(received).toMatch(expected) | Expected pattern: /\\d{1,2} \\w{3} \\d{4}/"
-  ],
+  "status": "passed",
+  "ms": 3340,
+  "errs": [],
   "ann": [],
   "tags": [
    "p1"
@@ -75,7 +73,7 @@
  },
  "TC09-P": {
   "status": "passed",
-  "ms": 3138,
+  "ms": 3758,
   "errs": [],
   "ann": [],
   "tags": [
@@ -84,7 +82,7 @@
  },
  "TC10-P": {
   "status": "passed",
-  "ms": 4530,
+  "ms": 5312,
   "errs": [],
   "ann": [],
   "tags": [
@@ -93,7 +91,7 @@
  },
  "TC11-P": {
   "status": "passed",
-  "ms": 2559,
+  "ms": 2634,
   "errs": [],
   "ann": [],
   "tags": [
@@ -102,7 +100,7 @@
  },
  "TC12-P": {
   "status": "passed",
-  "ms": 3763,
+  "ms": 3931,
   "errs": [],
   "ann": [],
   "tags": [
@@ -111,7 +109,7 @@
  },
  "TC13-P": {
   "status": "passed",
-  "ms": 3038,
+  "ms": 3553,
   "errs": [],
   "ann": [],
   "tags": [
@@ -120,7 +118,7 @@
  },
  "TC14-P": {
   "status": "passed",
-  "ms": 2157,
+  "ms": 2585,
   "errs": [],
   "ann": [],
   "tags": [
@@ -129,7 +127,7 @@
  },
  "TC15-P": {
   "status": "passed",
-  "ms": 4064,
+  "ms": 5580,
   "errs": [],
   "ann": [],
   "tags": [
@@ -138,7 +136,7 @@
  },
  "TC16-P": {
   "status": "passed",
-  "ms": 3220,
+  "ms": 4240,
   "errs": [],
   "ann": [],
   "tags": [
@@ -147,7 +145,7 @@
  },
  "TC17-P": {
   "status": "passed",
-  "ms": 2703,
+  "ms": 3787,
   "errs": [],
   "ann": [],
   "tags": [
@@ -156,7 +154,7 @@
  },
  "TC18-P": {
   "status": "passed",
-  "ms": 3689,
+  "ms": 4027,
   "errs": [],
   "ann": [],
   "tags": [
@@ -165,7 +163,7 @@
  },
  "TC19-P": {
   "status": "passed",
-  "ms": 3407,
+  "ms": 3769,
   "errs": [],
   "ann": [],
   "tags": [
@@ -174,7 +172,7 @@
  },
  "TC20-N": {
   "status": "passed",
-  "ms": 696,
+  "ms": 776,
   "errs": [],
   "ann": [],
   "tags": [
@@ -183,7 +181,7 @@
  },
  "TC21-N": {
   "status": "passed",
-  "ms": 709,
+  "ms": 729,
   "errs": [],
   "ann": [],
   "tags": [
@@ -192,7 +190,7 @@
  },
  "TC22-N": {
   "status": "passed",
-  "ms": 605,
+  "ms": 592,
   "errs": [],
   "ann": [],
   "tags": [
@@ -201,7 +199,7 @@
  },
  "TC23-N": {
   "status": "passed",
-  "ms": 691,
+  "ms": 782,
   "errs": [],
   "ann": [],
   "tags": [
@@ -210,7 +208,7 @@
  },
  "TC24-N": {
   "status": "passed",
-  "ms": 471,
+  "ms": 475,
   "errs": [],
   "ann": [],
   "tags": [
@@ -219,7 +217,7 @@
  },
  "TC25-N": {
   "status": "passed",
-  "ms": 896,
+  "ms": 990,
   "errs": [],
   "ann": [],
   "tags": [
@@ -228,7 +226,7 @@
  },
  "TC26-N": {
   "status": "passed",
-  "ms": 976,
+  "ms": 1171,
   "errs": [],
   "ann": [],
   "tags": [
@@ -237,7 +235,7 @@
  },
  "TC27-N": {
   "status": "passed",
-  "ms": 2534,
+  "ms": 2648,
   "errs": [],
   "ann": [],
   "tags": [
@@ -246,7 +244,7 @@
  },
  "TC28-N": {
   "status": "passed",
-  "ms": 845,
+  "ms": 961,
   "errs": [],
   "ann": [],
   "tags": [
@@ -255,7 +253,7 @@
  },
  "TC29-N": {
   "status": "passed",
-  "ms": 1670,
+  "ms": 1729,
   "errs": [],
   "ann": [],
   "tags": [
@@ -264,7 +262,7 @@
  },
  "TC30-N": {
   "status": "passed",
-  "ms": 2772,
+  "ms": 3011,
   "errs": [],
   "ann": [],
   "tags": [
@@ -273,7 +271,7 @@
  },
  "TC31-N": {
   "status": "passed",
-  "ms": 924,
+  "ms": 959,
   "errs": [],
   "ann": [],
   "tags": [
@@ -282,7 +280,7 @@
  },
  "TC32-N": {
   "status": "passed",
-  "ms": 2003,
+  "ms": 1758,
   "errs": [],
   "ann": [],
   "tags": [
@@ -291,7 +289,7 @@
  },
  "TC33-N": {
   "status": "passed",
-  "ms": 970,
+  "ms": 1149,
   "errs": [],
   "ann": [],
   "tags": [
@@ -300,7 +298,7 @@
  },
  "TC34-N": {
   "status": "passed",
-  "ms": 1888,
+  "ms": 2166,
   "errs": [],
   "ann": [],
   "tags": [
@@ -309,7 +307,7 @@
  },
  "TC35-N": {
   "status": "passed",
-  "ms": 2557,
+  "ms": 2598,
   "errs": [],
   "ann": [],
   "tags": [
@@ -318,7 +316,7 @@
  },
  "TC36-N": {
   "status": "passed",
-  "ms": 1752,
+  "ms": 1797,
   "errs": [],
   "ann": [],
   "tags": [
@@ -327,7 +325,7 @@
  },
  "TC37-N": {
   "status": "passed",
-  "ms": 838,
+  "ms": 895,
   "errs": [],
   "ann": [],
   "tags": [
@@ -336,7 +334,7 @@
  },
  "TC38-N": {
   "status": "passed",
-  "ms": 1738,
+  "ms": 1884,
   "errs": [],
   "ann": [],
   "tags": [
@@ -345,7 +343,7 @@
  },
  "TC39-N": {
   "status": "passed",
-  "ms": 17362,
+  "ms": 17711,
   "errs": [],
   "ann": [],
   "tags": [
@@ -354,7 +352,7 @@
  },
  "TC40-N": {
   "status": "passed",
-  "ms": 2362,
+  "ms": 2612,
   "errs": [],
   "ann": [],
   "tags": [
@@ -363,7 +361,7 @@
  },
  "TC41-N": {
   "status": "passed",
-  "ms": 2438,
+  "ms": 2690,
   "errs": [],
   "ann": [],
   "tags": [
@@ -372,7 +370,7 @@
  },
  "TC42-N": {
   "status": "passed",
-  "ms": 2945,
+  "ms": 3705,
   "errs": [],
   "ann": [],
   "tags": [
@@ -381,7 +379,7 @@
  },
  "TC43-E": {
   "status": "passed",
-  "ms": 5056,
+  "ms": 6598,
   "errs": [],
   "ann": [
    "Langkah 'peserta menyelesaikan pelajaran tambahan' tidak bisa dijalankan: pelajaran peserta2 berurutan dan terkunci. Hanya kekekalan progres K-1 setelah pengarsipan yang diverifikasi."
@@ -392,7 +390,7 @@
  },
  "TC44-E": {
   "status": "passed",
-  "ms": 4347,
+  "ms": 4366,
   "errs": [],
   "ann": [],
   "tags": [
@@ -401,7 +399,7 @@
  },
  "TC46-E": {
   "status": "passed",
-  "ms": 3099,
+  "ms": 3180,
   "errs": [],
   "ann": [],
   "tags": [
@@ -410,7 +408,7 @@
  },
  "TC47-E": {
   "status": "passed",
-  "ms": 3722,
+  "ms": 4351,
   "errs": [],
   "ann": [],
   "tags": [
@@ -419,7 +417,7 @@
  },
  "TC48-E": {
   "status": "passed",
-  "ms": 6876,
+  "ms": 7815,
   "errs": [],
   "ann": [],
   "tags": [
@@ -428,7 +426,7 @@
  },
  "TC49-E": {
   "status": "passed",
-  "ms": 2903,
+  "ms": 3040,
   "errs": [],
   "ann": [],
   "tags": [
@@ -437,7 +435,7 @@
  },
  "TC50-E": {
   "status": "passed",
-  "ms": 847,
+  "ms": 999,
   "errs": [],
   "ann": [
    "Langkah 'Instruktur mengubah isi pelajaran Quiz' tidak dapat dijalankan: pelajaran Quiz Admin baca-saja bagi Instruktur, dan Quiz peserta2 masih terkunci (berurutan) sehingga jawaban belum bisa dibuat."
@@ -448,7 +446,7 @@
  },
  "TC45-E": {
   "status": "passed",
-  "ms": 1346,
+  "ms": 1693,
   "errs": [],
   "ann": [],
   "tags": [
