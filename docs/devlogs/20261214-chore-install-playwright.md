@@ -1,3 +1,4 @@
+
 # QA Devlog — Distribusi Peserta Berdasarkan Jenjang (Tiket 00161V)
 
 **Branch:** `chore/install-playwright`
@@ -20,6 +21,7 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 
 | # | Spec File | Fitur | Alur (ringkas) | TC Count | Status terakhir |
 |---|-----------|-------|----------------|----------|-----------------|
+| | **Modul lain (di luar susunan)** | | | | |
 | 1 | `tests/e2e/0001-distribusi-peserta-jenjang-test.spec.ts` | Distribusi Peserta per Jenjang (Monitoring) | pilih kursus di tab Progres Belajar Peserta → cek kartu distribusi per jenjang, per role | 6P / 6N / 5E | ✅ pass (tidak ada bug terbuka; 2 catatan sudah dijelaskan tim) |
 | 2 | `tests/e2e/0002-jumlah-peserta-siaga-test.spec.ts` | Kartu Jumlah Peserta PAI SIAGA (Monitoring, tiket 001626) | pilih kursus di tab Progres Belajar Peserta → cek cakupan wilayah/jenjang dan jumlah kartu SIAGA, bandingkan antar kursus dan role | 8P / 6N / 4E | ✅ pass (18/18; TC06-P dianggap Pass, staging tanpa data SLB) |
 | 3 | `tests/e2e/0003-landing-hapus-daftar-test.spec.ts` | Takeout tombol Daftar di landing page LMS (tiket [00162M](https://sentric.impstudio.id/ticket/00162M/)) | buka landing desktop/mobile/tablet → cek tidak ada Daftar → cek Login/SIAGA tetap ada → akses route registrasi langsung | 4P / 3N / 2E | ✅ pass (9/9; tidak ada bug) |
@@ -36,6 +38,9 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 | 14 | `tests/e2e/0014-paket-soal-instruktur-test.spec.ts` | Menu Paket Soal role Instruktur (Nasional, Provinsi, Kabupaten/Kota): daftar difilter jenjang akun, buat dan ubah paket milik sendiri, kolom Pembuat, Kelola Soal (tambah, edit, hapus, ubah urutan, Pengaturan Paket, Import Excel, Salin dari paket lain), pembatasan akses di FE dan BE, paket master Admin tidak berubah (tiket 00166M) | 20P / 16N / 6E (42 TC) | 42 pass / 0 fail |
 | 15 | `tests/e2e/0015-kursus-instruktur-test.spec.ts` | Menu Kursus role Instruktur: daftar kursus difilter tingkat × jenjang, detail dan Konten mode baca, ubah isi pelajaran Admin (teks, link, PDF), pelajaran tambahan (tambah, ubah, arsip milik sendiri), Sub Quiz milik sendiri, akses penuh Admin, info terakhir diperbarui, penolakan UI dan request langsung (tiket [00167B](https://sentric.impstudio.id/ticket/00167B/)) | login Instruktur → menu Kursus → Detail dan Konten → ubah isi pelajaran Admin → tambah, ubah, arsip pelajaran tambahan → tambah dan ubah Sub Quiz → Admin lihat, ubah, hapus konten Instruktur → request langsung ke struktur, pelajaran Admin, konten Instruktur lain, dan kursus di luar akses ditolak | 19P / 23N / 8E (50 TC) | ✅ 50 pass / 0 fail / 0 block (TC43-E dan TC50-E semula Block, kini Pass) |
 | 16 | `tests/e2e/0016-kelulusan-admin-test.spec.ts` | Menu Kelulusan Admin: daftar peserta lulus, pencarian, filter Jenjang dan Pelatihan, pagination (tiket [0016BM](https://sentric.impstudio.id/ticket/0016BM/)); Import data lulus (tiket [0016BN](https://sentric.impstudio.id/ticket/0016BN/)); Sinkronisasi ke SIAGA (tiket [0016BO](https://sentric.impstudio.id/ticket/0016BO/)); menu Kelulusan role Instruktur Nasional, lihat saja (tiket [0016BS](https://sentric.impstudio.id/ticket/0016BS/)) | Admin → Kelulusan → cari dan filter → pagination → Import data lulus (unduh template, unggah, pratinjau, pilih kursus, simpan) → Sinkronisasi ke SIAGA (konfirmasi, kirim, hasil, log); Instruktur Nasional → Kelulusan (baca saja) dan penolakan role lain | 40P / 31N / 16E (87 TC) | ✅ 87 pass (replan v4 2026-12-22: tiket 0016BS ditambah, TC72-TC89; sebelumnya replan v3: TC43-N dan TC65-P dihapus, TC16-P memakai "Belum dikirim"; tidak ada temuan terbuka) |
+| 17 | `tests/e2e/0017-guard-sertifikat-kuis-gagal-test.spec.ts` | Guard sertifikat untuk kuis gagal (0016GU) | Kursus Saya, halaman sertifikat, Generate Sertifikat | 2P / 5N / 1E | ✅ pass |
+| 18 | `tests/e2e/0018-impor-soal-angka-nol-test.spec.ts` | Impor soal Excel, angka 0 (tiket [0016FD](https://sentric.impstudio.id/ticket/0016FD/)) | Paket Soal → buat paket QA → Import Excel → periksa nilai di Edit Soal (Admin dan Instruktur) | 6P / 4N / 4E | ⚠️ 13 pass / 1 fail (TC14-E, Expected plan keliru; bukan bug) |
+| 19 | `tests/e2e/0020-master-jenjang-test.spec.ts` | Data Master Jenjang (00131I, 00159H) | CRUD, status, keunikan kode, hak akses, kode TK, payload SIAGA | 14P / 16N / 8E | ❌ fail (36 pass, TC23-N Fail lihat Bug #5, TC14-P Block) |
 
 ---
 
@@ -43,6 +48,9 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 
 | Fitur | Positive | Negative | Edge Case | Status Coverage |
 |-------|----------|----------|-----------|-----------------|
+| | **Modul lain (di luar susunan)** | | | |
+| Guard Sertifikat (0017, tiket 0016GU) | peserta lulus: status dalam proses dan eligible | gagal 100% dan belum selesai tidak eligible, tanpa sertifikat | POST Generate untuk peserta gagal | ✅ full |
+| Impor soal angka 0 (0018, tiket 0016FD) | 0 di Pilihan A-E dan Pembahasan, Instruktur, Bobot 0 | sel wajib kosong ditolak, XSS | kunci pada "0", E kosong, "00"/0.5/10, bobot campuran | ⚠️ partial (kolom F ke atas dan formula tidak diuji) |
 | Distribusi Peserta per Jenjang | DASMEN multi-jenjang, SEMUA, DASMEN satu jenjang, konsistensi angka, role Admin, Fasilitator, dan Instruktur | tanpa login, role Peserta, tanpa kursus, `course_id` tidak valid, SQL injection dan XSS, kursus PAUD | peserta tanpa jenjang, jenjang 0, kursus kosong, daftar jenjang vs tiket, ganti kursus | ⚠️ partial (belum ada hitung manual per peserta, belum ada kursus DASMEN tepat 2 jenjang, kursus PAUD belum berpeserta) |
 | Kartu Jumlah Peserta PAI SIAGA | DASMEN satu jenjang (SD, SMP), DASMEN multi-jenjang (SD + SMP + SMA/SMK = 4 jenjang), SEMUA tanpa filter jenjang, PAUD → TK-PAUD, DIKSUS → SLB, hasil sama untuk Admin/Fasilitator/Instruktur | tanpa login, role Peserta, tanpa kursus, `course_id` tidak valid, SQL injection dan XSS, kursus tanpa data sinkron | cakupan vs jenjang kursus di 28 kursus, format angka dan waktu sinkron, per-jenjang < SEMUA, ganti kursus | ⚠️ partial (DIKSUS → SLB belum terverifikasi angka nyata karena staging tanpa data SLB; angka absolut SIAGA tidak bisa diverifikasi; perubahan jenjang kursus tidak diuji) |
 | Takeout tombol Daftar di Landing Page | Landing desktop/mobile tanpa Daftar, Login dan SSO SIAGA tetap tampil | `/accounts/signup/` tidak menampilkan form (halaman "Pendaftaran Ditutup"), `/register/` dan `/daftar/` 404, halaman login tanpa link Daftar | viewport tablet, halaman publik lain (`/courses/`, `/tentang/`) tanpa link signup | ⚠️ partial (login SIAGA end-to-end tidak diuji; perilaku akhir route signup belum diputuskan di tiket) |
@@ -59,6 +67,7 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 | Paket Soal role Instruktur (tiket 00166M) | menu di sidebar Instruktur Nasional/Provinsi/Kabupaten; daftar dan detail hanya jenjang akun (SD+DASMEN, SMP+DASMEN, SMA+DASMEN, TK-PAUD→PAUD); buat paket (jenjang otomatis, Pembuat Instruktur (nama)); edit milik sendiri; paket Admin dan instruktur lain baca-saja (Lihat Soal, Preview, Duplikat); Duplikat menjadi milik sendiri; request langsung edit/hapus/publish/detail ditolak 403; jenjang dan pembuat palsu diabaikan; validasi form (nama, kode, kode ganda, AKG tanpa kompetensi); XSS; instruktur tanpa jenjang | Jenjang SMK (belum ada akun); paket 'Semua jenjang'; hak Hapus pada paket yang sudah dipakai Quiz |
 | Menu Kursus role Instruktur (tiket 00167B) | menu Kursus di sidebar dan daftar sesuai tingkat × jenjang (I-1), detail baca-saja, Struktur Konten sama dengan Admin tanpa kontrol struktur, ubah isi pelajaran Admin (teks, link, PDF), tambah/ubah/arsip pelajaran tambahan milik sendiri dengan penanda, Sub Quiz Quiz milik sendiri, Sub Quiz Admin dan Instruktur lain baca-saja, Admin lihat/ubah/hapus konten Instruktur, info terakhir diperbarui, progres peserta tetap | jenjang dan tingkat tidak cocok, tanpa Tingkat, tanpa pengajar, URL langsung dan API baca ditolak, tanpa aksi Duplikasi/Edit/Atur Kelas, request tulis struktur dan hapus pelajaran Admin ditolak, ubah Sub Quiz Admin atau konten Instruktur lain ditolak, tambah ke kursus di luar akses ditolak, judul kosong, XSS | arsip tidak menggeser urutan, kelompok Semua per tingkat, judul 500 karakter, Admin hapus saat Instruktur mengedit, Instruktur dicabut dari pengajar, klik ganda | ⚠️ partial (0 Fail; nama/tanggal pembuat sudah tampil; tipe Sub Quiz Instruktur hanya Quiz sesuai keputusan (KEP-020 dikoreksi); TC43-E dan TC50-E kini Pass (peserta menyelesaikan pelajaran berurutan; Quiz Admin baca-saja adalah perilaku yang diharapkan); hard vs soft delete tidak terbedakan lewat UI) |
 | Fitur Kelulusan (tiket 0016BM, 0016BN, 0016BO, 0016BS) | daftar, kolom tabel, Program dengan "Kursus LMS: ...", pencarian nama dan no. akun, filter Jenjang dan Pelatihan, kombinasi, pagination 10/25/50, impor .csv dan .xlsx, simpan tanpa dan dengan kursus, ganti kursus, badge dan bilah status sinkron, modal konfirmasi, kirim sungguhan ke SIAGA, log pengiriman, filter Status sinkron; Instruktur Nasional: menu di sidebar, tabel/pencarian/filter/pagination sama dengan Admin (total sama untuk Nasional SD, SMP, SMA, TK-PAUD), tanpa tombol impor, sinkronisasi, bilah status, dan penanda belum dikirim | pencarian kosong dan tanpa irisan, XSS dan SQLi di kolom Cari dan berkas impor, akses Peserta dan anonim, berkas bukan .xlsx/.csv, > 5 MB, nama/jenjang/program/mode salah, duplikat (dengan kursus, tanpa kursus, dalam berkas), Simpan nonaktif, hasil gagal dan tidak cocok (respons dicegat), Instruktur Provinsi, Kabupaten, tanpa Tingkat, Peserta, Fasilitator, Admin, dan anonim ditolak di /instruktur/kelulusan/, Nasional ditolak 403 di endpoint impor, sinkronisasi, halaman admin, dan log SIAGA (kontrol: Admin POST impor 400) | `%` dan `_` pada pencarian, halaman terakhir, page dan per_page di luar batas, no. akun berawalan nol, 1001 baris, berkas hanya header, Batal di pratinjau, kirim ulang tanpa data baru, parameter status sinkron diabaikan di halaman Instruktur, page/per_page/kursus tidak valid | ✅ 87/87 pass; tidak ada temuan terbuka (keputusan BA KEP-027/028/029 menutup Bug #4, Catatan #7, dan TC65-P Block) |
+| Data Master Jenjang (0020) | tambah, ubah, toggle, hapus, cari, referensi modul lain, kode TK, payload SIAGA | field wajib, duplikat, hak akses, hapus terpakai, XSS, SQLi | batas 20/100, pagination, ubah kode terpakai | ❌ blocked (Bug #5) |
 
 ---
 
@@ -146,6 +155,15 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 - Payload sinkronisasi (lms_program_id, lms_program_nama) tidak tampil di Log Pengiriman SIAGA tab Kelulusan; BA menyatakan tidak perlu (KEP-029), TC65-P dihapus. Idempotensi di sisi SIAGA (BO-AC9) tidak dapat dibuktikan dari UI LMS.
 - Pratinjau impor hanya menampilkan satu alasan per baris bermasalah dan menulis mode huruf kecil ("daring"). Kosmetik, tidak dilaporkan sebagai bug.
 
+
+### Bug #5 — Jenjang yang sedang dipakai Paket Soal bisa dihapus (tiket 00131I, TC23-N)
+
+- **Severity:** High
+- **Reproduce:** buat jenjang uji DASMEN → buat Paket Soal berjenjang itu → Data Master → Jenjang → Hapus jenjang tersebut
+- **Expected:** penghapusan ditolak (Constraint: jenjang terpakai cukup dinonaktifkan)
+- **Actual:** terhapus tanpa pesan; paket kehilangan jenjang (kolom "—", form edit "Semua jenjang DASMEN"). Dampak ke peserta belum diuji
+- **Bukti:** `results/tests/0020-master-jenjang-test/` (screenshots `bug-tc23-*`, video TC23-N)
+- **Status:** open, belum dilaporkan ke developer
 ---
 
 ## Riwayat Run
@@ -162,6 +180,8 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 | 2026-12-15 | 0004-monitoring-benar-salah-autocomplete-test | 23 pass / 0 fail | Setelah locator dan ekspektasi TC14-N diperbaiki. Dijalankan 4x berturut-turut setelah perbaikan, semuanya lulus |
 | 2026-12-15 | 0005-progres-kelulusan-quiz-test | P1: 8 pass / 0 fail / 1 skip (TC20-E); run penuh: 22 pass / 3 fail / 2 skip | TC17-E dan TC21-E fail karena kesalahan test (banner lulus bertuliskan "Selamat, Anda Lulus!", bukan "Lulus" saja); TC27-N fail = temuan aplikasi (Bug #1) |
 | 2026-12-15 | 0005-progres-kelulusan-quiz-test | 24 pass / 1 fail (TC27-N) / 2 skip (TC19-E, TC20-E) | Setelah penanda banner lulus diperbaiki. Dijalankan 3x setelah perbaikan (termasuk validasi akhir dengan `--output=test-results-0005`), hasil sama. TC19-E (tidak ada nilai desimal pada kursus ber-KKM) dan TC20-E (mengubah data uji permanen) ditandai `test.fixme` |
+| 2026-12-28 | 0017-guard-sertifikat-kuis-gagal-test | 8 pass / 0 fail (`--workers=1`). TC01-P sampai TC07-N dua run; TC08-E sekali. Tidak ada bug. Tombol Sertifikat tetap tampil untuk peserta Tidak Lulus (pengamatan) |
+| 2026-12-28 | 0018-impor-soal-angka-nol-test | 13 pass / 1 fail (`--workers=1`). Perbaikan 0016FD sudah ada di staging. TC14-E: bobot 0 bercampur bobot terisi ditolak "bobot harus seragam" (sama dengan sel kosong), Expected plan keliru. Pengamatan: pratinjau menyatakan 0 baris ditolak tetapi Import menolak seluruh berkas. Paket QA dibersihkan |
 
 | 2026-12-15 | 0005-progres-kelulusan-quiz-test | 24 pass / 1 fail (TC27-N) / 2 skip + TC20-E manual Pass | Setelah TC20-E dijalankan manual oleh tester (Pass), run otomatis diulang: hasil tidak berubah, data uji (Tidak Lulus) tidak terpengaruh. TC19-E tidak dapat diuji: nilai pecahan dibulatkan ke atas (KEP-006) |
 
@@ -193,6 +213,7 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 | 2026-12-21 | 0016-kelulusan-admin-test | Tiga run penuh berurutan (`--workers=1`), hasil sama: 68 pass / 2 fail / 1 block, ±2,4 menit, tanpa retry. Fail: TC43-N (Bug #4), TC16-P (Catatan #7). Block: TC65-P (payload tidak tampil di log). Seed QA0016 (±62 baris, termasuk 7 baris eksplorasi) disiapkan lebih dulu lewat Import data lulus; tiap run mengirim data belum sinkron ke SIAGA staging | Kegagalan sementara kesalahan test: duplikat dengan kursus dibatasi satu baris per akun per kursus (seed kursus A/B maksimal 15 baris); tool `tsx` tidak cocok dengan `evaluate` berisi arrow function (hanya untuk skrip eksplorasi, bukan spec). Perilaku tak terduga: no. akun tidak terdaftar lolos validasi (Bug #4) |
 | 2026-12-22 | 0016-kelulusan-admin-test | Replan v3 atas keputusan BA lalu run penuh (`--workers=1`): 69 pass / 0 fail / 0 block, ±1,8 menit, tanpa retry. TC43-N dan TC65-P dihapus; Expected TC16-P, TC38-P, TC39-P, TC63-P, TC67-P memakai "Belum dikirim" | Tidak ada kegagalan; semua TC lolos pada run pertama setelah replan |
 | 2026-12-22 | 0016-kelulusan-admin-test | Replan v4 (tiket 0016BS, KEP-030) lalu run penuh (`--workers=1`): 87 pass / 0 fail / 0 block, ±2,8 menit, tanpa retry. 18 TC baru (TC72-P sampai TC89-E) lulus pada percobaan kedua setelah assertion TC78-P dan TC88-E dipersempit (penanda sinkron dicari di luar tabel, karena nama data seed "Belum Sinkron" ikut cocok); bukan temuan aplikasi. Kirim sungguhan ke SIAGA staging terjadi lagi (TC63-P) | TC78-P menambah 3 baris belum dikirim bila belum ada |
+| 2026-12-28 | 0020-master-jenjang-test | 36 pass / 1 fail / 1 block | Bug #5 ditemukan; TC14-P menunggu akun SIAGA guru TK |
 
 ---
 
@@ -270,6 +291,9 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 - [ ] 0014: konfirmasi PO perilaku instruktur tanpa jenjang (pesan "Jenjang mengajar belum diatur…", tanpa tombol Tambah Paket); TC18-N mengikuti staging atas keputusan user 2026-12-18 tetapi belum ada baris `KEP-` di `docs/keputusan.md`
 - [ ] 0014: buat akun Instruktur jenjang SMK (G-01) lalu tambahkan ke TC29-E; tingkat akun I-7 (SMA) belum diverifikasi di Admin → Pengguna
 - [ ] 0014: hapus baris `results/*/*/screenshots/` dari `.gitignore` agar screenshot report ikut ter-push
+- [ ] 0020: laporkan Bug #5 ke developer, lalu jalankan ulang TC23-N; uji juga relasi jenjang terpakai ke pengguna dan kursus
+- [ ] 0020: siapkan akun SIAGA guru TK untuk TC14-P
+- [ ] 0020: sesi admin, fasilitator, instruktur, peserta diperbarui 2026-12-28
 
 ## 2026-12-22 — /imp.replan + implement 0010 (tiket 0016C1, kolom Jenjang di tab Pengawasan)
 

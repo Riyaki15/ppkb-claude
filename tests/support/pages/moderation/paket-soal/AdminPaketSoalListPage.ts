@@ -41,6 +41,35 @@ export class AdminPaketSoalListPage {
     await this.openAndWait(`q=${encodeURIComponent(q)}`);
   }
 
+  // Creates a "Kuis materi" DASMEN package with a Pedagogik target and returns its id (redirects to the detail page).
+  async createPaket(input: { name: string; code: string; jenjang?: string }): Promise<string> {
+    await this.openAndWait();
+    await this.page.getByTestId("paket-btn-create").click();
+    await this.page.getByTestId("paket-form-input-name").fill(input.name);
+    await this.page.getByTestId("paket-form-input-code").fill(input.code);
+    await this.page.getByTestId("paket-form-select-kind").selectOption({ label: "Kuis materi" });
+    await this.page.getByTestId("paket-form-jenjang-dasmen").check();
+    if (input.jenjang) await this.page.getByTestId("paket-form-select-jenjang").selectOption(input.jenjang);
+    await this.page.getByTestId("paket-form-kategori-2-check").uncheck();
+    await this.page.getByTestId("paket-form-kategori-1-check").check();
+    await this.page.getByTestId("paket-form-target-1").fill("1");
+    await this.page.getByTestId("paket-form-btn-submit").click();
+    await this.page.waitForURL(/\/moderation\/paket-soal\/\d+\/$/);
+    return (this.page.url().match(/paket-soal\/(\d+)\//) ?? [])[1] ?? "";
+  }
+
+  // Deletes the package with this exact code through the row's "Hapus" button. Returns true when it is gone.
+  async deleteByCode(code: string): Promise<boolean> {
+    await this.search(code);
+    const row = this.rows.filter({ hasText: code });
+    if (!(await row.count())) return true;
+    await row.first().getByTestId("paket-row-btn-delete").click();
+    await this.page.locator("#paket-modal-body").getByRole("button", { name: "Hapus" }).click();
+    await this.page.waitForLoadState("networkidle");
+    await this.search(code);
+    return (await this.rows.filter({ hasText: code }).count()) === 0;
+  }
+
   async readRows(): Promise<AdminPaketRow[]> {
     return this.rows.evaluateAll((trs) =>
       trs.map((tr) => {

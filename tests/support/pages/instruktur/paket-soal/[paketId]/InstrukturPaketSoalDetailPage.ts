@@ -165,6 +165,14 @@ export class InstrukturPaketSoalDetailPage {
     return -1;
   }
 
+  // Stored values of the soal shown in the open edit form.
+  async readForm(): Promise<{ choices: string[]; keyIndex: number; explanation: string }> {
+    const choices = await this.page
+      .getByTestId("paket-question-form-input-choice")
+      .evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value));
+    return { choices, keyIndex: await this.keyIndexChecked(), explanation: await this.page.locator("#pq-explanation").inputValue() };
+  }
+
   // ---- hapus soal ----
   async openDeleteSoal(index: number): Promise<void> {
     await this.page.getByTestId("paket-detail-btn-delete").nth(index).click();

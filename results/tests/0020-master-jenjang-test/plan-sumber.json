@@ -1,0 +1,116 @@
+{
+ "format": 1,
+ "test": "0020",
+ "tanggal": "2026-12-28",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00131I",
+ "tiket": {
+  "00131I": {
+   "asal": "salinan",
+   "disalin": "2026-12-28",
+   "sumber": "manual",
+   "hash": "8d80dcacf262",
+   "sections": {
+    "Role User": [
+     "SuperAdmin"
+    ],
+    "User Stories": [
+     "Sebagai SuperAdmin, saya ingin mengelola data master Jenjang (tambah, lihat, ubah, hapus, dan ubah status aktif/tidak aktif) pada modul Data Master, agar data jenjang pendidikan dapat dipakai secara konsisten di seluruh sistem."
+    ],
+    "Goal / Expected Result": [
+     "Tersedia fitur Jenjang pada modul Data Master yang hanya dapat diakses oleh SuperAdmin.",
+     "SuperAdmin dapat mengelola data Jenjang dengan field Kode Jenjang, Jenjang, Kelompok Jenjang, dan Status.",
+     "Data Jenjang yang berstatus Aktif dapat dipakai sebagai referensi di modul lain."
+    ],
+    "URL": [],
+    "Fields": [
+     "Kode Jenjang — input teks, wajib di isi dan unik.",
+     "Jenjang — textfield, wajib di isi. Contoh nilai: SD, SMP, SMA, SMK, TK-PAUD, DIKSUS.",
+     "Kelompok Jenjang — dropdown (select item), wajib di isi dengan pilihan: PAUD, DASMEN, DIKSUS.",
+     "Status — toggle Aktif / Tidak Aktif."
+    ],
+    "Flow": [
+     "SuperAdmin membuka menu Data Master → Jenjang.",
+     "Sistem menampilkan daftar Jenjang (Kode, Jenjang, Kelompok Jenjang, Status).",
+     "SuperAdmin menekan tombol Tambah, mengisi Kode Jenjang, Jenjang, memilih Kelompok Jenjang, dan mengatur toggle Status, lalu menyimpan.",
+     "Sistem memvalidasi input, menyimpan data, dan menampilkan notifikasi sukses.",
+     "SuperAdmin dapat mengubah data, mengganti status lewat toggle, atau menghapus data Jenjang."
+    ],
+    "Constraint": [
+     "Hanya role SuperAdmin yang dapat mengakses dan mengelola fitur ini.",
+     "Kode Jenjang harus unik.",
+     "Semua field wajib diisi.",
+     "Kelompok Jenjang hanya dapat memilih salah satu dari PAUD, DASMEN, DIKSUS.",
+     "Data Jenjang yang sudah dipakai di modul lain tidak boleh dihapus (cukup dinonaktifkan).",
+     "Default Status saat tambah data adalah Aktif."
+    ],
+    "To Do": [
+     "Membuat tabel/migrasi database dan model Jenjang.",
+     "Membuat endpoint API CRUD Jenjang beserta validasi dan pembatasan akses SuperAdmin.",
+     "Membuat halaman daftar Jenjang (dengan pencarian dan paginasi).",
+     "Membuat form tambah/ubah Jenjang (textfield, dropdown Kelompok Jenjang, toggle Status).",
+     "Membuat aksi toggle status dan hapus dengan konfirmasi.",
+     "Menambahkan menu Jenjang pada modul Data Master.",
+     "Pengujian fungsional."
+    ],
+    "Acceptance Criteria": [
+     "Menu Jenjang muncul di modul Data Master hanya untuk SuperAdmin.",
+     "SuperAdmin dapat menambah, melihat, mengubah, dan menghapus data Jenjang.",
+     "Kode Jenjang duplikat ditolak dengan pesan validasi.",
+     "Dropdown Kelompok Jenjang hanya berisi PAUD, DASMEN, DIKSUS.",
+     "Toggle Status dapat mengubah Aktif/Tidak Aktif dan tersimpan dengan benar.",
+     "Field wajib kosong menampilkan pesan validasi."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "00159H": {
+   "asal": "salinan",
+   "disalin": "2026-12-28",
+   "sumber": "manual",
+   "hash": "005b004093ff",
+   "sections": {
+    "User Story": [
+     "Sebagai guru TK yang login lewat SIAGA, saya ingin jenjang mengajar saya dikenali LMS agar saya mendapat paket soal dan program PAUD yang sesuai"
+    ],
+    "Role User": [
+     "Peserta (guru TK dari SIAGA); perubahan dilakukan pada Data Master Jenjang (Admin)"
+    ],
+    "Link Halaman": [
+     "/moderation/jenjang/ (Data Master Jenjang)",
+     "/accounts/siaga/login/callback/ (SSO SIAGA)",
+     "/moderation/log-siaga/ (log pengiriman program ke SIAGA)"
+    ],
+    "Current Condition": [
+     "SIAGA adalah sumber kebenaran kode jenjang: m_guru.jenjang_satminkal berisi SD, SMP, SMA, SMK, TK, SLB",
+     "Master Jenjang LMS memakai kode \"TK-PAUD\" untuk PAUD; LMS mencocokkan kode persis (iexact)",
+     "Guru TK dari SIAGA (data.user.jenjang_mengajar = \"TK\") dianggap tak dikenal: jenjang dikosongkan dan kuis berpaket menampilkan \"Paket soal belum tersedia\"",
+     "Payload program PAUD/SEMUA ke SIAGA membawa kode \"TK-PAUD\" yang tidak ada di SIAGA, sehingga guru TK tidak cocok dengan program PAUD maupun SEMUA di SIAGA"
+    ],
+    "Evidence Current Condition": [
+     "Data SIAGA lokal: 79 guru berjenjang_satminkal \"TK\"; master LMS lokal: PAUD = TK-PAUD",
+     "Kode: accounts/services/siaga.py::teaching_level, courses/services/siaga_sync.py::_jenjang_mengajar",
+     "Tidak ada screenshot; kondisi dibuktikan lewat data dan kode"
+    ],
+    "Goal / Expected Result": [
+     "Kode Jenjang PAUD di LMS menjadi \"TK\" (nama tampil \"TK-PAUD\" dan kelompok PAUD tetap)",
+     "Guru TK dari SIAGA dikenali dan mendapat paket soal jenjang TK",
+     "Payload program PAUD/SEMUA membawa \"TK\"",
+     "Penyelarasan berlaku di semua lingkungan lewat migrasi, tanpa bergantung langkah manual admin",
+     "User dan paket soal yang memakai jenjang itu tidak kehilangan relasi"
+    ],
+    "To Do": [
+     "Buat data migration core/0027: TK-PAUD menjadi TK (hanya kode); bila TK sudah ada, pindahkan user dan paket ke TK lalu hapus baris lama; idempoten; ada reverse",
+     "Ganti PAKET_JENJANG_CODES Pengawas Dasar (00157Y) dari TK-PAUD ke TK",
+     "Tulis test migrasi, guru TK dikenali lewat SSO, dan payload program PAUD = [\"TK\"]",
+     "Perbarui dokumen (core.md, quizzes.md, CLAUDE.md) dan devlog",
+     "Deployment: migrate core, lalu kirim ulang program PAUD/SEMUA ke SIAGA (resync_siaga_programs atau Simpan ulang kursusnya); tombol Kirim tidak muncul karena status sinkron hanya membandingkan tampil/disembunyikan",
+     "Cek master Jenjang aktif di staging dan produksi sebelum dan sesudah migrate"
+    ]
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-032",
+ "id": {}
+}
