@@ -1,0 +1,252 @@
+{
+ "format": 1,
+ "test": "0022",
+ "tanggal": "2026-12-29",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "0013SJ",
+ "tiket": {
+  "0013SJ": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "8f5b5a0d104e",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai Admin, saya ingin data Master Data Wilayah (Provinsi dan Kabupaten/Kota) hanya bisa dilihat dan tidak bisa diubah secara manual, supaya data tetap konsisten dengan data hasil sinkronisasi dari SIAGA."
+    ],
+    "Goal / Expected Result": [
+     "Menu Master Data Wilayah pada tab Provinsi dan tab Kabupaten/Kota bersifat read-only.",
+     "Admin tidak bisa menambah, mengedit, atau menghapus data wilayah dari aplikasi.",
+     "Perubahan data wilayah hanya berasal dari proses sinkronisasi dengan SIAGA."
+    ],
+    "URL": [
+     "Menu Master Data → Wilayah (tab Provinsi & tab Kabupaten/Kota), role Admin."
+    ],
+    "Fields": [
+     "Tab Provinsi: kode provinsi, nama provinsi (hanya ditampilkan).",
+     "Tab Kabupaten/Kota: kode kabupaten/kota, nama kabupaten/kota, provinsi induk (hanya ditampilkan)."
+    ],
+    "Flow": [
+     "Admin membuka menu Master Data Wilayah.",
+     "Admin memilih tab Provinsi atau Kabupaten/Kota.",
+     "Sistem menampilkan daftar data tanpa tombol Tambah, Edit, dan Hapus.",
+     "Admin tetap bisa mencari, memfilter, dan melihat data.",
+     "Data diperbarui hanya melalui sinkronisasi SIAGA."
+    ],
+    "Constraint": [
+     "Data wilayah bersumber dari SIAGA, jadi tidak boleh diubah manual."
+    ],
+    "To Do": [
+     "Sembunyikan tombol Tambah, Edit, dan Hapus pada tab Provinsi dan Kabupaten/Kota.",
+     "Tambahkan keterangan di halaman bahwa data wilayah berasal dari sinkronisasi SIAGA.",
+     "Lakukan pengujian pada role Admin."
+    ],
+    "Acceptance Criteria": [
+     "Tab Provinsi tidak menampilkan tombol Tambah, Edit, maupun Hapus.",
+     "Tab Kabupaten/Kota tidak menampilkan tombol Tambah, Edit, maupun Hapus.",
+     "Admin tetap bisa melihat, mencari, dan memfilter data wilayah.",
+     "Sinkronisasi SIAGA tetap bisa menambah dan memperbarui data wilayah.",
+     "Halaman menampilkan informasi bahwa data berasal dari sinkronisasi SIAGA."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0013SL": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "c741105e3fd9",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai admin, saya ingin menyinkronkan data provinsi dari SIAGA agar data wilayah provinsi selalu sesuai dengan SIAGA.",
+     "Sebagai admin, saya ingin menyinkronkan data kabupaten/kota dari SIAGA agar data wilayah kabupaten/kota selalu sesuai dengan SIAGA.",
+     "Sebagai admin, saya ingin melihat riwayat sinkronisasi pada tiap tab agar dapat memantau waktu, pelaksana, dan hasil sinkronisasi."
+    ],
+    "Goal / Expected Result": [
+     "Tab Provinsi dan tab Kabupaten/Kota memiliki button \"Sinkronisasi dari SIAGA\".",
+     "Tab Provinsi dan tab Kabupaten/Kota memilikin button \"Riwayat Sinkronisasi\" yang berisi tabel riwayat sinkronisasi sesuai jenis datanya (provinsi atau kabupaten/kota).",
+     "Data wilayah terbarui sesuai data SIAGA setelah sinkronisasi berhasil dijalankan."
+    ],
+    "URL": [
+     "Menu Data Master → Data Wilayah → tab Provinsi dan tab Kabupaten/Kota."
+    ],
+    "Fields": [
+     "Sinkronisasi dari SIAGA (di tab Provinsi dan tab Kabupaten/Kota)",
+     "Riwayat Sinkronisasi (di tab Provinsi dan tab Kabupaten/Kota)",
+     "No",
+     "Waktu sinkronisasi (tanggal & jam)",
+     "Status (berhasil / gagal)",
+     "Jumlah data ditambah",
+     "Jumlah data diperbarui",
+     "Jumlah data gagal",
+     "Keterangan / pesan error"
+    ],
+    "Flow": [
+     "User membuka menu Data Master → Data Wilayah.",
+     "User memilih tab Provinsi atau Kabupaten/Kota.",
+     "User menekan button \"Sinkronisasi dari SIAGA\" dan muncul konfirmasi.",
+     "Setelah user konfirmasi, sistem mengambil data dari SIAGA dan menambah atau memperbarui data wilayah.",
+     "Sistem mencatat hasil sinkronisasi ke riwayat (waktu, status, jumlah data).",
+     "Sistem menampilkan notifikasi berhasil atau gagal, lalu memperbarui tabel data dan tabel riwayat."
+    ],
+    "Constraint": [
+     "Selama proses berjalan, button dinonaktifkan dan menampilkan loading agar tidak terjadi sinkronisasi ganda.",
+     "Jika SIAGA tidak dapat diakses atau mengembalikan error, data yang ada tidak boleh berubah. Kegagalan dicatat di riwayat dengan pesan error.",
+     "Riwayat Sinkronisasi bersifat read-only (tidak dapat diedit atau dihapus) dan diurutkan dari yang terbaru.",
+     "Tabel riwayat memiliki pagination.",
+     "Riwayat provinsi dan riwayat kabupaten/kota ditampilkan terpisah di tab masing-masing.",
+     "Sinkronisasi kabupaten/kota harus tetap memetakan relasi ke provinsi dengan benar."
+    ],
+    "To Do": [
+     "Backend: buat endpoint sinkronisasi provinsi dan kabupaten/kota dari SIAGA (upsert data).",
+     "Backend: buat tabel dan model riwayat sinkronisasi beserta endpoint list-nya (filter per jenis wilayah).",
+     "Backend: tangani error dan timeout pada pemanggilan SIAGA.",
+     "Frontend: tambahkan button sinkronisasi di tab Provinsi dan tab Kabupaten/Kota, lengkap dengan konfirmasi, loading, dan notifikasi.",
+     "Frontend: tambahkan tabel riwayat sinkronisasi di masing-masing tab.",
+     "Uji alur sukses, gagal, dan klik ganda."
+    ],
+    "Acceptance Criteria": [
+     "Button \"Sinkronisasi dari SIAGA\" tampil di tab Provinsi dan tab Kabupaten/Kota.",
+     "Menekan button menampilkan konfirmasi, lalu menjalankan sinkronisasi dan menampilkan notifikasi hasil.",
+     "Data wilayah terbarui sesuai data SIAGA setelah sinkronisasi berhasil.",
+     "Setiap sinkronisasi (berhasil maupun gagal) tercatat di tabel riwayat dengan waktu, user, status, dan jumlah data.",
+     "Tabel riwayat di tiap tab hanya menampilkan riwayat sesuai jenis wilayahnya dan berurutan dari yang terbaru.",
+     "Jika sinkronisasi gagal, data lama tetap utuh dan pesan error tampil di riwayat.",
+     "Button tidak bisa ditekan ulang saat sinkronisasi berjalan."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0013J0": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "e837bb58188b",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai admin, saya ingin menentukan cakupan wilayah sebuah kursus (nasional, provinsi, atau kabupaten/kota) pada halaman tambah dan edit kursus. Dengan begitu kursus dapat ditargetkan sesuai wilayah yang dituju."
+    ],
+    "Goal / Expected Result": [
+     "Form tambah dan edit kursus memiliki field input wilayah dengan tiga pilihan: **Nasional**, **Provinsi**, dan **Kabupaten/Kota**.",
+     "Pilihan provinsi dan kabupaten/kota diambil dari data master wilayah.",
+     "Data wilayah yang dipilih tersimpan dan tampil kembali dengan benar saat kursus diedit."
+    ],
+    "URL": [
+     "Menu Semua Kursus → Tambah Kursus",
+     "Menu Semua Kursus → Edit Kursus"
+    ],
+    "Fields": [
+     "**Cakupan Wilayah** (wajib, pilihan tunggal): Nasional / Provinsi / Kabupaten/Kota.",
+     "**Provinsi** (multi-select): tampil jika Cakupan = Provinsi. Sumber data: master wilayah provinsi. Boleh memilih lebih dari 1.",
+     "**Provinsi (induk)** (single-select): tampil jika Cakupan = Kabupaten/Kota. Hanya boleh memilih 1 provinsi.",
+     "**Kabupaten/Kota** (multi-select): tampil setelah provinsi induk dipilih. Isinya hanya kabupaten/kota dari provinsi tersebut. Boleh memilih lebih dari 1."
+    ],
+    "Flow": [
+     "Admin membuka menu Semua Kursus, lalu klik Tambah Kursus atau Edit pada kursus yang ada.",
+     "Admin memilih Cakupan Wilayah.",
+     "**Nasional**: tidak ada input wilayah tambahan.",
+     "**Provinsi**: muncul multi-select provinsi dari master wilayah. Admin memilih satu atau lebih provinsi.",
+     "**Kabupaten/Kota**:",
+     "Muncul select provinsi (hanya 1 yang bisa dipilih).",
+     "Setelah provinsi dipilih, muncul list kabupaten/kota sesuai provinsi tersebut.",
+     "Admin memilih satu atau lebih kabupaten/kota.",
+     "Admin menyimpan kursus. Data cakupan dan wilayah tersimpan.",
+     "Saat edit, nilai cakupan dan wilayah yang tersimpan tampil kembali sebagai pilihan terpilih."
+    ],
+    "Constraint": [
+     "Hanya role admin yang melihat dan mengisi field ini di halaman tambah/edit kursus.",
+     "Ganti cakupan: pilihan wilayah dari cakupan sebelumnya di form direset. Saat disimpan, data wilayah yang tidak relevan dengan cakupan terpilih dihapus.",
+     "Ganti provinsi induk pada cakupan Kabupaten/Kota: pilihan kabupaten/kota sebelumnya direset dan list dimuat ulang.",
+     "Validasi: Provinsi wajib minimal 1 pilihan; Kabupaten/Kota wajib 1 provinsi dan minimal 1 kabupaten/kota.",
+     "Validasi di sisi server: kabupaten/kota yang dikirim harus milik provinsi induk yang dipilih.",
+     "Data kursus lama yang belum punya cakupan wilayah perlu penanganan default (misal dianggap Nasional atau kosong)."
+    ],
+    "To Do": [
+     "Migrasi/penyimpanan data cakupan wilayah kursus, termasuk relasi many-to-many ke provinsi dan kabupaten/kota.",
+     "Buat atau pakai endpoint master wilayah: daftar provinsi dan daftar kabupaten/kota berdasarkan provinsi.",
+     "Update API simpan dan ambil detail kursus untuk menyertakan cakupan wilayah, dengan validasi.",
+     "Update UI form tambah dan edit kursus: radio/select cakupan, multi-select provinsi, select provinsi induk, dan multi-select kabupaten/kota yang dinamis.",
+     "Pre-fill data wilayah saat halaman edit dibuka.",
+     "Uji semua skenario cakupan, perpindahan cakupan, dan data kursus lama."
+    ],
+    "Acceptance Criteria": [
+     "Halaman tambah dan edit kursus (admin) menampilkan field Cakupan Wilayah dengan opsi Nasional, Provinsi, dan Kabupaten/Kota.",
+     "Memilih Provinsi menampilkan multi-select provinsi dari master wilayah, dan admin dapat memilih lebih dari 1.",
+     "Memilih Kabupaten/Kota menampilkan select provinsi yang hanya bisa memilih 1. Setelah dipilih, muncul list kabupaten/kota sesuai provinsi tersebut dan dapat dipilih lebih dari 1.",
+     "Memilih Nasional tidak menampilkan input wilayah tambahan.",
+     "Validasi berjalan: tidak bisa menyimpan jika cakupan Provinsi atau Kabupaten/Kota belum memilih wilayah.",
+     "Data tersimpan dengan benar dan tampil kembali saat kursus diedit.",
+     "Mengganti cakupan atau provinsi induk mereset pilihan yang tidak relevan.",
+     "Kursus lama tetap dapat dibuka dan diedit tanpa error."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0014C4": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "e253149e9188",
+   "sections": {
+    "[FEAT] Kelola Pengguna - Edit Data Profil - Tampilkan Wilayah Satminkal (Read-only)": [],
+    "Role User": [
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai admin pengelola menu Pengguna, saya ingin melihat wilayah satminkal akun Kabupaten dan akun Wilayah di halaman Edit Data Profil agar wilayah tiap akun tercatat dan terlihat sesuai level akunnya."
+    ],
+    "Goal / Expected Result": [
+     "Akun level Kabupaten: tampil Provinsi dan Kabupaten/Kota",
+     "Akun level Wilayah: tampil Provinsi saja",
+     "Level lain (guru, pengawas, pusat, akun lokal): kartu wilayah tidak tampil",
+     "Wilayah hanya bisa dilihat, tidak bisa diubah (sumber data = SIAGA)",
+     "Bagian alamat domisili diberi judul \"Alamat\" agar tidak tertukar dengan wilayah satminkal"
+    ],
+    "URL": [
+     "/moderation/users/<uuid>/edit/"
+    ],
+    "Fields": [],
+    "Flow": [
+     "Admin buka Kelola Pengguna → klik Edit pada akun",
+     "Halaman menampilkan kartu \"Wilayah Satminkal\" di antara kartu Data Pribadi dan kartu Data Akademik/Profesional, sesuai level akun",
+     "Nilai kosong ditampilkan \"Belum ada data dari SIAGA\"",
+     "Admin menyimpan form profil → wilayah satminkal tidak berubah"
+    ],
+    "Constraint": [
+     "Hanya Admin yang bisa mengakses halaman (penjaga existing admin_only)",
+     "Wilayah bukan field form; nilai satminkal_* yang dikirim lewat POST diabaikan",
+     "Bergantung pada tiket \"[FEAT] SSO SIAGA - Profil Pengguna - Simpan Wilayah Satminkal dari SIAGA\""
+    ],
+    "To Do": [
+     "Tambah property `User.satminkal_fields` (berdasarkan `account_role.code`: kabupaten → provinsi + kota, wilayah → provinsi, lainnya → kosong)",
+     "select_related `account_role` + `satminkal_provinsi` + `satminkal_kota` di view `user_profile_edit`",
+     "Tambah kartu read-only \"Wilayah Satminkal\" di `accounts/moderation/user_profile_edit.html` (data-testid `user-profile-edit-satminkal[-provinsi|-kota]`) + keterangan \"Mengikuti data SIAGA PAI dan tidak dapat diubah di sini.\"",
+     "Ganti judul bagian alamat \"Wilayah\" → \"Alamat\"",
+     "Test tampilan per level + POST tidak mengubah wilayah"
+    ],
+    "Acceptance Criteria": [
+     "[ ] Akun Kabupaten menampilkan Provinsi dan Kabupaten/Kota",
+     "[ ] Akun Wilayah menampilkan Provinsi saja",
+     "[ ] Akun guru, pengawas, pusat, dan akun lokal tidak menampilkan kartu wilayah",
+     "[ ] Nilai kosong tampil \"Belum ada data dari SIAGA\"",
+     "[ ] Wilayah tidak bisa diubah lewat form (POST tidak mengubah data)",
+     "[ ] Data tampil kembali setiap halaman dibuka",
+     "[ ] Judul bagian alamat domisili \"Alamat\""
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-039",
+ "id": {}
+}

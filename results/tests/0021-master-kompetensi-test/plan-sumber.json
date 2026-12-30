@@ -1,0 +1,611 @@
+{
+ "format": 1,
+ "test": "0021",
+ "tanggal": "2026-12-29",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00131J",
+ "tiket": {
+  "00131J": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "1c475e3bfd9d",
+   "sections": {
+    "Role User": [
+     "SuperAdmin"
+    ],
+    "User Stories": [
+     "Sebagai SuperAdmin, saya ingin mengelola data master Kompetensi (kompetensi, materi, kelompok jenjang, deskripsi, alokasi JP, sub materi, dan status) agar data kompetensi tersedia dan konsisten untuk digunakan di modul lain."
+    ],
+    "Goal / Expected Result": [
+     "SuperAdmin dapat menambah dan mengubah data Kompetensi pada modul Data Master.",
+     "Kelompok Jenjang terisi dari master Jenjang - Kelompok Jenjang.",
+     "Sub Materi dapat ditambah dan dihapus secara dinamis dalam satu form.",
+     "Status Kompetensi dapat diatur Aktif atau Tidak Aktif."
+    ],
+    "URL": [],
+    "Fields": [
+     "**Kompetensi** — textfield, wajib diisi.",
+     "**Materi** — textfield, wajib diisi.",
+     "**Kelompok Jenjang** — dropdown, sumber data dari master Jenjang - Kelompok Jenjang.",
+     "**Deskripsi** — textarea, opsional.",
+     "**Alokasi JP** — textfield, hanya angka, wajib diisi.",
+     "**Sub Materi** — input dinamis, dapat ditambah (dan dihapus) baris sesuai kebutuhan.",
+     "**Status** — toggle Aktif / Tidak Aktif."
+    ],
+    "Flow": [
+     "SuperAdmin membuka menu Data Master → Kompetensi.",
+     "SuperAdmin memilih tambah data (atau ubah data yang sudah ada).",
+     "SuperAdmin mengisi Kompetensi, Materi, Kelompok Jenjang, Deskripsi, dan Alokasi JP.",
+     "SuperAdmin menambahkan Sub Materi dengan tombol tambah; setiap baris dapat dihapus.",
+     "SuperAdmin mengatur toggle Status.",
+     "SuperAdmin menyimpan. Sistem memvalidasi input, lalu menyimpan data dan menampilkan notifikasi berhasil.",
+     "Jika validasi gagal, sistem menampilkan pesan error pada field terkait."
+    ],
+    "Constraint": [
+     "Hanya role SuperAdmin yang dapat mengakses fitur ini.",
+     "Kompetensi, Materi, dan Alokasi JP wajib diisi.",
+     "Alokasi JP hanya menerima angka.",
+     "Opsi Kelompok Jenjang harus berasal dari master Jenjang - Kelompok Jenjang.",
+     "Deskripsi bersifat opsional."
+    ],
+    "To Do": [
+     "Buat tabel/migrasi Kompetensi dan Sub Materi (relasi one-to-many) serta relasi ke Kelompok Jenjang.",
+     "Buat API (list, detail, create, update) beserta validasi.",
+     "Buat halaman form Kompetensi dengan semua field.",
+     "Implementasi dropdown Kelompok Jenjang dari master.",
+     "Implementasi Sub Materi dinamis (tambah/hapus baris).",
+     "Implementasi toggle Status Aktif/Tidak Aktif.",
+     "Pembatasan akses untuk role SuperAdmin.",
+     "Pengujian fungsional dan validasi."
+    ],
+    "Acceptance Criteria": [
+     "Form menampilkan field Kompetensi, Materi, Kelompok Jenjang, Deskripsi, Alokasi JP, Sub Materi, dan Status.",
+     "Simpan ditolak dengan pesan error jika Kompetensi, Materi, atau Alokasi JP kosong.",
+     "Alokasi JP menolak input non-angka.",
+     "Dropdown Kelompok Jenjang menampilkan data dari master Jenjang - Kelompok Jenjang.",
+     "Deskripsi dapat dikosongkan tanpa error.",
+     "SuperAdmin dapat menambah dan menghapus baris Sub Materi, dan semuanya tersimpan.",
+     "Toggle Status menyimpan nilai Aktif/Tidak Aktif dengan benar.",
+     "Data yang tersimpan tampil benar saat dibuka kembali untuk diubah.",
+     "Role selain SuperAdmin tidak dapat mengakses fitur."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "00133A": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "c802b3b978c3",
+   "sections": {
+    "Role User": [
+     "Admin (pengelola Data Master Kompetensi)"
+    ],
+    "User Stories": [
+     "Sebagai admin, saya ingin melihat satu baris per kompetensi per kelompok jenjang, supaya nama kompetensi tidak berulang dan data ganda (contoh: *Literasi Digital* PAUD tercatat dua kali) mudah terlihat.",
+     "Sebagai admin, saya ingin mengisi JP Daring dan JP Luring tiap materi, supaya total JP kompetensi dan dasar JP di sertifikat terdefinisi sebelum konten disusun.",
+     "Sebagai admin, saya ingin mengelola materi dan sub materi di halaman Mapping Materi, supaya hierarki Kompetensi › Materi › Sub Materi tertata rapi."
+    ],
+    "Goal / Expected Result": [
+     "**Halaman utama:** sebelumnya 1 baris = 1 materi, sesudahnya 1 baris = 1 **kompetensi per kelompok jenjang**.",
+     "**JP:** sebelumnya satu angka per materi, sesudahnya **JP Daring + JP Luring** per materi dan totalnya dihitung.",
+     "**Kolom JP halaman utama:** sebelumnya JP per materi, sesudahnya **Total JP** kompetensi beserta rincian daring/luring.",
+     "**Daftar materi:** sebelumnya di halaman utama, sesudahnya pindah ke halaman **Mapping Materi**, dibuka dari kolom Aksi.",
+     "**Sub materi:** sebelumnya tidak ada, sesudahnya menjadi baris anak di bawah tiap materi. **Tanpa JP, tanpa konten**, hanya rincian topik."
+    ],
+    "URL": [
+     "Daftar Master Kompetensi: `/master/kompetensi`. Breadcrumb: Data Master › Kompetensi.",
+     "Mapping Materi: `/master/kompetensi/{id}/materi`. Breadcrumb: Data Master › Kompetensi › Mapping Materi."
+    ],
+    "Fields": [
+     "**Judul:** eyebrow \"DATA MASTER\", judul \"Kompetensi\".",
+     "**Tombol ＋ Tambah Kompetensi:** membuka modal Tambah Kompetensi (§5.1). Setelah simpan, pengguna langsung diarahkan ke halaman Mapping Materi kompetensi baru.",
+     "**Kolom cari:** placeholder \"Cari kompetensi, materi, atau sub materi…\". Mencocokkan nama kompetensi, nama materi, **atau** nama sub materi di dalamnya (case-insensitive, `ILIKE %q%`). Dijalankan dengan tombol **Cari** atau Enter.",
+     "**Filter status:** Semua / Aktif / Nonaktif.",
+     "**Tab kelompok jenjang:** Semua · PAUD · DASMEN · DIKSUS (diambil dari master kelompok jenjang). Tiap tab menampilkan jumlah kompetensi dan total JP kompetensi aktif pada kelompok tersebut.",
+     "**Kompetensi:** nama kompetensi (tebal), deskripsi di bawahnya bila ada. Bila baris muncul karena kecocokan materi/sub materi, tampilkan baris kecil \"Cocok di: Literasi Digital › Keamanan digital\" dengan highlight.",
+     "**Kelompok / Berlaku untuk:** chip kode kelompok + daftar jenjang (mis. `DASMEN` SD, SMP, SMA, SMK). Diambil dari master kelompok jenjang, bukan diketik ulang.",
+     "**Materi:** \"N materi\" + baris kecil \"M sub materi\" (hanya yang aktif). Bila 0 materi, tampilkan pill kuning **Belum ada materi**.",
+     "**Total JP:** angka total tebal + baris kecil \"■ Daring X · ■ Luring Y\". Bila 0, angka abu-abu tanpa rincian.",
+     "**Status:** Aktif / Nonaktif. Baris nonaktif ditampilkan pudar.",
+     "**Aksi:** **Mapping Materi** (tombol utama baris, menuju halaman 2) dan **Edit** (modal §5.1).",
+     "Tautan \"← Kembali ke daftar kompetensi\" (kembali dengan query string semula).",
+     "Eyebrow \"MAPPING MATERI\", judul = nama kompetensi, chip kelompok + berlaku untuk, status kompetensi, deskripsi bila ada.",
+     "Tombol **Edit Kompetensi** (modal §5.1) dan **＋ Tambah Materi** (modal §5.2).",
+     "**Total JP:** Σ total JP materi aktif. Sub-teks \"dari materi aktif\".",
+     "**■ JP Daring:** Σ JP Daring materi aktif. Sub-teks \"untuk pembelajaran tahap daring\".",
+     "**■ JP Luring:** Σ JP Luring materi aktif. Sub-teks \"untuk pembelajaran tahap luring\".",
+     "**Materi aktif:** jumlah materi aktif. Sub-teks \"dari N materi · M sub materi\"."
+    ],
+    "Flow": [
+     "Admin membuka daftar Master Kompetensi (`/master/kompetensi`), lalu mencari atau memfilter berdasarkan kata kunci, status, dan kelompok jenjang.",
+     "Admin klik **＋ Tambah Kompetensi**, mengisi modal (§5.1), dan menyimpan. Sistem langsung mengarahkan ke halaman Mapping Materi kompetensi baru.",
+     "Atau admin klik **Mapping Materi** pada baris kompetensi untuk membuka `/master/kompetensi/{id}/materi`.",
+     "Di halaman Mapping Materi, admin dapat **Edit Kompetensi** atau **＋ Tambah Materi** (modal §5.2).",
+     "Klik \"← Kembali ke daftar kompetensi\" mengembalikan admin ke daftar dengan filter, kata kunci, dan halaman yang sama (query string `?q=&kelompok=&status=&page=`)."
+    ],
+    "Constraint": [
+     "JP Daring dan JP Luring materi diisi admin dengan rentang 0–100. Syarat: Daring + Luring ≥ 1.",
+     "Sub materi tidak memiliki JP dan konten.",
+     "Total JP hanya menghitung materi berstatus Aktif.",
+     "Filter, kata kunci, dan halaman daftar disimpan di query string agar tombol **Kembali** mengembalikan ke posisi yang sama.",
+     "`{id}` tidak ditemukan atau sudah dihapus: tampilkan 404 dengan tautan kembali ke daftar.",
+     "Urutan bawaan: kelompok jenjang (urutan master) lalu nama kompetensi A–Z.",
+     "Paginasi server-side, 20 baris per halaman.",
+     "Footer: \"Menampilkan x–y dari z kompetensi\" + catatan \"Total JP hanya menghitung materi berstatus Aktif\".",
+     "Hasil pencarian kosong: tampilkan \"Tidak ada kompetensi yang cocok\".",
+     "Warna penanda moda: Daring `#2a78d6`, Luring `#eb6834`. Dipakai konsisten di Master dan Pembelajaran, selalu bersama teks \"Daring\"/\"Luring\" (tidak mengandalkan warna saja).",
+     "Bila kompetensi nonaktif, tampilkan banner kuning di Mapping Materi: \"Kompetensi ini nonaktif — materinya tidak muncul sebagai pilihan saat menyusun pembelajaran.\""
+    ],
+    "To Do": [
+     "Ubah halaman daftar Kompetensi menjadi 1 baris per kompetensi per kelompok jenjang, dengan kolom Kompetensi, Kelompok / Berlaku untuk, Materi, Total JP, Status, dan Aksi.",
+     "Tambahkan kolom cari (kompetensi, materi, sub materi), filter status, tab kelompok jenjang, paginasi server-side, dan penyimpanan query string.",
+     "Buat halaman Mapping Materi (`/master/kompetensi/{id}/materi`) beserta header, banner nonaktif, 4 kartu ringkasan, dan daftar materi dengan sub materi sebagai baris anak.",
+     "Pisahkan JP materi menjadi JP Daring dan JP Luring, lalu terapkan rumus total di semua tempat.",
+     "Siapkan modal Tambah/Edit Kompetensi (§5.1) dan Tambah Materi (§5.2), dengan redirect ke Mapping Materi setelah tambah kompetensi.",
+     "Tangani halaman 404 untuk `{id}` yang tidak ditemukan."
+    ],
+    "Acceptance Criteria": [
+     "Daftar kompetensi menampilkan satu baris per kompetensi per kelompok jenjang, tanpa nama kompetensi berulang.",
+     "Kolom Total JP menampilkan total tebal dan rincian \"■ Daring X · ■ Luring Y\" sesuai rumus JP.",
+     "Pencarian menemukan kompetensi lewat nama kompetensi, materi, atau sub materi, dengan baris \"Cocok di: …\" dan highlight.",
+     "Kompetensi tanpa materi menampilkan pill kuning **Belum ada materi**.",
+     "Tombol **Mapping Materi** membuka halaman 2, dan **Kembali** mengembalikan ke daftar dengan filter dan halaman semula.",
+     "Kartu ringkasan Mapping Materi menampilkan Total JP, JP Daring, JP Luring, dan Materi aktif dengan benar, hanya dari materi aktif.",
+     "Sub materi tampil sebagai baris anak tanpa JP dan tanpa konten.",
+     "Banner kuning muncul bila kompetensi nonaktif, dan `{id}` tidak valid menampilkan 404 dengan tautan kembali.",
+     "Validasi Daring + Luring ≥ 1 dan rentang 0–100 berjalan pada input materi."
+    ],
+    "Evidence": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/26adcb4d-75b5-4030-a7f3-462ffdc79c6f.png)",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/3c074ab2-9be8-439c-8dd2-3a9beec10f38.png)",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/7e29f354-9e65-42f8-9436-60c3825a90b6.png)",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/de1f46b1-7e25-4613-8a14-021b721ed72f.png)"
+    ]
+   }
+  },
+  "0013FO": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "f58efef22762",
+   "sections": {
+    "User Story": [
+     "Sebagai admin, saya ingin mengelola Kategori Kompetensi di menu Data Master dan memilih kategori tersebut lewat dropdown saat menambah atau mengubah Kompetensi. Dengan begitu data kompetensi seragam dan tidak diketik manual."
+    ],
+    "Role User": [
+     "Admin (user yang punya akses menu Data Master → Kompetensi)."
+    ],
+    "Link Halaman": [
+     "Data Master → Kompetensi (halaman daftar)",
+     "Halaman Tambah Kompetensi",
+     "Halaman Edit Kompetensi",
+     "Kategori Kompetensi (halaman baru di sub menu Kompetensi)"
+    ],
+    "Current Condition": [
+     "Kategori Kompetensi belum ada, baik di database maupun di menu Data Master.",
+     "Di halaman tambah dan edit kompetensi, field **Kompetensi** berupa input text bebas.",
+     "Karena diketik manual, penulisan kategori bisa berbeda-beda antar data."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/a1809f8d-4e29-4631-8ed5-1460a8255928.png)"
+    ],
+    "Goal / Expected Result": [
+     "Ada collection baru **kategori kompetensi** di database dengan field `name`.",
+     "Data awal (seeder/migration) berisi 3 kategori:",
+     "Kompetensi Pedagogik",
+     "Kompetensi Profesional",
+     "Kompetensi Umum",
+     "Ada fitur Kategori Kompetensi di menu Data Master, sub menu Kompetensi. Minimal bisa menampilkan daftar kategori. Tambah, ubah, dan hapus.",
+     "Di halaman tambah dan edit kompetensi, field Kompetensi berubah dari input text menjadi **dropdown**. Pilihannya diambil dari collection kategori kompetensi.",
+     "Di halaman edit, dropdown otomatis terisi dengan kategori yang sudah tersimpan.",
+     "Validasi: field wajib dipilih sebelum data disimpan.",
+     "Data kompetensi lama tetap tampil dengan benar. Jika perlu, lakukan pemetaan data lama ke kategori baru."
+    ],
+    "To Do": [
+     "Buat collection `kategori_kompetensi` (field `name`) beserta model/schema-nya.",
+     "Buat seeder/migration untuk 3 data awal: Kompetensi Pedagogik, Kompetensi Profesional, Kompetensi Umum.",
+     "Buat endpoint/API untuk mengambil daftar kategori kompetensi (dan CRUD jika disetujui).",
+     "Tambahkan menu/halaman Kategori Kompetensi di Data Master, sub menu Kompetensi.",
+     "Ubah field Kompetensi di halaman tambah kompetensi dari input text menjadi dropdown yang datanya dari DB.",
+     "Lakukan hal yang sama di halaman edit kompetensi, termasuk pre-select nilai yang tersimpan.",
+     "Sesuaikan penyimpanan dan validasi di backend (referensi ke kategori kompetensi).",
+     "Tangani data kompetensi lama (pemetaan atau migrasi data jika diperlukan).",
+     "Uji tambah dan edit kompetensi, pengisian dropdown, serta data lama."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0013CU": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "c4e87f8b2e8e",
+   "sections": {
+    "User Story": [
+     "Sebagai admin, saya ingin dapat memilih Kelompok Jenjang \"Semua\" saat menambah atau mengedit Kompetensi, supaya kompetensi yang berlaku untuk seluruh jenjang tidak perlu dibuat berulang per jenjang."
+    ],
+    "Role User": [
+     "Admin / pengelola Data Master"
+    ],
+    "Link Halaman": [
+     "Data Master → Kompetensi → halaman Tambah",
+     "Data Master → Kompetensi → halaman Edit"
+    ],
+    "Current Condition": [
+     "Pada halaman Tambah Kompetensi, pilihan Kelompok Jenjang belum memiliki opsi \"Semua\".",
+     "Pada halaman Edit Kompetensi, pilihan Kelompok Jenjang juga belum memiliki opsi \"Semua\".",
+     "Kompetensi yang sudah termapping materi saat ini tidak dapat mengubah Kelompok Jenjang."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/482ad3eb-e34a-4d28-a7f8-d165c4aa80c2.png)"
+    ],
+    "Goal / Expected Result": [
+     "Halaman Tambah Kompetensi: dropdown Kelompok Jenjang memiliki opsi baru \"Semua\". Data tersimpan dan tampil dengan benar.",
+     "Halaman Edit Kompetensi: untuk kompetensi yang **belum** termapping materi, Kelompok Jenjang dapat diubah, termasuk ke \"Semua\".",
+     "Halaman Edit Kompetensi: untuk kompetensi yang **sudah** termapping materi, Kelompok Jenjang tetap tidak dapat diubah (disabled/read-only). Validasi juga dilakukan di sisi server.",
+     "Nilai \"Semua\" tampil konsisten di daftar dan detail Kompetensi."
+    ],
+    "To Do": [
+     "Tambahkan opsi \"Semua\" pada pilihan Kelompok Jenjang di form Tambah Kompetensi.",
+     "Tambahkan opsi \"Semua\" pada form Edit Kompetensi.",
+     "Buat pengecekan status mapping materi pada kompetensi di halaman Edit. Jika belum termapping, field Kelompok Jenjang aktif. Jika sudah termapping, field dikunci.",
+     "Tambahkan validasi backend yang menolak perubahan Kelompok Jenjang pada kompetensi yang sudah termapping materi.",
+     "Sesuaikan penyimpanan data, tampilan daftar/detail, dan filter yang memakai Kelompok Jenjang agar mendukung nilai \"Semua\".",
+     "Lakukan pengujian: tambah dengan \"Semua\", edit kompetensi belum termapping, dan edit kompetensi sudah termapping."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0014A8": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "a26275f776fd",
+   "sections": {
+    "User Story": [
+     "Sebagai admin, saya ingin dapat menghapus data Kompetensi melalui kolom aksi pada menu Data Master Kompetensi, agar data kompetensi yang salah input atau tidak diperlukan dapat dibersihkan. Penghapusan hanya boleh dilakukan jika kompetensi tersebut belum dipakai di Program Kursus."
+    ],
+    "Role User": [
+     "Admin"
+    ],
+    "Link Halaman": [
+     "Menu Data Master → Kompetensi https://ppkb-pai.internal.impstudio.id/moderation/kompetensi/"
+    ],
+    "Current Condition": [
+     "Kolom aksi pada daftar Data Master Kompetensi belum memiliki fitur **Hapus**.",
+     "Belum ada validasi apakah kompetensi sudah dipakai di Program Kursus."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/f4d6dee6-04b2-4d29-9e35-85d4834cd395.png)"
+    ],
+    "Goal / Expected Result": [
+     "Kolom aksi pada daftar Kompetensi menampilkan tombol **Hapus**.",
+     "Saat Hapus diklik, muncul dialog konfirmasi sebelum data dihapus.",
+     "Jika kompetensi **belum dipakai** di Program Kursus, data berhasil dihapus dan muncul notifikasi sukses. Daftar diperbarui.",
+     "Jika kompetensi **sudah dipakai** di Program Kursus, penghapusan ditolak dan muncul pesan, misalnya \"Kompetensi tidak dapat dihapus karena sudah digunakan di Program Kursus\". Tombol Hapus boleh dinonaktifkan atau disembunyikan untuk kompetensi tersebut.",
+     "Validasi dilakukan di sisi backend, bukan hanya di UI."
+    ],
+    "To Do": [
+     "Tambahkan tombol Hapus pada kolom aksi daftar Data Master Kompetensi.",
+     "Buat dialog konfirmasi hapus.",
+     "Buat endpoint/proses hapus Kompetensi di backend.",
+     "Tambahkan validasi di backend: tolak hapus jika kompetensi sudah dipakai di Program Kursus.",
+     "Tampilkan pesan sukses dan pesan error yang jelas di UI.",
+     "Pastikan hak akses sesuai role.",
+     "Lakukan pengujian untuk kasus berikut: kompetensi belum dipakai (berhasil dihapus), kompetensi sudah dipakai (ditolak), dan pembatalan pada dialog konfirmasi."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "00136V": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "a89ac51ae580",
+   "sections": {
+    "Role User": [
+     "Fasilitator",
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai Fasilitator/Admin, saya ingin mengimpor kompetensi beserta materinya dari master Kompetensi ke Kelola Konten, supaya tidak perlu membuat konten dari awal.",
+     "Sebagai Fasilitator/Admin, saya ingin memfilter kompetensi berdasarkan Moda dan Kelompok Jenjang, supaya kompetensi yang tampil sesuai kebutuhan.",
+     "Sebagai Fasilitator/Admin, saya ingin melihat total materi, detail materi, dan total JP pada tiap kompetensi, supaya bisa menilai kompetensi sebelum memilih.",
+     "Sebagai Fasilitator/Admin, saya ingin melihat preview hasil pilihan dan mengubah urutan kompetensi dan materinya, supaya hasil import sesuai kebutuhan."
+    ],
+    "Goal / Expected Result": [
+     "Fasilitator dan Admin dapat membuka halaman Import Master Kompetensi dari Kelola Konten. Di halaman itu mereka memfilter kompetensi aktif berdasarkan Moda dan Kelompok Jenjang, memilih kompetensi dengan checkbox, melihat preview hasil pilihan, dan mengatur ulang urutan kompetensi dan materi sebelum import."
+    ],
+    "URL": [
+     "Halaman Kelola Konten: URL existing (button ditambahkan di sini)",
+     "Halaman Import Master Kompetensi: URL baru, mengikuti konvensi routing Kelola Konten (misalnya `/kelola-konten/import-master-kompetensi`)"
+    ],
+    "Fields": [
+     "**Moda** — pilihan: Luring / Daring",
+     "**Kelompok Jenjang** — pilihan dari master: Dasmen, PAUD, DIKSUS",
+     "**Kompetensi** — list kompetensi aktif dari master Kompetensi sesuai filter Moda dan Kelompok Jenjang. Setiap item berisi:",
+     "Checkbox pilih",
+     "Nama Kompetensi",
+     "Total Materi",
+     "Detail Materi (daftar materi dalam kompetensi)",
+     "Total JP kompetensi",
+     "**Preview** — daftar kompetensi terpilih beserta materinya, dengan urutan yang dapat diubah"
+    ],
+    "Flow": [
+     "Fasilitator/Admin membuka halaman Kelola Konten.",
+     "Fasilitator/Admin klik button **Import Master Kompetensi**.",
+     "Sistem menampilkan halaman Import Master Kompetensi.",
+     "User memilih Moda (Luring/Daring) dan Kelompok Jenjang (Dasmen/PAUD/DIKSUS).",
+     "Sistem menampilkan list kompetensi berstatus aktif dari master Kompetensi sesuai filter. Tiap item menampilkan nama, total materi, detail materi, dan total JP.",
+     "User mencentang kompetensi yang ingin diimpor.",
+     "Sistem menampilkan preview kompetensi terpilih beserta materinya.",
+     "User mengubah urutan kompetensi dan/atau urutan materi di preview (misalnya drag & drop).",
+     "User mengonfirmasi import, lalu sistem menyimpan kompetensi dan materi ke Kelola Konten sesuai urutan di preview."
+    ],
+    "Constraint": [
+     "Button hanya tampil dan dapat diakses oleh role Fasilitator dan Admin.",
+     "Hanya kompetensi berstatus aktif yang ditampilkan.",
+     "List kompetensi baru tampil setelah Moda dan Kelompok Jenjang dipilih. Jika tidak ada data, tampilkan empty state.",
+     "Perubahan urutan di preview hanya berlaku untuk hasil import dan tidak mengubah master Kompetensi.",
+     "Import tidak dapat dilakukan jika belum ada kompetensi yang dipilih.",
+     "Total JP kompetensi dihitung dari JP seluruh materinya, kecuali master sudah menyimpan nilainya (perlu dikonfirmasi).",
+     "Jika pilihan filter berubah, perilaku pilihan checkbox sebelumnya perlu ditentukan (dipertahankan atau direset).",
+     "Akses ke halaman dan proses import harus divalidasi di sisi server berdasarkan role."
+    ],
+    "To Do": [
+     "Tambahkan button Import Master Kompetensi di halaman Kelola Konten, dengan pembatasan role Fasilitator dan Admin.",
+     "Buat halaman Import Master Kompetensi dengan filter Moda dan Kelompok Jenjang.",
+     "Buat endpoint/query list kompetensi aktif dengan filter Moda dan Kelompok Jenjang, termasuk total materi, detail materi, dan total JP.",
+     "Buat UI list kompetensi dengan checkbox dan keterangan (total materi, detail materi, total JP).",
+     "Buat komponen preview kompetensi terpilih beserta materinya.",
+     "Implementasikan pengubahan urutan (drag & drop) kompetensi dan materi di preview.",
+     "Buat endpoint proses import yang menyimpan data sesuai urutan preview.",
+     "Tambahkan validasi, empty state, dan loading state.",
+     "Lakukan pengujian per role dan per kombinasi filter."
+    ],
+    "Acceptance Criteria": [
+     "Button Import Master Kompetensi muncul di Kelola Konten hanya untuk Fasilitator dan Admin.",
+     "Halaman Import memiliki field Moda (Luring/Daring) dan Kelompok Jenjang (Dasmen/PAUD/DIKSUS).",
+     "List kompetensi sesuai filter Moda dan Kelompok Jenjang, dan hanya berisi kompetensi aktif.",
+     "Setiap kompetensi menampilkan nama, total materi, detail materi, dan total JP.",
+     "Setiap kompetensi memiliki checkbox untuk dipilih.",
+     "Preview menampilkan kompetensi terpilih beserta materinya dan ikut berubah saat pilihan berubah.",
+     "Urutan kompetensi dan urutan materi di preview dapat diubah, dan hasil import mengikuti urutan tersebut.",
+     "Import tidak bisa dijalankan tanpa kompetensi terpilih, dan sistem menampilkan pesan yang sesuai.",
+     "Role selain Fasilitator dan Admin tidak dapat mengakses halaman atau proses import."
+    ],
+    "Tabel & Kolom Terkait": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/7e7dde3e-332a-4b7e-9f18-41e0c73ac12d.png)",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/e361e557-4f02-40ef-8772-7d084f20bd3a.png)"
+    ]
+   }
+  },
+  "0013WK": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "4ae3e4417867",
+   "sections": {
+    "User Story": [
+     "Admin maupun Fasilitator pada saat pembuatan konten dapat mengambil materi pembelajaran dari master kompetensi beserta JP pada masing masing Pelajaran."
+    ],
+    "Role User": [
+     "Admin",
+     "Fasilitator"
+    ],
+    "Link Halaman": [
+     "[Kelola Konten - Kursus ku - PPKB PAI](https://ppkb-pai.internal.impstudio.id/moderation/all-courses/c2e27658-7c4c-47ff-8721-e01ccc2985bd/sections/)"
+    ],
+    "Current Condition": [
+     "Saat ini jika konten di dalam kursus mengambil dari Import Master Kompetensi pelajaran tidak muncul di konten"
+    ],
+    "Evidence Current Condition": [
+     "Pilih Import Master Kompetensi jika inging membuat konten baru dari import tersebut",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/f6c199e6-77c1-4aef-a30f-a2bcb16eb6d7.png)",
+     "Muncul halaman Import kompetensi, kemudian pilih kompetenisi yang ingin di tampilkan di konten kemudian klik 'Import ke Kelola Konten'",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/42192db5-5034-47bb-a47b-7f60c778c64a.png)",
+     "Pada Kelola Konten yang muncul hanya Judul Bagian dan Materi. Pelajaran tidak muncul",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/168fa90e-3b31-4169-99c5-ae84c5ec082e.png)"
+    ],
+    "Goal / Expected Result": [
+     "Tampilkan pelajaran dibawah materi, karena di master kompetensi ada pelajaran nya di bawah materi",
+     "Jika Konten di ambil dari Import Master Kompetensi, Pelajaran otomatis tampil di pelajaran dengan tipe 'PDF'",
+     "Sesuaikan urutan peletakan ketika data dari master kompetensi otomatis muncul di konten dengan urutan sbb :",
+     "Judul Bagian -> Kompetensi Pedogogik",
+     "Materi -> contoh nya Perencanaan pembelajaran, Pelaksanaan Pemebelajaran dan Asesmen Pembelajaran",
+     "Pelajaran -> contohnya Analisa Karakteristik Murid, Kerangka Pembelajaran AUD, Penyusunan Perencanaan Pembelajaran AUD -. default type PDF"
+    ],
+    "To Do": [
+     "Pastikan setelah import Mater Kompetensi judul bagian bisa di edit",
+     "Materi bisa di edit dan juga pelajaran"
+    ]
+   }
+  },
+  "001466": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "92ea1beddbc7",
+   "sections": {
+    "User Story": [
+     "Sebagai **Admin**, saya ingin memilih **Kompetensi**, **Materi**, dan **Sub Materi** secara berjenjang pada halaman tambah maupun edit soal di menu Kelola Soal, sehingga setiap soal terklasifikasi dengan benar sesuai jenjang, kompetensi, materi, dan sub materinya."
+    ],
+    "Role User": [
+     "Admin"
+    ],
+    "Link Halaman": [
+     "Menu Paket Soal → Kelola Soal → Tambah Soal",
+     "Menu Paket Soal → Kelola Soal → Edit Soal"
+    ],
+    "Current Condition": [
+     "Pada halaman tambah dan edit soal, Admin hanya dapat memilih Kompetensi.",
+     "Belum ada field Materi dan Sub Materi yang terhubung dengan Kompetensi yang dipilih.",
+     "Belum ada pemetaan otomatis antara jenjang pada Paket Soal dan kelompok jenjang pada Master Kompetensi untuk data Materi dan Sub Materi."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/3396cfb8-dc10-44cd-aa26-553ea2987a5b.png)"
+    ],
+    "Goal / Expected Result": [
+     "Halaman tambah dan edit soal memiliki dropdown **Materi** dan **Sub Materi** setelah dropdown Kompetensi.",
+     "Data Kompetensi diambil dari Data Kompetensi.",
+     "Dropdown Materi hanya menampilkan materi yang berkaitan dengan Kompetensi yang dipilih.",
+     "Dropdown Sub Materi hanya menampilkan sub materi yang berkaitan dengan Kompetensi dan Materi yang dipilih.",
+     "Mengubah Kompetensi mereset pilihan Materi dan Sub Materi. Mengubah Materi mereset pilihan Sub Materi.",
+     "Kompetensi, Materi, dan Sub Materi dipetakan berdasarkan jenjang pada Paket Soal yang sesuai dengan kelompok jenjang pada Kompetensi.",
+     "Data Materi dan Sub Materi tidak duplikat di dropdown, walaupun tersedia dalam dua jenis, yaitu luring dan daring (data yang sama ditampilkan satu kali).",
+     "Pada halaman edit, nilai Kompetensi, Materi, dan Sub Materi yang sudah tersimpan terisi otomatis dan tetap konsisten.",
+     "Nilai Materi dan Sub Materi tersimpan dan tervalidasi (sub materi harus milik materi dan kompetensi yang dipilih).",
+     "Materi dan Sub Materi opsional dan tidak wajib di isi."
+    ],
+    "To Do": [
+     "Analisis struktur data Master Kompetensi, Materi, Sub Materi, kelompok jenjang, dan jenis (luring/daring).",
+     "Buat endpoint atau query data Kompetensi, Materi, dan Sub Materi yang difilter berdasarkan jenjang Paket Soal dan pilihan sebelumnya (berjenjang).",
+     "Terapkan deduplikasi Materi dan Sub Materi lintas jenis luring/daring (distinct berdasarkan identitas data).",
+     "Tambahkan dropdown Materi dan Sub Materi pada form tambah soal, dengan perilaku dependent dropdown dan reset.",
+     "Tambahkan hal yang sama pada form edit soal, termasuk prefill data tersimpan.",
+     "Tambahkan validasi di sisi server untuk konsistensi relasi jenjang, kompetensi, materi, dan sub materi.",
+     "Lakukan pengujian: tambah, edit, ganti jenjang/kompetensi/materi, data duplikat luring/daring, dan data soal lama yang belum memiliki materi."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "00134L": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "a768e22169c6",
+   "sections": {
+    "User Story": [
+     "Sebagai pengelola bank soal, saya ingin memilih Kompetensi, Materi, dan Sub Materi secara berjenjang saat menambah pertanyaan, dan hanya melihat Kompetensi yang sesuai dengan kelompok jenjang Program Kursus. Dengan begitu pertanyaan terklasifikasi dengan benar dan saya tidak salah memilih kompetensi."
+    ],
+    "Role User": [
+     "Admin / pengelola soal (user yang memiliki akses menambah pertanyaan)."
+    ],
+    "Link Halaman": [
+     "Halaman Tambah Pertanyaan (URL lengkap perlu dilengkapi oleh tim)."
+    ],
+    "Current Condition": [
+     "Halaman Tambah Pertanyaan hanya memiliki field Kompetensi, tanpa field Materi dan Sub Materi.",
+     "Daftar pilihan Kompetensi belum difilter berdasarkan kelompok jenjang yang diatur di Program Kursus, sehingga kompetensi dari jenjang lain ikut tampil."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/59952a2e-5250-407c-9521-0f440d643dbb.png)"
+    ],
+    "Goal / Expected Result": [
+     "Filter Kompetensi hanya menampilkan kompetensi yang sesuai dengan kelompok jenjang yang diatur di Program Kursus.",
+     "Ada field **Materi** yang opsinya hanya materi milik Kompetensi yang dipilih, sifatnya opsional.",
+     "Ada field **Sub Materi** yang opsinya hanya sub materi milik Materi yang dipilih, sifatnya opsional.",
+     "Field Materi nonaktif sebelum Kompetensi dipilih, dan field Sub Materi nonaktif sebelum Materi dipilih.",
+     "Jika Kompetensi diubah, nilai Materi dan Sub Materi direset. Jika Materi diubah, nilai Sub Materi direset.",
+     "Nilai Materi dan Sub Materi tersimpan bersama pertanyaan."
+    ],
+    "To Do": [
+     "Tambahkan penyimpanan relasi Materi dan Sub Materi pada pertanyaan (migrasi/model bila belum ada).",
+     "Ubah query daftar Kompetensi agar difilter berdasarkan kelompok jenjang dari Program Kursus.",
+     "Buat endpoint/query Materi berdasarkan Kompetensi dan Sub Materi berdasarkan Materi.",
+     "Tambahkan field Materi dan Sub Materi di form Tambah Pertanyaan dengan dropdown berjenjang (dependent dropdown).",
+     "Tambahkan validasi: Materi harus milik Kompetensi terpilih dan Sub Materi harus milik Materi terpilih.",
+     "Simpan nilai Materi dan Sub Materi saat pertanyaan dibuat.",
+     "Uji kasus: ganti kompetensi/materi, kelompok jenjang tanpa kompetensi, dan data kosong."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0013RT": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "ea9e76e55a83",
+   "sections": {
+    "Role User": [
+     "Fasilitator course (pemilik course). Admin/moderator memakai view yang sama lewat namespace `moderation`."
+    ],
+    "Current Condition": [
+     "Pada course dengan `kelompok_jenjang = \"SEMUA\"`, `selectable_packages()` memfilter paket secara literal `jenjangs__group=SEMUA`, sehingga tidak ada",
+     "paket master yang muncul di dropdown (kosong)",
+     "`covers_kelompok(\"SEMUA\")` menolak semua paket bertingkat jenjang, sehingga paket tidak bisa dipasang ke kuis course \"Semua\"",
+     "`label_tree(\"SEMUA\")` hanya mengambil kompetensi ber-`kelompok = \"SEMUA\"`; pada data master yang memakai kelompok per jenjang (PAUD/DASMEN/DIKSUS)",
+     "dropdown Kompetensi/Materi kosong",
+     "`_pick_kompetensi()` hanya memfilter `kelompok` harfiah, sehingga kompetensi kelompok lain tidak bisa dipakai di course \"Semua\" walau tampilannya",
+     "sudah memuatkan",
+     "Tidak ada jenis kuis AKG pada `Quiz.Kind`, dan pemilihan paket tidak考虑了 jenis kuis — paket AKG/Pre test/Post test bisa dipakai di kuis biasa",
+     "Label \"Skor Minimum Lulus\" & \"Jenis Kuis\" menempel pada blok total bobot nilai; tombol Simpan/Batal menempel pada div \"Tambah Pertanyaan\" (halaman",
+     "sub pelajaran)"
+    ],
+    "Expected Result": [
+     "Course kelompok \"Semua\" diperlakukan sebagai cakupan semua kelompok jenjang aktif: paket yang dipakai harus punya jenjang di setiap kelompok aktif",
+     "(`_covering_all_groups()` / `covers_all_jenjang()`)",
+     "Dropdown label kompetensi untuk course \"Semua\" offering seluruh kompetensi aktif, dan kompetensi kelompok mana pun boleh dipilih untuk course \"Semua\"",
+     "Jenis kuis dan jenis paket soal dicocokkan 1:1; ketidakcocokan ditolak saat memilih paket baru",
+     "Spasi antar-elemen pengaturan kuis dan halaman sub pelajaran diperbaiki"
+    ],
+    "Link Halaman": [
+     "/fasilitator/courses/<course_id>/lesson/<lesson_id>/sub/edit/ (halaman sub pelajaran + builder kuis, panel Paket Soal & form tambah soal)",
+     "/fasilitator/courses/<course_id>/hx/quiz-paket/<quiz_id>/ (POST: pilih paket master untuk kuis ini)",
+     "/fasilitator/courses/<course_id>/hx/lesson/<lesson_id>/hx/quiz-init/ (inisialisasi builder kuis)",
+     "/fasilitator/courses/<course_id>/hx/question/create/<quiz_id>/ (POST: simpan soal + label kompetensi)",
+     "/fasilitator/courses/<course_id>/hx/question/<question_id>/edit/ (POST: ubah soal + label kompetensi)",
+     "/moderation/all-courses/<course_id>/hx/quiz-paket/<quiz_id>/ (padanan untuk admin/moderator)"
+    ],
+    "Step to Reproduce": [
+     "Login sebagai fasilitator pemilik course dengan kelompok jenjang \"Semua\"",
+     "Buka halaman sub pelajaran yang berisi kuis: /fasilitator/courses/<course_id>/lesson/<lesson_id>/sub/edit/",
+     "Buka panel \"Tambah Pertanyaan\" → panel Paket Soal",
+     "Lihat dropdown paket: tidak ada pilihan yang bisa dipakai (kosong), padahal ada paket master published",
+     "Buka form tambah soal → dropdown Kompetensi/Materi: kosong (tidak ada kompetensi kelompok \"SEMUA\" di data master)",
+     "Buka pengaturan kuis (Skor Minimum Lulus / Jenis Kuis): label menempel pada blok total bobot nilai",
+     "Ganti jenis kuis ke \"Pre test\" dan lihat panel paket: paket non Pre-test masih bisa dipilih"
+    ],
+    "Evidence": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/f6ed7447-fa8c-46b8-83f7-30ae8f06a98b.png)![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/c319df2d-0b57-4e59-9116-3b54f243d4cd.png)"
+    ],
+    "Environment": [
+     "Staging"
+    ]
+   }
+  },
+  "00132C": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "78738bc789dd",
+   "sections": {
+    "User Story": [
+     "Sebagai pengelola kursus, saya ingin melihat Jumlah Soal dan Total Bobot Nilai yang terisi otomatis serta memilih Kompetensi dari master data pada Pengaturan Quiz, agar konfigurasi quiz akurat dan tidak perlu dihitung manual."
+    ],
+    "Role User": [
+     "Fasilitator / Instruktur / admin yang mengatur konten Quiz pada kursus"
+    ],
+    "Link Halaman": [
+     "Menu Semua Kursus → pilih Kursus → Konten → Pengaturan Quiz"
+    ],
+    "Current Condition": [
+     "Pengaturan Quiz belum menampilkan Jumlah Soal.",
+     "Pengaturan Quiz belum menampilkan Total Bobot Nilai dari seluruh pertanyaan.",
+     "Field Kompetensi belum mengambil data dari master data kompetensi."
+    ],
+    "Evidence Current Condition": [],
+    "Goal / Expected Result": [
+     "Terdapat field **Jumlah Soal** yang otomatis menghitung jumlah soal pada Quiz dan bersifat *readonly*.",
+     "Terdapat field **Total Bobot Nilai** yang otomatis terisi dari penjumlahan bobot nilai seluruh soal pada Quiz dan bersifat *readonly*.",
+     "Nilai kedua field ikut berubah saat soal ditambah, dihapus, atau bobot nilainya diubah.",
+     "Field **Kompetensi** mengambil opsi dari master data kompetensi (field kompetensi)."
+    ],
+    "To Do": [
+     "Tambahkan field Jumlah Soal (readonly) pada form Pengaturan Quiz, dihitung dari jumlah soal Quiz.",
+     "Tambahkan field Total Bobot Nilai (readonly) pada form Pengaturan Quiz, dihitung dari jumlah bobot nilai semua soal.",
+     "Pastikan perhitungan diperbarui otomatis saat soal berubah dan ditangani nilai 0 jika belum ada soal.",
+     "Ubah sumber opsi field Kompetensi menjadi master data kompetensi (field kompetensi).",
+     "Pastikan nilai readonly tidak dapat dimanipulasi dari sisi client (hitung ulang di backend saat simpan).",
+     "Lakukan pengujian pada Pengaturan Quiz."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-036",
+ "id": {}
+}
