@@ -1,0 +1,165 @@
+{
+ "format": 1,
+ "test": "0023",
+ "tanggal": "2026-12-29",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "0014XB",
+ "tiket": {
+  "0014XB": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "516d4ef92d33",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai admin, saya ingin menandai kategori kursus sebagai \"Asesmen\" atau \"AKG ToT\" agar jenis program bisa dibedakan tanpa mengandalkan nama kategori."
+    ],
+    "Goal / Expected Result": [
+     "Form tambah/edit kategori punya dropdown \"Jenis\" (— Kategori biasa — / Asesmen / AKG ToT).",
+     "Daftar kategori menampilkan kolom Jenis.",
+     "Dropdown Kategori di form kursus admin menampilkan \"Nama (Asesmen)\" atau \"Nama (AKG ToT)\", tanpa akhiran bila jenis kosong.",
+     "Kategori lama tetap valid (jenis kosong)."
+    ],
+    "URL": [
+     "/moderation/categories/ (list)",
+     "/moderation/categories/create/ (create)",
+     "/moderation/categories/<id>/edit/ (edit)",
+     "/moderation/all-courses/create/ (form kursus admin)"
+    ],
+    "Fields": [
+     "**jenis** — CharField(20), pilihan asesmen | akg_tot, optional, default kosong"
+    ],
+    "Flow": [
+     "Admin membuka form kategori, memilih Jenis (opsional), lalu menyimpan.",
+     "Nilai di luar pilihan ditolak dengan pesan \"Jenis kategori tidak valid.\"",
+     "Admin membuka form Tambah/Edit Kursus: opsi Kategori menampilkan jenisnya sebagai akhiran."
+    ],
+    "Constraint": [
+     "Hanya admin yang bisa mengelola kategori (sudah ada).",
+     "Kategori anak tidak mewarisi jenis induknya.",
+     "Form kursus fasilitator belum diubah (di luar lingkup tiket ini).",
+     "Dikirimnya jenis ke SIAGA dikerjakan di tiket terpisah."
+    ],
+    "To Do": [
+     "Tambah Category.Jenis + field jenis + migration.",
+     "Tambah jenis di input, validasi, simpan, dan nilai awal edit (services/categories.py).",
+     "Dropdown Jenis di category_form.html, kolom Jenis di categories.html dan partials/category_row.html.",
+     "Akhiran jenis di opsi Kategori course_form.html (admin).",
+     "Test: create, edit, validasi, daftar, dan label dropdown."
+    ],
+    "Acceptance Criteria": [
+     "Dropdown Jenis tampil di form tambah dan edit kategori",
+     "Jenis tersimpan, bisa diganti, dan bisa dikosongkan",
+     "Nilai jenis tidak valid ditolak dengan pesan \"Jenis kategori tidak valid.\"",
+     "Kolom Jenis tampil di daftar kategori",
+     "Opsi Kategori di form kursus admin menampilkan akhiran jenis hanya bila terisi",
+     "Kategori lama tidak berubah perilakunya"
+    ]
+   }
+  },
+  "0012TD": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "6cc0df0d8354",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai admin, saya ingin kategori kursus \"Kompetensi Pedagogik\", \"Kompetensi Profesional\", dan \"BTQ\" tersedia otomatis setelah migrate, sehingga database baru (produksi) tidak bergantung pada seed_data dan tetap dapat saya kelola lewat menu kategori yang ada."
+    ],
+    "Goal / Expected Result": [
+     "Item Excel No 23: \"Master jenis Pedagogik, Profesional, dan BTQ\". Kategori kursus sudah dapat dikelola admin, tetapi Pedagogik dan Profesional hanya ada di data contoh (seed_data). Database baru (produksi) tidak memilikinya, dan seed_data --flush menghapus semua kategori. Setelah perubahan ini, ketiga kategori tersedia lewat migration."
+    ],
+    "URL": [
+     "Menu kategori yang sudah ada (tidak ada URL baru)."
+    ],
+    "Fields": [
+     "Category.name: \"Kompetensi Pedagogik\", \"Kompetensi Profesional\", \"BTQ\"",
+     "Category.slug",
+     "Ikon: sama dengan data contoh seed_data"
+    ],
+    "Flow": [
+     "Migration dijalankan (migrate) pada database baru.",
+     "Migration membuat tiga kategori bila nama atau slug belum ada.",
+     "Admin dapat mengubah atau menambah kategori lewat menu kategori yang ada."
+    ],
+    "Constraint": [
+     "Migration idempoten: dijalankan ulang tidak menggandakan data, dilewati bila nama atau slug sudah ada, dan tidak menimpa kategori yang sudah diedit admin.",
+     "Risiko untuk Paket 9: Category.name unik global, sehingga model \"Program tahunan = kategori induk\" akan bentrok."
+    ],
+    "To Do": [
+     "Buat file courses/migrations/0004_seed_master_categories.py.",
+     "Tambahkan BTQ ke catalog.json.",
+     "Pastikan seed_data tidak menggandakan ketiga kategori (nama dan ikon sama dengan data contoh).",
+     "Tambahkan setUp pembersih pada enam test lama yang mengandaikan tabel kategori kosong."
+    ],
+    "Acceptance Criteria": [
+     "Setelah migrate, kategori \"Kompetensi Pedagogik\", \"Kompetensi Profesional\", dan \"BTQ\" tersedia tanpa menjalankan seed_data.",
+     "Migration idempoten: dijalankan ulang tidak menggandakan, dilewati bila nama atau slug sudah ada, dan tidak menimpa kategori yang sudah diedit admin.",
+     "Admin tetap dapat mengubah atau menambah kategori lewat menu kategori yang ada.",
+     "seed_data tidak menggandakan ketiga kategori itu (nama dan ikon sama dengan data contoh)."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0014XC": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "696f9be774cb",
+   "sections": {
+    "Role User": [
+     "Admin (pemicu perubahan jenis kategori); konsumen data: SIAGA (server-to-server)"
+    ],
+    "User Stories": [
+     "Sebagai admin, saya ingin jenis kategori kursus terkirim ke SIAGA agar SIAGA bisa membedakan program AKG ToT dan asesmen diri."
+    ],
+    "Goal / Expected Result": [
+     "POST /api/v2/sync/program-ppkb membawa jenis_program: \"asesmen\", \"akg_tot\", atau null.",
+     "null untuk kursus tanpa kategori, kategori tanpa jenis, atau kursus lama (SIAGA menganggapnya tidak ditentukan).",
+     "Mengubah jenis sebuah kategori mengirim ulang kursus kategori itu secara otomatis."
+    ],
+    "URL": [
+     "POST /api/v2/sync/program-ppkb (LMS ke SIAGA)",
+     "/moderation/log-siaga/ (log pengiriman, trigger baru \"kategori\")"
+    ],
+    "Fields": [
+     "**jenis_program** — string atau null, nilai asesmen | akg_tot, diambil dari Category.jenis kategori yang dipilih langsung di kursus"
+    ],
+    "Flow": [
+     "Kursus dikirim (toggle Aktif, simpan edit, kirim manual): payload memuat jenis_program dari kategori kursus.",
+     "Admin mengubah jenis kategori: semua kursus kategori itu yang tampil atau pernah terkirim diantre ulang (trigger log \"kategori\").",
+     "SIAGA menerima dan memvalidasi (nilai lain ditolak 422), lalu menyimpan."
+    ],
+    "Constraint": [
+     "Field bersifat additive; payload peserta tidak berubah.",
+     "Tidak ada kirim ulang bila saklar sync nonaktif, jenis tidak berubah (termasuk hanya ganti nama), kursus draf yang belum pernah terkirim, atau kiriman masih pending.",
+     "Kategori anak tidak mewarisi jenis induknya.",
+     "Bergantung pada tiket 0014XB (field Category.jenis)."
+    ],
+    "To Do": [
+     "Tambah helper _jenis_program(course) di build_program_payload (siaga_sync.py) dan select_related course__category pada pengiriman.",
+     "Tambah trigger log baru \"kategori\" di SiagaProgramSyncLog + migration.",
+     "Buat services/siaga_category.py::queue_category_resend dan panggil dari update_category saat jenis berubah.",
+     "Jadikan should_resend (siaga_series.py) publik agar dipakai bersama.",
+     "Test payload dan kirim ulang; dokumentasi modul courses, CLAUDE.md, devlog, dan draf kontrak v7."
+    ],
+    "Acceptance Criteria": [
+     "Payload program memuat jenis_program sesuai kategori kursus",
+     "jenis_program bernilai null untuk kursus tanpa kategori atau kategori tanpa jenis",
+     "Mengubah jenis kategori membuat satu log \"kategori\" per kursus yang tampil atau pernah terkirim",
+     "Tidak ada log baru bila jenis tidak berubah, hanya ganti nama, kursus draf belum terkirim, kiriman masih pending, atau sync nonaktif",
+     "Program terkirim ke SIAGA dev dengan HTTP 200 dan jenis_program terisi"
+    ]
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-039",
+ "id": {}
+}
