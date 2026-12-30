@@ -396,3 +396,97 @@ export async function runTC89E(args: Args) {
     await noServerError(page);
   }
 }
+
+// ───────────────────────────── 0016FA: filter applied on selection, no Cari button ─────────────────────────────
+
+export async function runTC91P(args: Args) {
+  const { page } = args;
+  const k = new KelulusanInstrukturPage(page);
+  await k.openAndWait();
+  const kv = await kursusValue(k, KURSUS_A);
+  const param = (name: string) => new URL(page.url()).searchParams.get(name);
+
+  await k.choose(k.jenjang, "SD");
+  expect(param("jenjang")).toBe("SD");
+  for (const r of await k.readRows()) expect(r.jenjang).toBe("SD");
+  await k.choose(k.kursus, kv);
+  expect(param("kursus")).toBe(kv);
+  await expect(k.jenjang).toHaveValue("SD");
+  const rows = await k.readRows();
+  expect(rows.length).toBeGreaterThan(0);
+  for (const r of rows) expect([r.jenjang, r.kursusLine]).toEqual(["SD", `Kursus LMS: ${KURSUS_A}`]);
+  await k.openAndWait();
+  await k.choose(k.perPage, "25");
+  expect(param("per_page")).toBe("25");
+  await expect(k.perPage).toHaveValue("25");
+  expect(await k.rows.count()).toBe(25);
+  expect((await k.readSummary())?.raw).toContain("Menampilkan 1–25 dari");
+  await shot(page, "TC91", "filter-otomatis-instruktur");
+}
+
+export async function runTC93P(args: Args) {
+  const { page } = args;
+  const k = new KelulusanInstrukturPage(page);
+  await k.openAndWait();
+  const initial = { perPage: await k.perPage.inputValue(), total: (await k.readSummary())?.total ?? 0 };
+
+  await expect(k.submit).toHaveCount(0);
+  await expect(k.filterForm.getByRole("button", { name: "Cari" })).toHaveCount(0);
+  await expect(k.reset).toBeVisible();
+  await k.filter({ q: `${SEED_TAG} Seed`, jenjang: "SD", kursus: "none", perPage: "50" });
+  await shot(page, "TC93", "sebelum-reset-instruktur");
+
+  await k.submitVia(() => k.reset.click());
+  await expect(page).toHaveURL(/\/instruktur\/kelulusan\/$/);
+  await expect(k.search).toHaveValue("");
+  await expect(k.jenjang).toHaveValue("");
+  await expect(k.kursus).toHaveValue("");
+  await expect(k.perPage).toHaveValue(initial.perPage);
+  const sum = await k.readSummary();
+  expect([sum?.from, sum?.total]).toEqual([1, initial.total]);
+  await shot(page, "TC93", "sesudah-reset-instruktur");
+}
+
+/** Run the same check on the admin page (the given page) and on the Instruktur Nasional page. */
+async function onBothPages(page: Page, check: (k: KelulusanPage | KelulusanInstrukturPage, p: Page) => Promise<void>): Promise<void> {
+  await check(new KelulusanPage(page), page);
+  await withContext(page, authStatePath("instruktur_i1"), async (context) => {
+    const p = await context.newPage();
+    await check(new KelulusanInstrukturPage(p), p);
+  });
+}
+
+export async function runTC94N(args: Args) {
+  await onBothPages(args.page, async (k, p) => {
+    await k.openAndWait();
+    await p.waitForLoadState("load");
+    const before = { url: p.url(), ids: (await k.readRows()).map((r) => r.id), summary: (await k.readSummary())?.raw };
+    let loads = 0;
+    p.on("load", () => loads++);
+    await k.search.pressSequentially("seed 02");
+    await p.waitForTimeout(3000); // asserting that nothing happens: there is no signal to wait for
+    expect(loads, "halaman tidak boleh dimuat ulang").toBe(0);
+    expect(p.url()).toBe(before.url);
+    expect((await k.readRows()).map((r) => r.id)).toEqual(before.ids);
+    expect((await k.readSummary())?.raw).toBe(before.summary);
+  });
+}
+
+export async function runTC95E(args: Args) {
+  await onBothPages(args.page, async (k, p) => {
+    await k.openAndWait();
+    await p.waitForLoadState("load");
+    const kw = "Seed 0";
+    await k.search.fill(kw);
+    await k.choose(k.jenjang, "SD");
+    const params = new URL(p.url()).searchParams;
+    expect([params.get("q"), params.get("jenjang")]).toEqual([kw, "SD"]);
+    await expect(k.search).toHaveValue(kw);
+    const rows = await k.readRows();
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) {
+      expect(r.nama + r.noAkun).toContain(kw);
+      expect(r.jenjang).toBe("SD");
+    }
+  });
+}

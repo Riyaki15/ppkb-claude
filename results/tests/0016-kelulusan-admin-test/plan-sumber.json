@@ -1,7 +1,7 @@
 {
  "format": 1,
  "test": "0016",
- "tanggal": "2026-12-22",
+ "tanggal": "2026-12-29",
  "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
  "tiket_utama": "0016BM",
  "tiket": {
@@ -222,9 +222,43 @@
      "Akses langsung ke URL menu Kelulusan oleh role tanpa izin ditolak"
     ]
    }
+  },
+  "0016FA": {
+   "asal": "salinan",
+   "disalin": "2026-12-29",
+   "sumber": "web",
+   "hash": "5162395ea393",
+   "sections": {
+    "User Story": [
+     "Sebagai admin, saya ingin filter daftar Kelulusan langsung diterapkan saat dipilih agar tidak perlu mengklik tombol Cari."
+    ],
+    "Role User": [
+     "Admin. Instruktur Nasional ikut terdampak karena halamannya memakai tampilan yang sama."
+    ],
+    "Link Halaman": [
+     "/moderation/kelulusan/",
+     "/instruktur/kelulusan/"
+    ],
+    "Current Condition": [
+     "Filter Jenjang, Pelatihan, Status sinkron, dan Baris per halaman baru diterapkan setelah tombol Cari diklik."
+    ],
+    "Evidence Current Condition": [
+     "Belum ada tangkapan layar. Kondisi lama terlihat di halaman Kelulusan sebelum perubahan ini di-deploy."
+    ],
+    "Goal / Expected Result": [
+     "Memilih nilai di dropdown filter langsung menampilkan hasilnya.",
+     "Tombol Cari tidak ada lagi, tombol Reset tetap ada.",
+     "Pencarian nama atau no. akun dijalankan dengan menekan Enter."
+    ],
+    "To Do": [
+     "Tambahkan pengiriman form otomatis pada dropdown filter di halaman Kelulusan.",
+     "Hapus tombol Cari.",
+     "Tambahkan test untuk halaman admin dan instruktur."
+    ]
+   }
   }
  },
  "tiket_tanpa_salinan": [],
- "keputusan_terakhir": "KEP-030",
+ "keputusan_terakhir": "KEP-036",
  "id": {}
 }

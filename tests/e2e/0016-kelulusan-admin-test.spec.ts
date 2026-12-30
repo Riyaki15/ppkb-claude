@@ -19,6 +19,10 @@ import {
   runTC87N,
   runTC88E,
   runTC89E,
+  runTC91P,
+  runTC93P,
+  runTC94N,
+  runTC95E,
 } from "../support/flows/kelulusan-instruktur.flows";
 import {
   createCtx,
@@ -92,6 +96,8 @@ import {
   runTC69N,
   runTC70N,
   runTC71E,
+  runTC90P,
+  runTC92P,
 } from "../support/flows/kelulusan.flows";
 
 // CLEANUP SKIPPED: aplikasi tidak punya fitur hapus data kelulusan di UI. Data seed (QA0016 Seed ..., 54 baris) dibuat sekali lewat
@@ -194,6 +200,23 @@ test.describe("0016 Kelulusan — daftar, impor, dan sinkronisasi ke SIAGA", () 
     });
     test("TC32-E Pindah halaman mempertahankan pencarian dan filter", { tag: "@p2" }, async ({ page }) => {
       await runTC32E({ page, ctx: specCtx });
+    });
+  });
+
+  // Ticket 0016FA: dropdown filters submit themselves and the Cari button is gone.
+  test.describe("Filter otomatis — Admin (0016FA)", () => {
+    test.use({ storageState: authStatePath("admin") });
+    test("TC90-P Tiap dropdown filter langsung menerapkan hasil di halaman Admin", { tag: "@p1" }, async ({ page }) => {
+      await runTC90P({ page, ctx: specCtx });
+    });
+    test("TC92-P Tombol Cari tidak ada dan Reset mengosongkan filter di halaman Admin", { tag: "@p2" }, async ({ page }) => {
+      await runTC92P({ page, ctx: specCtx });
+    });
+    test("TC94-N Mengetik di kolom Cari tanpa Enter tidak menjalankan pencarian", { tag: "@p2" }, async ({ page }) => {
+      await runTC94N({ page, ctx: specCtx });
+    });
+    test("TC95-E Kata kunci yang belum di-Enter ikut terkirim saat dropdown dipilih", { tag: "@p3" }, async ({ page }) => {
+      await runTC95E({ page, ctx: specCtx });
     });
   });
 
@@ -390,6 +413,12 @@ test.describe("0016 Kelulusan — daftar, impor, dan sinkronisasi ke SIAGA", () 
     });
     test("TC89-E Parameter page, per_page, dan kursus tidak valid", { tag: "@p3" }, async ({ page }) => {
       await runTC89E({ page, ctx: specCtx });
+    });
+    test("TC91-P Tiap dropdown filter langsung menerapkan hasil di halaman Instruktur", { tag: "@p1" }, async ({ page }) => {
+      await runTC91P({ page, ctx: specCtx });
+    });
+    test("TC93-P Tombol Cari tidak ada dan Reset mengosongkan filter di halaman Instruktur", { tag: "@p2" }, async ({ page }) => {
+      await runTC93P({ page, ctx: specCtx });
     });
   });
 

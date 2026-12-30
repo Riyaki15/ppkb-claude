@@ -1168,3 +1168,71 @@ export async function runTC71E(args: { page: Page; ctx?: SuiteContext }) {
   expect((await log.readRows()).length).toBe(before);
   expect(posts).toEqual([]);
 }
+
+// ───────────────────────────── 0016FA: filter applied on selection, no Cari button (admin) ─────────────────────────────
+
+export async function runTC90P(args: { page: Page; ctx?: SuiteContext }) {
+  const { page } = args;
+  const k = new KelulusanPage(page);
+  await k.openAndWait();
+  const kv = await kursusValue(page, KURSUS_A);
+  const param = (name: string) => new URL(page.url()).searchParams.get(name);
+
+  await test.step("Jenjang diterapkan saat dipilih", async () => {
+    await k.choose(k.jenjang, "SD");
+    expect(param("jenjang")).toBe("SD");
+    const rows = await k.readRows();
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) expect(r.jenjang).toBe("SD");
+  });
+  await test.step("Pelatihan diterapkan saat dipilih", async () => {
+    await k.choose(k.kursus, kv);
+    expect(param("kursus")).toBe(kv);
+    await expect(k.jenjang).toHaveValue("SD");
+    const rows = await k.readRows();
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) expect([r.jenjang, r.kursusLine]).toEqual(["SD", `Kursus LMS: ${KURSUS_A}`]);
+  });
+  await test.step("Status sinkron diterapkan saat dipilih", async () => {
+    await k.choose(k.status, "berhasil");
+    expect(param("status")).toBe("berhasil");
+    await expect(k.jenjang).toHaveValue("SD");
+    await expect(k.kursus).toHaveValue(kv);
+    const rows = await k.readRows();
+    if (!rows.length) await expect(k.empty).toBeVisible();
+    for (const r of rows) expect(r.syncText).toMatch(/Berhasil/);
+  });
+  await test.step("Baris per halaman diterapkan saat dipilih", async () => {
+    await k.openAndWait();
+    await k.choose(k.perPage, "25");
+    expect(param("per_page")).toBe("25");
+    await expect(k.perPage).toHaveValue("25");
+    expect(await k.rows.count()).toBe(25);
+    expect((await k.readSummary())?.raw).toContain("Menampilkan 1–25 dari");
+    await shot(page, "TC90", "filter-otomatis-admin");
+  });
+}
+
+export async function runTC92P(args: { page: Page; ctx?: SuiteContext }) {
+  const { page } = args;
+  const k = new KelulusanPage(page);
+  await k.openAndWait();
+  const initial = { perPage: await k.perPage.inputValue(), total: (await k.readSummary())?.total ?? 0 };
+
+  await expect(k.submit).toHaveCount(0);
+  await expect(page.getByTestId("kelulusan-filter-form").getByRole("button", { name: "Cari" })).toHaveCount(0);
+  await expect(k.reset).toBeVisible();
+  await k.filter({ q: `${SEED_TAG} Seed`, jenjang: "SD", kursus: "none", status: "berhasil", perPage: "50" });
+  await shot(page, "TC92", "sebelum-reset-admin");
+
+  await k.submitVia(() => k.reset.click());
+  await expect(page).toHaveURL(/\/moderation\/kelulusan\/$/);
+  await expect(k.search).toHaveValue("");
+  await expect(k.jenjang).toHaveValue("");
+  await expect(k.kursus).toHaveValue("");
+  await expect(k.status).toHaveValue("");
+  await expect(k.perPage).toHaveValue(initial.perPage);
+  const sum = await k.readSummary();
+  expect([sum?.from, sum?.total]).toEqual([1, initial.total]);
+  await shot(page, "TC92", "sesudah-reset-admin");
+}

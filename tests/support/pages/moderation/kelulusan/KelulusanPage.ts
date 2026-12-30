@@ -69,15 +69,29 @@ export class KelulusanPage {
     await this.heading.waitFor();
   }
 
-  /** Fill the filter form and submit (any argument left undefined keeps the current value). */
-  async filter(opts: { q?: string; jenjang?: string; kursus?: string; status?: string; perPage?: string }): Promise<void> {
-    if (opts.q !== undefined) await this.search.fill(opts.q);
-    if (opts.jenjang !== undefined) await this.jenjang.selectOption(opts.jenjang);
-    if (opts.kursus !== undefined) await this.kursus.selectOption(opts.kursus);
-    if (opts.status !== undefined) await this.status.selectOption(opts.status);
-    if (opts.perPage !== undefined) await this.perPage.selectOption(opts.perPage);
-    await Promise.all([this.page.waitForURL(/kelulusan\//), this.submit.click()]);
+  /** Trigger an action that submits the GET form and wait for the reloaded page. */
+  async submitVia(action: () => Promise<unknown>): Promise<void> {
+    await Promise.all([this.page.waitForEvent("load"), action()]);
     await this.heading.waitFor();
+  }
+
+  /** Pick a dropdown value; the form submits itself (ticket 0016FA). The value must differ from the current one. */
+  async choose(select: Locator, value: string): Promise<void> {
+    await this.page.waitForLoadState("load"); // the change handler is bound by a deferred script
+    await this.submitVia(() => select.selectOption(value));
+  }
+
+  /** Apply filters one by one: keyword with Enter, then each dropdown (undefined or unchanged values are skipped). */
+  async filter(opts: { q?: string; jenjang?: string; kursus?: string; status?: string; perPage?: string }): Promise<void> {
+    await this.page.waitForLoadState("load");
+    if (opts.q !== undefined) {
+      await this.search.fill(opts.q);
+      await this.submitVia(() => this.search.press("Enter"));
+    }
+    if (opts.jenjang !== undefined && (await this.jenjang.inputValue()) !== opts.jenjang) await this.choose(this.jenjang, opts.jenjang);
+    if (opts.kursus !== undefined && (await this.kursus.inputValue()) !== opts.kursus) await this.choose(this.kursus, opts.kursus);
+    if (opts.status !== undefined && (await this.status.inputValue()) !== opts.status) await this.choose(this.status, opts.status);
+    if (opts.perPage !== undefined && (await this.perPage.inputValue()) !== opts.perPage) await this.choose(this.perPage, opts.perPage);
   }
 
   async readRows(): Promise<KelulusanRow[]> {

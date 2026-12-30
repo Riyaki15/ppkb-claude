@@ -1,6 +1,6 @@
 # Test Type: Functionality
 
-> ✅ **FINAL — Test Completed** (2026-12-22 14:33, version 4)
+> ✅ **FINAL — Test Completed** (2026-12-29, version 5)
 > Test selesai dengan hasil di bawah. Untuk re-run, jalankan `/imp.run 0016-kelulusan-admin-test` (update field hasil) atau `/imp.plan` ulang (file ini akan di-archive ke `test-report.{timestamp}.md.bak`).
 >
 > 🔄 **Revisi v2 (2026-12-21)** — /imp.replan — fitur Kelulusan digabung dari tiket 0016BM, 0016BN, 0016BO (KEP-025, KEP-026); KEP-024 dibatalkan; TC impor dan sinkronisasi ditambahkan. TC: 1 diubah (TC16-P); 39 ditambah (TC33-P, TC34-P, TC35-P, TC36-P, TC37-P, TC38-P, TC39-P, TC40-P, TC41-N, TC42-N, TC43-N, TC44-N, TC45-N, TC46-N, TC47-N, TC48-N, TC49-N, TC50-N, TC51-N, TC52-N, TC53-N, TC54-E, TC55-E, TC56-E, TC57-E, TC58-E, TC59-E, TC60-P, TC61-P, TC62-P, TC63-P, TC64-P, TC65-P, TC66-P, TC67-P, TC68-N, TC69-N, TC70-N, TC71-E); tabel tiket: 31 ditambah.
@@ -8,6 +8,8 @@
 > 🔄 **Revisi v3 (2026-12-22)** — /imp.replan — keputusan BA 2026-12-22: no. akun tidak terdaftar boleh (KEP-027, TC43-N dihapus), label "Belum dikirim" diterima (KEP-028, TC16-P diubah), payload tidak wajib tampil (KEP-029, TC65-P dihapus). TC: 2 dihapus (TC43-N, TC65-P); 5 diubah (TC16-P, TC38-P, TC39-P, TC63-P, TC67-P); tabel tiket: 4 diubah. Perlu dijalankan ulang: TC16-P, TC38-P, TC39-P, TC63-P, TC67-P (`/imp.run`).
 >
 > 🔄 **Revisi v4 (2026-12-22)** — /imp.replan — tiket 0016BS (menu Kelulusan role Instruktur Nasional, lihat saja) digabung ke fitur Kelulusan (KEP-030); TC akses, daftar baca-saja, penolakan role lain, dan endpoint impor/sinkron 403 ditambahkan. TC: 18 ditambah (TC72-P, TC73-P, TC74-P, TC75-P, TC76-P, TC77-P, TC78-P, TC79-N, TC80-N, TC81-N, TC82-N, TC83-N, TC84-N, TC85-N, TC86-N, TC87-N, TC88-E, TC89-E); tabel tiket: 8 ditambah. Dijalankan 2026-12-22: TC72-P sampai TC89-E semuanya Pass (suite penuh 87/87).
+>
+> 🔄 **Revisi v5 (2026-12-29)** — /imp.replan — tiket 0016FA (disalin 2026-12-29): filter Kelulusan diterapkan otomatis, tombol Cari dihapus. TC: 16 diubah (TC06-P, TC07-P, TC08-P, TC09-P, TC10-P, TC11-P, TC12-P, TC15-P, TC19-N, TC20-N, TC21-N, TC22-N, TC26-E, TC67-P, TC74-P, TC75-P); 6 ditambah (TC90-P, TC91-P, TC92-P, TC93-P, TC94-N, TC95-E); tabel tiket: 3 ditambah. Perlu dijalankan ulang: TC06-P, TC07-P, TC08-P, TC09-P, TC10-P, TC11-P, TC12-P, TC15-P, TC19-N, TC20-N, TC21-N, TC22-N, TC26-E, TC67-P, TC74-P, TC75-P, TC90-P, TC91-P, TC92-P, TC93-P, TC94-N, TC95-E (`/imp.run`).
 
 ## TITLE NAME
 Testing menu Kelulusan (Admin): daftar, pencarian, filter, pagination, Import data lulus, dan Sinkronisasi ke SIAGA
@@ -32,6 +34,7 @@ Memastikan fitur Kelulusan di Admin Panel berjalan: daftar peserta lulus beserta
 0'. Tiket [#0016BN](https://sentric.impstudio.id/ticket/0016BN/) — seluruh tiket (Import data lulus: template, .xlsx/.csv maks. 5 MB, kursus LMS opsional, validasi per baris, duplikat, pratinjau, simpan); dibaca 2026-12-21 dari salinan `docs/tiket/0016BN.md` (tempel manual, lengkap sampai AC 13). Label tabel Ref: `BN-Flow n`, `BN-AC n`
 0''. Tiket [#0016BO](https://sentric.impstudio.id/ticket/0016BO/) — seluruh tiket (Sinkronisasi ke SIAGA: badge, bilah status, modal konfirmasi/progres/hasil, payload, log); dibaca 2026-12-21 dari salinan `docs/tiket/0016BO.md` (tempel manual, lengkap sampai AC 11). Label tabel Ref: `BO-Flow n`, `BO-AC n`
 0'''. Tiket [#0016BS](https://sentric.impstudio.id/ticket/0016BS/) — seluruh tiket (menu Kelulusan role Instruktur Nasional, lihat saja: tabel, pencarian, filter, pagination; tanpa impor, sinkronisasi, bilah status, dan penanda belum sinkron; endpoint impor/sinkron 403; Provinsi dan Kab/Kota tidak melihat menu); dibaca 2026-12-22 dari salinan `docs/tiket/0016BS.md` (tempel manual, lengkap sampai AC 7). Label tabel Ref: `BS-Flow n`, `BS-AC n`. URL staging `/instruktur/kelulusan/` (KEP-030)
+0''''. Tiket [#0016FA](https://sentric.impstudio.id/ticket/0016FA/) — seluruh tiket (CR: dropdown filter diterapkan otomatis, tombol Cari dihapus, Reset tetap, pencarian lewat Enter; halaman Admin dan Instruktur); disalin 2026-12-29 dari web ke `docs/tiket/0016FA.md`. Label tabel Ref: `FA-Goal n`. Menggantikan pengamatan tombol Cari di bawah
 - Registri keputusan: KEP-023 (data uji lewat Import data lulus), KEP-025 (tiga tiket satu test, menggantikan KEP-024), KEP-026 (kirim SIAGA: satu sungguhan, sisanya mock)
 - Dokumen acuan lain (`dokumen_acuan` di `qa-kit.config.json`): tidak dikonfigurasi
 - Pengamatan staging 2026-12-21 (halaman `/moderation/kelulusan/` kosong): form GET dengan parameter `q`, `jenjang`, `kursus` (`none` untuk tanpa kursus), `per_page`, `page`; dropdown Jenjang: Semua jenjang, SD, SMP, SMA, SMK, SLB; dropdown Pelatihan baru berisi Semua pelatihan dan Tanpa kursus (di luar LMS) karena belum ada data berkursus; dropdown Baris per halaman 10/25/50; tombol Cari dan Reset
@@ -43,7 +46,7 @@ Memastikan fitur Kelulusan di Admin Panel berjalan: daftar peserta lulus beserta
 | # | Langkah Flow | Dicakup oleh |
 |---|--------------|--------------|
 | 1 | Admin membuka menu Kelulusan → tabel tampil, urut data terbaru di atas | TC01-P, TC02-P, TC05-P |
-| 2 | Admin mengetik kata kunci dan/atau memilih filter → tabel tersaring, halaman kembali ke 1 | TC06-P, TC07-P, TC08-P, TC09-P, TC10-P, TC11-P, TC12-P |
+| 2 | Admin mengetik kata kunci dan/atau memilih filter → tabel tersaring, halaman kembali ke 1 | TC06-P, TC07-P, TC08-P, TC09-P, TC10-P, TC11-P, TC12-P, TC19-N, TC21-N, TC22-N |
 | 3 | Admin berpindah halaman lewat pagination | TC13-P, TC14-P, TC15-P, TC32-E |
 | BN-Flow1 | Admin klik Import data lulus → modal berisi petunjuk, tombol Unduh template, dan area unggah | TC33-P, TC34-P, TC53-N |
 | BN-Flow2 | Admin unggah berkas → pratinjau: ringkasan (total baris, siap diimpor, bermasalah), dropdown Kursus LMS, tabel baris dengan keterangan Valid/alasan error | TC35-P, TC36-P, TC37-P, TC52-N, TC59-E |
@@ -100,6 +103,9 @@ Memastikan fitur Kelulusan di Admin Panel berjalan: daftar peserta lulus beserta
 | BS-AC5 | 0016BS: Bilah status sinkron dan penanda "Belum sinkron" tidak tampil untuk Instruktur Nasional (staging: label "Belum dikirim", KEP-028) | TC78-P, TC88-E |
 | BS-AC6 | 0016BS: Permintaan impor atau sinkronisasi dari akun Instruktur Nasional ditolak dengan 403 | TC84-N, TC85-N, TC86-N |
 | BS-AC7 | 0016BS: Akses langsung ke URL menu Kelulusan oleh role tanpa izin ditolak | TC79-N, TC80-N, TC81-N, TC82-N, TC83-N, TC86-N |
+| FA-Goal1 | 0016FA: Memilih nilai di dropdown filter langsung menampilkan hasilnya | TC08-P, TC09-P, TC10-P, TC11-P, TC12-P, TC15-P, TC20-N, TC67-P, TC75-P, TC90-P, TC91-P, TC95-E |
+| FA-Goal2 | 0016FA: Tombol Cari tidak ada lagi, tombol Reset tetap ada | TC92-P, TC93-P |
+| FA-Goal3 | 0016FA: Pencarian nama atau no. akun dijalankan dengan menekan Enter | TC06-P, TC07-P, TC11-P, TC19-N, TC21-N, TC22-N, TC26-E, TC74-P, TC75-P, TC94-N |
 
 ## Pre-Condition
 1. Login sebagai Admin (sesi tersimpan `tests/fixtures/.auth/admin.json`; login form dilindungi Turnstile, buat manual dengan `save-auth-state.ts`)
@@ -131,27 +137,27 @@ password: (dari `tests/fixtures/credentials.ts`)
 
 | Metric | Value |
 |--------|-------|
-| **Test Duration** | ±2,8 menit (1 worker, suite penuh 87 TC) |
-| **Total Test Cases** | 87 |
+| **Test Duration** | ±1,0 menit (1 worker, 28 TC terdampak 0016FA); suite penuh terakhir ±2,8 menit (2026-12-22) |
+| **Total Test Cases** | 93 |
 | **Browser** | Chromium (Desktop Chrome 1280×720) |
 | **Playwright Version** | 1.65.2 |
 | **Node Version** | v22.14.0 |
-| **Execution Date** | 2026-12-22 |
+| **Execution Date** | 2026-12-29 (28 TC); 2026-12-22 (65 TC lainnya) |
 
 ## General Conclusion
 
 | Status | Count |
 |--------|-------|
 | Ready to Test | 0 |
-| Pass | 87 |
+| Pass | 93 |
 | Fail | 0 |
 | Block | 0 |
-| **Total Test Case** | **87** |
+| **Total Test Case** | **93** |
 
-**Result**: 87/87 Pass (100%); 0 Fail; 0 Block. 22 TC P1 semuanya Pass. Run penuh setelah replan v4 (tiket 0016BS, KEP-030); sebelumnya 69/69 setelah replan v3 (KEP-027/028/029).
+**Result**: 93/93 Pass; 0 Fail; 0 Block. 28 TC dijalankan 2026-12-29 setelah tiket 0016FA (22 TC yang diubah atau baru, 6 TC regresi). 65 TC lainnya memakai hasil run 2026-12-22, sebelum perubahan 0016FA, dan tidak dijalankan ulang.
 
 ## Tiket / Reference
-[#0016BM](https://sentric.impstudio.id/ticket/0016BM/) · [#0016BN](https://sentric.impstudio.id/ticket/0016BN/) · [#0016BO](https://sentric.impstudio.id/ticket/0016BO/) · [#0016BS](https://sentric.impstudio.id/ticket/0016BS/)
+[#0016BM](https://sentric.impstudio.id/ticket/0016BM/) · [#0016BN](https://sentric.impstudio.id/ticket/0016BN/) · [#0016BO](https://sentric.impstudio.id/ticket/0016BO/) · [#0016BS](https://sentric.impstudio.id/ticket/0016BS/) · [#0016FA](https://sentric.impstudio.id/ticket/0016FA/)
 
 ## Tracker
 Feature
@@ -166,22 +172,22 @@ Feature
 |--------------|---------------|-----------|----------------------|---------------|----------------|---------------|---------|------|--------|----------|-----|
 | TC01-P | Akses menu | Menu Kelulusan tampil di sidebar dan membuka halaman daftar | Menu Kelulusan dapat dibuka dari sidebar Admin Panel | 1. Login sebagai Admin<br>2. Buka Admin Panel<br>3. Klik menu Kelulusan di sidebar | Menu Kelulusan ada di sidebar; halaman daftar kelulusan terbuka (heading Kelulusan, form pencarian, tabel). ⚠️ URL staging `/moderation/kelulusan/` (tiket: `/admin/kelulusan` usulan) | Hasilnya sama | 1.0s | Positive | Pass | P2 | Flow 1, AC-1 |
 | TC02-P | Tampilan tabel | Kolom tabel daftar kelulusan | Header tabel sesuai tiket | 1. Buka menu Kelulusan dengan data seed<br>2. Baca header tabel | Header tabel berurutan: No, Nama, No. Akun, Jenjang, Program, Mode; tiap baris memuat nilai Jenjang dan Mode (Daring/Luring) | Hasilnya sama | 0.8s | Positive | Pass | P2 | Flow 1, AC-2 |
-| TC03-P | Tampilan tabel | Kolom Program baris berkursus | Baris terhubung kursus menampilkan teks program dan baris kecil Kursus LMS | 1. Buka menu Kelulusan<br>2. Cari baris seed yang terhubung ke kursus LMS A | Kolom Program memuat teks program Kemenag, dan di bawahnya baris kecil "Kursus LMS: [nama kursus A]" | Hasilnya sama | 1.1s | Positive | Pass | P2 | AC-3 |
+| TC03-P | Tampilan tabel | Kolom Program baris berkursus | Baris terhubung kursus menampilkan teks program dan baris kecil Kursus LMS | 1. Buka menu Kelulusan<br>2. Cari baris seed yang terhubung ke kursus LMS A | Kolom Program memuat teks program Kemenag, dan di bawahnya baris kecil "Kursus LMS: [nama kursus A]" | Hasilnya sama | 1.2s | Positive | Pass | P2 | AC-3 |
 | TC04-P | Tampilan tabel | Kolom Program baris tanpa kursus | Baris tanpa kursus menampilkan keterangan tidak terhubung | 1. Buka menu Kelulusan<br>2. Cari baris seed tanpa kursus | Kolom Program memuat teks program dan baris kecil "Kursus LMS: tidak terhubung (kegiatan di luar LMS)" | Hasilnya sama | 0.9s | Positive | Pass | P2 | AC-4 |
 | TC05-P | Urutan data | Data terbaru di atas | Urutan default daftar adalah data terbaru di atas (Prioritas diturunkan ke P3: urutan tampilan) | 1. Buka menu Kelulusan tanpa filter<br>2. Bandingkan baris paling atas dengan data seed yang terakhir diimpor | Baris paling atas adalah data yang paling baru dibuat; urutan menurun berdasarkan waktu dibuat | Hasilnya sama | 1.7s | Positive | Pass | P3 | Flow 1 |
-| TC06-P | Pencarian | Cari berdasarkan sebagian nama, tanpa membedakan huruf | Pencarian contains pada nama, tidak sensitif huruf | 1. Ketik sebagian nama seed (huruf kecil) di kolom Cari<br>2. Klik Cari<br>3. Ulangi dengan HURUF BESAR | Tabel hanya memuat baris yang namanya mengandung kata kunci; hasil sama untuk huruf kecil dan besar; z pada keterangan sesuai jumlah hasil | Hasilnya sama | 1.2s | Positive | Pass | P2 | Flow 2, AC-5 |
-| TC07-P | Pencarian | Cari berdasarkan sebagian no. akun | Pencarian contains pada no. akun | 1. Ketik sebagian no. akun seed di kolom Cari<br>2. Klik Cari | Tabel hanya memuat baris yang no. akunnya mengandung kata kunci | Hasilnya sama | 1.0s | Positive | Pass | P2 | Flow 2, AC-5 |
-| TC08-P | Filter Jenjang | Filter Jenjang menyaring per jenjang | Tiap pilihan jenjang hanya menampilkan data jenjang itu | 1. Pilih Jenjang SD, klik Cari<br>2. Ulangi untuk SMP, SMA, SMK, SLB<br>3. Pilih Semua jenjang | Untuk tiap jenjang, semua baris berkolom Jenjang sama dengan pilihan; Semua jenjang menampilkan semua data | Hasilnya sama | 3.8s | Positive | Pass | P2 | Flow 2, AC-6 |
-| TC09-P | Filter Pelatihan | Filter Pelatihan memilih kursus LMS | Memilih satu kursus hanya menampilkan data kursus itu | 1. Buka dropdown Pelatihan, pilih kursus LMS A<br>2. Klik Cari | Semua baris menampilkan "Kursus LMS: [nama kursus A]"; tidak ada baris kursus lain atau tanpa kursus; jumlah sesuai data seed kursus A | Hasilnya sama | 1.1s | Positive | Pass | P2 | Flow 2, AC-7 |
-| TC10-P | Filter Pelatihan | Opsi Tanpa kursus (di luar LMS) | Opsi Tanpa kursus hanya menampilkan data tanpa kursus | 1. Pilih Pelatihan "Tanpa kursus (di luar LMS)"<br>2. Klik Cari | Semua baris menampilkan "Kursus LMS: tidak terhubung (kegiatan di luar LMS)"; tidak ada baris berkursus | Hasilnya sama | 1.1s | Positive | Pass | P2 | Flow 2, AC-7 |
-| TC11-P | Kombinasi | Pencarian + filter Jenjang + filter Pelatihan bersamaan | Ketiga kriteria diterapkan sekaligus (AND) | 1. Ketik kata kunci seed<br>2. Pilih Jenjang tertentu<br>3. Pilih kursus LMS A<br>4. Klik Cari | Setiap baris memenuhi ketiganya: nama/no. akun memuat kata kunci, Jenjang sesuai, Kursus LMS sesuai; jumlah ≤ hasil tiap kriteria sendiri | Hasilnya sama | 1.1s | Positive | Pass | P2 | Flow 2, AC-8 |
-| TC12-P | Pagination | Ubah pencarian/filter dari halaman 2 kembali ke halaman 1 | Halaman kembali ke 1 setelah kriteria berubah | 1. Dengan Baris per halaman 10, buka halaman 2<br>2. Pilih Jenjang SD lalu klik Cari | Tabel tampil dari halaman 1 hasil tersaring (No mulai dari 1; keterangan "Menampilkan 1–…") | Hasilnya sama | 1.0s | Positive | Pass | P2 | Flow 2, AC-9 |
+| TC06-P | Pencarian | Cari berdasarkan sebagian nama, tanpa membedakan huruf | Pencarian contains pada nama, tidak sensitif huruf | 1. Ketik sebagian nama seed (huruf kecil) di kolom Cari<br>2. Tekan Enter<br>3. Ulangi dengan HURUF BESAR | Tabel hanya memuat baris yang namanya mengandung kata kunci; hasil sama untuk huruf kecil dan besar; z pada keterangan sesuai jumlah hasil | Hasilnya sama | 1.3s | Positive | Pass | P2 | Flow 2, AC-5, FA-Goal3 |
+| TC07-P | Pencarian | Cari berdasarkan sebagian no. akun | Pencarian contains pada no. akun | 1. Ketik sebagian no. akun seed di kolom Cari<br>2. Tekan Enter | Tabel hanya memuat baris yang no. akunnya mengandung kata kunci | Hasilnya sama | 1.0s | Positive | Pass | P2 | Flow 2, AC-5, FA-Goal3 |
+| TC08-P | Filter Jenjang | Filter Jenjang menyaring per jenjang | Tiap pilihan jenjang hanya menampilkan data jenjang itu | 1. Pilih Jenjang SD dan tunggu tabel dimuat ulang<br>2. Ulangi untuk SMP, SMA, SMK, SLB<br>3. Pilih Semua jenjang | Untuk tiap jenjang, semua baris berkolom Jenjang sama dengan pilihan; Semua jenjang menampilkan semua data | Hasilnya sama | 3.5s | Positive | Pass | P2 | Flow 2, AC-6, FA-Goal1 |
+| TC09-P | Filter Pelatihan | Filter Pelatihan memilih kursus LMS | Memilih satu kursus hanya menampilkan data kursus itu | 1. Buka dropdown Pelatihan, pilih kursus LMS A<br>2. Tunggu tabel dimuat ulang | Semua baris menampilkan "Kursus LMS: [nama kursus A]"; tidak ada baris kursus lain atau tanpa kursus; jumlah sesuai data seed kursus A | Hasilnya sama | 1.0s | Positive | Pass | P2 | Flow 2, AC-7, FA-Goal1 |
+| TC10-P | Filter Pelatihan | Opsi Tanpa kursus (di luar LMS) | Opsi Tanpa kursus hanya menampilkan data tanpa kursus | 1. Pilih Pelatihan "Tanpa kursus (di luar LMS)"<br>2. Tunggu tabel dimuat ulang | Semua baris menampilkan "Kursus LMS: tidak terhubung (kegiatan di luar LMS)"; tidak ada baris berkursus | Hasilnya sama | 1.0s | Positive | Pass | P2 | Flow 2, AC-7, FA-Goal1 |
+| TC11-P | Kombinasi | Pencarian + filter Jenjang + filter Pelatihan bersamaan | Ketiga kriteria diterapkan sekaligus (AND) | 1. Ketik kata kunci seed di kolom Cari lalu tekan Enter<br>2. Pilih Jenjang tertentu dan tunggu tabel dimuat ulang<br>3. Pilih kursus LMS A dan tunggu tabel dimuat ulang | Setiap baris memenuhi ketiganya: nama/no. akun memuat kata kunci, Jenjang sesuai, Kursus LMS sesuai; jumlah ≤ hasil tiap kriteria sendiri | Hasilnya sama | 1.5s | Positive | Pass | P2 | Flow 2, AC-8, FA-Goal1, FA-Goal3 |
+| TC12-P | Pagination | Ubah pencarian/filter dari halaman 2 kembali ke halaman 1 | Halaman kembali ke 1 setelah kriteria berubah | 1. Dengan Baris per halaman 10, buka halaman 2<br>2. Pilih Jenjang SD | Tabel tampil dari halaman 1 hasil tersaring (No mulai dari 1; keterangan "Menampilkan 1–…") | Hasilnya sama | 1.0s | Positive | Pass | P2 | Flow 2, AC-9, FA-Goal1 |
 | TC13-P | Pagination | Keterangan "Menampilkan x–y dari z peserta" | Teks ringkasan jumlah muncul dan benar | 1. Buka menu Kelulusan, Baris per halaman 10<br>2. Baca keterangan pagination | Muncul "Menampilkan 1–10 dari z peserta" dengan z = total data (≥ 60) | Hasilnya sama | 0.8s | Positive | Pass | P3 | Flow 3, AC-10 |
 | TC14-P | Pagination | Pindah halaman dan nomor urut melanjutkan | Kolom No tidak mulai ulang di tiap halaman | 1. Baris per halaman 10<br>2. Catat No halaman 1 (1–10)<br>3. Klik halaman 2 lalu 3 | Halaman 2 bernomor 11–20, halaman 3 bernomor 21–30; keterangan "Menampilkan 11–20 dari z peserta" dst.; baris tidak berulang antar halaman | Hasilnya sama | 1.3s | Positive | Pass | P2 | Flow 3, Constraint 2 |
-| TC15-P | Pagination | Pilihan baris per halaman 10/25/50 | Jumlah baris mengikuti pilihan | 1. Pilih 25, klik Cari<br>2. Hitung baris<br>3. Pilih 50, klik Cari<br>4. Hitung baris | 25 → 25 baris dan "Menampilkan 1–25 dari z peserta"; 50 → 50 baris dan "Menampilkan 1–50 dari z peserta" | Hasilnya sama | 1.8s | Positive | Pass | P3 | Flow 3, AC-10 |
-| TC16-P | Penanda sinkron | Data belum dikirim ke SIAGA bertanda "Belum dikirim" | Data hasil impor baru berstatus belum dikirim; label staging "Belum dikirim" dipakai menggantikan "Belum sinkron" di tiket (KEP-028) | 1. Buka menu Kelulusan<br>2. Lihat baris seed yang belum pernah disinkronkan | Baris yang belum dikirim bertanda "Belum dikirim" (disertai tautan Kirim ulang) pada tabel dan pada filter Status sinkron "Belum dikirim" | Hasilnya sama | 1.2s | Positive | Pass | P2 | AC-11, BO-AC7 |
+| TC15-P | Pagination | Pilihan baris per halaman 10/25/50 | Jumlah baris mengikuti pilihan | 1. Pilih Baris per halaman 25 dan tunggu tabel dimuat ulang<br>2. Hitung baris<br>3. Pilih 50 dan tunggu tabel dimuat ulang<br>4. Hitung baris | 25 → 25 baris dan "Menampilkan 1–25 dari z peserta"; 50 → 50 baris dan "Menampilkan 1–50 dari z peserta" | Hasilnya sama | 2.0s | Positive | Pass | P3 | Flow 3, AC-10, FA-Goal1 |
+| TC16-P | Penanda sinkron | Data belum dikirim ke SIAGA bertanda "Belum dikirim" | Data hasil impor baru berstatus belum dikirim; label staging "Belum dikirim" dipakai menggantikan "Belum sinkron" di tiket (KEP-028) | 1. Buka menu Kelulusan<br>2. Lihat baris seed yang belum pernah disinkronkan | Baris yang belum dikirim bertanda "Belum dikirim" (disertai tautan Kirim ulang) pada tabel dan pada filter Status sinkron "Belum dikirim" | Hasilnya sama | 1.1s | Positive | Pass | P2 | AC-11, BO-AC7 |
 | TC17-P | Opsi filter | Isi dropdown Jenjang dan Pelatihan | Pilihan sesuai tiket | 1. Buka dropdown Jenjang<br>2. Buka dropdown Pelatihan | Jenjang: Semua jenjang, SD, SMP, SMA, SMK, SLB. Pelatihan: Semua pelatihan, kursus LMS yang terhubung ke data seed (A dan B), Tanpa kursus (di luar LMS) | Hasilnya sama | 0.8s | Positive | Pass | P3 | AC-6, AC-7 |
-| TC18-P | Server-side | Penyaringan dikerjakan server lewat parameter URL | Membuka URL dengan parameter q, jenjang, kursus, page, per_page langsung menghasilkan daftar tersaring | 1. Buka `/moderation/kelulusan/?q=<kata>&jenjang=SD&kursus=none&per_page=25&page=1` langsung<br>2. Bandingkan dengan hasil lewat form | Tabel sama dengan hasil lewat form; isian form terisi sesuai parameter; data diambil dari server (bukan sekadar sembunyi baris di browser) | Hasilnya sama | 1.3s | Positive | Pass | P2 | Constraint 1 |
+| TC18-P | Server-side | Penyaringan dikerjakan server lewat parameter URL | Membuka URL dengan parameter q, jenjang, kursus, page, per_page langsung menghasilkan daftar tersaring | 1. Buka `/moderation/kelulusan/?q=<kata>&jenjang=SD&kursus=none&per_page=25&page=1` langsung<br>2. Bandingkan dengan hasil lewat form | Tabel sama dengan hasil lewat form; isian form terisi sesuai parameter; data diambil dari server (bukan sekadar sembunyi baris di browser) | Hasilnya sama | 1.8s | Positive | Pass | P2 | Constraint 1 |
 | TC33-P | Impor: modal | Tombol Import data lulus membuka modal impor | Modal impor 2 langkah muncul dengan petunjuk, Unduh template, dan area unggah | 1. Buka menu Kelulusan sebagai Admin<br>2. Klik tombol Import data lulus | Modal "Import data lulus" terbuka: petunjuk format (.xlsx/.csv, maks. 5 MB), tombol Unduh template, input berkas, tombol Unggah dan periksa dan Batal | Hasilnya sama | 1.2s | Positive | Pass | P2 | BN-Flow1, BN-AC1 |
 | TC34-P | Impor: template | Unduh template berisi kolom yang benar | Template unduhan tanpa kolom kursus | 1. Buka modal Import data lulus<br>2. Klik Unduh template<br>3. Baca header berkas hasil unduhan | Berkas terunduh; header berurutan: No. Akun, Nama, Jenjang, Program, Mode; tidak ada kolom kursus | Hasilnya sama | 1.8s | Positive | Pass | P2 | BN-Flow1, BN-AC2 |
 | TC35-P | Impor: pratinjau | Unggah .csv valid menampilkan pratinjau | Pratinjau memuat ringkasan dan keterangan per baris | 1. Siapkan .csv berisi 5 baris valid (no. akun peserta terdaftar, 5 jenjang, Daring/Luring)<br>2. Buka modal impor, pilih berkas<br>3. Klik Unggah dan periksa | Pratinjau tampil: total baris 5, siap diimpor 5, bermasalah 0; tabel baris dengan keterangan Valid; dropdown Kursus LMS tampil; tombol Simpan aktif | Hasilnya sama | 1.5s | Positive | Pass | P2 | BN-Flow2, BN-AC3, BN-AC4 |
@@ -196,23 +202,27 @@ Feature
 | TC63-P | Sinkronisasi: kirim | Kirim ke SIAGA sungguhan (PERMANEN) | Pengiriman nyata ke SIAGA staging; data berhasil berubah tersinkron. Aksi permanen dan menyentuh sistem eksternal (KEP-026), dijalankan sekali | 1. Pastikan ada N data belum sinkron (seed TC Simpan)<br>2. Klik Sinkronisasi ke SIAGA lalu Kirim ke SIAGA<br>3. Tunggu progres dan hasil<br>4. Muat ulang halaman Kelulusan | Progres tampil lalu hasil memuat jumlah berhasil, gagal, dan tidak cocok (berhasil + gagal + tidak cocok = N); data berhasil bertanda tersinkron dan penanda "Belum dikirim" hilang; waktu Sinkron terakhir diperbarui; badge tinggal data gagal/tidak cocok | Hasilnya sama | 4.2s | Positive | Pass | P1 | BO-Flow2, BO-Flow3, BO-AC7, BO-AC10 |
 | TC64-P | Sinkronisasi: kirim | Hanya data belum sinkron yang dikirim | Data yang sudah tersinkron tidak ikut dikirim | 1. Catat jumlah data total T dan belum sinkron N (N < T)<br>2. Buka modal konfirmasi, lalu kirim (digabung dengan TC pengiriman sungguhan) | Jumlah di modal dan total hasil = N, bukan T; data tersinkron sebelumnya tidak berubah (sinkron_at lama tetap) | Hasilnya sama | 0.7s | Positive | Pass | P1 | BO-Flow1, BO-AC5 |
 | TC66-P | Sinkronisasi: log | Setiap pengiriman tercatat di log integrasi | Entri baru muncul di Log Pengiriman SIAGA | 1. Catat jumlah entri log sebelum kirim<br>2. Lakukan pengiriman sungguhan<br>3. Buka Log Pengiriman SIAGA | Ada entri baru untuk pengiriman kelulusan dengan waktu dan hasil yang sesuai | Hasilnya sama | 0.8s | Positive | Pass | P2 | BO-AC11 |
-| TC67-P | Sinkronisasi: filter | Filter Status sinkron di tabel Kelulusan | Fitur staging: Belum dikirim, Berhasil, Tidak cocok, Gagal (KEP-025) | 1. Buka menu Kelulusan<br>2. Pilih Status sinkron "Belum dikirim", klik Cari<br>3. Pilih "Berhasil", klik Cari | Tiap pilihan hanya menampilkan baris berstatus itu; Belum dikirim = baris bertanda "Belum dikirim"; Berhasil = baris tersinkron. | Hasilnya sama | 1.8s | Positive | Pass | P2 | BO-AC7 |
+| TC67-P | Sinkronisasi: filter | Filter Status sinkron di tabel Kelulusan | Fitur staging: Belum dikirim, Berhasil, Tidak cocok, Gagal (KEP-025) | 1. Buka menu Kelulusan<br>2. Pilih Status sinkron "Belum dikirim" dan tunggu tabel dimuat ulang<br>3. Pilih "Berhasil" dan tunggu tabel dimuat ulang | Tiap pilihan hanya menampilkan baris berstatus itu; Belum dikirim = baris bertanda "Belum dikirim"; Berhasil = baris tersinkron. | Hasilnya sama | 1.9s | Positive | Pass | P2 | BO-AC7, FA-Goal1 |
 | TC72-P | Instruktur Nasional: menu | Menu Kelulusan tampil di sidebar Instruktur Nasional dan membuka halaman daftar | Akun Instruktur Nasional melihat menu Kelulusan di sidebar dan halamannya terbuka | 1. Login sebagai Instruktur Nasional (instruktur_i1: Nasional + SD)<br>2. Perhatikan sidebar Instruktur<br>3. Klik menu Kelulusan | Menu Kelulusan ada di sidebar Instruktur; klik membuka /instruktur/kelulusan/ berjudul "Kelulusan" dengan form filter, tabel, dan keterangan jumlah peserta; tidak ada halaman error | Hasilnya sama | 1.5s | Positive | Pass | P1 | BS-Flow1, BS-AC1 |
-| TC73-P | Instruktur Nasional: tabel | Kolom tabel dan baris Kursus LMS sama dengan menu admin | Tabel Instruktur Nasional memuat kolom yang sama dengan Admin, baris Program berkursus dan tanpa kursus | 1. Login sebagai Instruktur Nasional dan buka menu Kelulusan<br>2. Baca header tabel<br>3. Cari baris yang terhubung ke kursus dan baris tanpa kursus | Header: No, Nama, No. Akun, Jenjang, Program, Mode (tanpa kolom lain); kolom Program memuat teks program dan baris "Kursus LMS: [nama kursus]" bila terhubung atau "Kursus LMS: tidak terhubung (kegiatan di luar LMS)" bila tidak | Hasilnya sama | 1.9s | Positive | Pass | P2 | BS-AC3 |
-| TC74-P | Instruktur Nasional: pencarian | Cari berdasarkan sebagian nama dan sebagian no. akun | Pencarian di halaman Instruktur Nasional bekerja seperti di Admin | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Ketik sebagian nama data seed (huruf besar kecil berbeda), klik Cari<br>3. Ketik sebagian no. akun, klik Cari | Setiap pencarian hanya menampilkan baris yang memuat kata kunci pada nama atau no. akun, tanpa membedakan huruf; keterangan jumlah ikut berubah | Hasilnya sama | 1.9s | Positive | Pass | P2 | BS-AC3 |
-| TC75-P | Instruktur Nasional: filter | Filter Jenjang, filter Pelatihan, dan kombinasinya | Kedua filter bekerja sendiri dan bersamaan, serta mengembalikan tabel ke halaman 1 | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Pilih Jenjang SD lalu klik Cari<br>3. Pilih Pelatihan satu kursus LMS, lalu "Tanpa kursus (di luar LMS)"<br>4. Gabungkan pencarian, Jenjang, dan Pelatihan<br>5. Dari halaman 2 ubah filter | Semua baris sesuai jenjang terpilih; filter kursus hanya menampilkan data kursus itu, opsi Tanpa kursus hanya data tanpa kursus; kombinasi mempersempit hasil; mengubah filter kembali ke halaman 1; dropdown Jenjang berisi Semua jenjang, SD, SMP, SMA, SMK, SLB | Hasilnya sama | 4.7s | Positive | Pass | P2 | BS-AC3 |
-| TC76-P | Instruktur Nasional: pagination | Pagination, keterangan jumlah, dan pilihan baris per halaman | Pagination server-side sama dengan Admin: 10/25/50 baris, nomor urut melanjutkan antarhalaman | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Baca keterangan "Menampilkan x–y dari z peserta"<br>3. Pindah ke halaman 2<br>4. Ganti Baris per halaman ke 25 dan 50 | Keterangan sesuai jumlah baris; halaman 2 memakai nomor urut yang melanjutkan halaman 1; jumlah baris maksimal sama dengan pilihan 10/25/50 | Hasilnya sama | 2.0s | Positive | Pass | P2 | BS-AC3 |
+| TC73-P | Instruktur Nasional: tabel | Kolom tabel dan baris Kursus LMS sama dengan menu admin | Tabel Instruktur Nasional memuat kolom yang sama dengan Admin, baris Program berkursus dan tanpa kursus | 1. Login sebagai Instruktur Nasional dan buka menu Kelulusan<br>2. Baca header tabel<br>3. Cari baris yang terhubung ke kursus dan baris tanpa kursus | Header: No, Nama, No. Akun, Jenjang, Program, Mode (tanpa kolom lain); kolom Program memuat teks program dan baris "Kursus LMS: [nama kursus]" bila terhubung atau "Kursus LMS: tidak terhubung (kegiatan di luar LMS)" bila tidak | Hasilnya sama | 1.6s | Positive | Pass | P2 | BS-AC3 |
+| TC74-P | Instruktur Nasional: pencarian | Cari berdasarkan sebagian nama dan sebagian no. akun | Pencarian di halaman Instruktur Nasional bekerja seperti di Admin | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Ketik sebagian nama data seed (huruf besar kecil berbeda), tekan Enter<br>3. Ketik sebagian no. akun, tekan Enter | Setiap pencarian hanya menampilkan baris yang memuat kata kunci pada nama atau no. akun, tanpa membedakan huruf; keterangan jumlah ikut berubah | Hasilnya sama | 1.5s | Positive | Pass | P2 | BS-AC3, FA-Goal3 |
+| TC75-P | Instruktur Nasional: filter | Filter Jenjang, filter Pelatihan, dan kombinasinya | Kedua filter bekerja sendiri dan bersamaan, serta mengembalikan tabel ke halaman 1 | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Pilih Jenjang SD dan tunggu tabel dimuat ulang<br>3. Pilih Pelatihan satu kursus LMS, lalu "Tanpa kursus (di luar LMS)"<br>4. Gabungkan pencarian (Enter), Jenjang, dan Pelatihan<br>5. Dari halaman 2 ubah filter | Semua baris sesuai jenjang terpilih; filter kursus hanya menampilkan data kursus itu, opsi Tanpa kursus hanya data tanpa kursus; kombinasi mempersempit hasil; mengubah filter kembali ke halaman 1; dropdown Jenjang berisi Semua jenjang, SD, SMP, SMA, SMK, SLB | Hasilnya sama | 5.2s | Positive | Pass | P2 | BS-AC3, FA-Goal1, FA-Goal3 |
+| TC76-P | Instruktur Nasional: pagination | Pagination, keterangan jumlah, dan pilihan baris per halaman | Pagination server-side sama dengan Admin: 10/25/50 baris, nomor urut melanjutkan antarhalaman | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Baca keterangan "Menampilkan x–y dari z peserta"<br>3. Pindah ke halaman 2<br>4. Ganti Baris per halaman ke 25 dan 50 | Keterangan sesuai jumlah baris; halaman 2 memakai nomor urut yang melanjutkan halaman 1; jumlah baris maksimal sama dengan pilihan 10/25/50 | Hasilnya sama | 1.9s | Positive | Pass | P2 | BS-AC3 |
 | TC77-P | Instruktur Nasional: isi daftar | Isi daftar sama dengan menu admin dan tidak dibatasi jenjang akun | Total peserta di halaman Instruktur Nasional sama dengan Admin, untuk akun Nasional berjenjang SD, SMP, SMA, dan TK-PAUD | 1. Buka menu Kelulusan sebagai Admin, catat jumlah peserta<br>2. Buka menu Kelulusan sebagai Instruktur Nasional SD, SMP, SMA, dan TK-PAUD, catat jumlahnya | Jumlah peserta di keempat akun Nasional sama dengan jumlah di Admin (halaman memakai data yang sama, tidak disaring menurut jenjang akun instruktur) | Hasilnya sama | 4.6s | Positive | Pass | P2 | BS-AC3 |
 | TC78-P | Instruktur Nasional: baca saja | Tombol impor, tombol sinkronisasi, bilah status sinkron, dan penanda belum dikirim tidak tampil | Saat Admin punya data belum dikirim ke SIAGA, halaman Instruktur Nasional tetap tanpa kontrol impor dan sinkron | 1. Pastikan ada data belum dikirim ke SIAGA (sebagai Admin: badge Belum dikirim > 0)<br>2. Buka menu Kelulusan sebagai Instruktur Nasional<br>3. Periksa area atas tabel dan kolom Program | Tidak ada tombol Import data lulus, tombol Sinkronisasi ke SIAGA, bilah status sinkron, atau penanda "Belum dikirim"/"Belum sinkron" pada baris; tidak ada filter Status sinkron; halaman hanya berisi tabel, pencarian, filter, dan pagination | Hasilnya sama | 3.4s | Positive | Pass | P1 | BS-AC4, BS-AC5 |
+| TC90-P | Filter otomatis: Admin | Tiap dropdown filter langsung menerapkan hasil di halaman Admin | Memastikan Jenjang, Pelatihan, Status sinkron, dan Baris per halaman diterapkan begitu dipilih | 1. Login sebagai Admin dan buka /moderation/kelulusan/<br>2. Pilih Jenjang SD, jangan tekan apa pun<br>3. Pilih satu kursus di Pelatihan<br>4. Pilih satu nilai di Status sinkron<br>5. Ganti Baris per halaman ke 25 | Setiap pilihan langsung memuat ulang daftar tanpa klik tombol atau Enter; parameter URL (jenjang, kursus, status, per_page) sesuai pilihan; pilihan sebelumnya tetap terpilih; tabel dan keterangan jumlah sesuai filter | Hasilnya sama | 2.6s | Positive | Pass | P1 | FA-Goal1 |
+| TC91-P | Filter otomatis: Instruktur Nasional | Tiap dropdown filter langsung menerapkan hasil di halaman Instruktur | Memastikan filter halaman Instruktur diterapkan begitu dipilih | 1. Login sebagai Instruktur Nasional dan buka /instruktur/kelulusan/<br>2. Pilih Jenjang SD, jangan tekan apa pun<br>3. Pilih satu kursus di Pelatihan<br>4. Ganti Baris per halaman ke 25 | Setiap pilihan langsung memuat ulang daftar tanpa klik tombol atau Enter; parameter URL (jenjang, kursus, per_page) sesuai pilihan; pilihan sebelumnya tetap terpilih; tabel dan keterangan jumlah sesuai filter | Hasilnya sama | 2.2s | Positive | Pass | P1 | FA-Goal1 |
+| TC92-P | Tombol filter: Admin | Tombol Cari tidak ada dan Reset mengosongkan filter di halaman Admin | Memastikan tombol Cari dihapus dan Reset tetap berfungsi | 1. Buka /moderation/kelulusan/ sebagai Admin<br>2. Periksa area filter<br>3. Isi pencarian (Enter) dan pilih beberapa filter<br>4. Klik Reset | Tidak ada tombol Cari; tombol Reset tampil; setelah Reset kolom pencarian kosong, semua dropdown kembali ke pilihan awal, dan daftar tampil tanpa filter dari halaman 1 | Hasilnya sama | 2.9s | Positive | Pass | P2 | FA-Goal2 |
+| TC93-P | Tombol filter: Instruktur Nasional | Tombol Cari tidak ada dan Reset mengosongkan filter di halaman Instruktur | Memastikan tombol Cari dihapus dan Reset tetap berfungsi | 1. Buka /instruktur/kelulusan/ sebagai Instruktur Nasional<br>2. Periksa area filter<br>3. Isi pencarian (Enter) dan pilih beberapa filter<br>4. Klik Reset | Tidak ada tombol Cari; tombol Reset tampil; setelah Reset kolom pencarian kosong, semua dropdown kembali ke pilihan awal, dan daftar tampil tanpa filter dari halaman 1 | Hasilnya sama | 2.2s | Positive | Pass | P2 | FA-Goal2 |
 
 ### Negative (TCxx-N)
 
 | Test Case ID | Test Scenario | Test Case | Test Case Description | Testing Steps | Expected Result | Actual Result | Comment | Type | Status | Priority | Ref |
 |--------------|---------------|-----------|----------------------|---------------|----------------|---------------|---------|------|--------|----------|-----|
-| TC19-N | Keadaan kosong | Pencarian tanpa kecocokan | Kata kunci yang tidak ada di data menampilkan keadaan kosong | 1. Ketik kata kunci acak yang tidak ada (mis. `zzqxk-no-match`)<br>2. Klik Cari | Tabel tidak berisi baris; tampil pesan keadaan kosong (bukan tabel kosong tanpa pesan, bukan error). ⚠️ Teks pesan belum diketahui (halaman tanpa data sama sekali memakai "Belum ada data kelulusan") | Hasilnya sama | 0.9s | Negative | Pass | P3 | Flow 2, AC-12 |
-| TC20-N | Keadaan kosong | Kombinasi kriteria tanpa irisan | Filter yang valid tetapi tidak punya data bersama menampilkan keadaan kosong | 1. Pilih kombinasi Jenjang dan Pelatihan yang tidak punya data bersama pada seed (mis. jenjang SLB + kursus B)<br>2. Klik Cari | Pesan keadaan kosong tampil; keterangan jumlah tidak menyesatkan (tidak "Menampilkan 1–10") | Hasilnya sama | 0.9s | Negative | Pass | P3 | AC-8, AC-12 |
-| TC21-N | Keamanan input | Payload XSS di kolom Cari | Input skrip di-escape, tidak dieksekusi | 1. Ketik `<script>alert(1)</script>` di kolom Cari<br>2. Klik Cari<br>3. Perhatikan dialog dan isi kolom Cari/halaman | Tidak ada dialog `alert`; teks tampil literal (ter-escape) atau kosong; halaman tidak error 500 | Hasilnya sama | 1.4s | Negative | Pass | P1 | Flow 2 |
-| TC22-N | Keamanan input | Payload SQL injection di kolom Cari | Payload dasar tidak membocorkan data atau memicu error | 1. Ketik `' OR '1'='1` di kolom Cari<br>2. Klik Cari | Hanya baris yang namanya/no. akunnya benar-benar memuat teks itu (umumnya tidak ada); bukan seluruh data; tidak ada error 500 atau pesan SQL | Hasilnya sama | 0.8s | Negative | Pass | P1 | Flow 2 |
+| TC19-N | Keadaan kosong | Pencarian tanpa kecocokan | Kata kunci yang tidak ada di data menampilkan keadaan kosong | 1. Ketik kata kunci acak yang tidak ada (mis. `zzqxk-no-match`)<br>2. Tekan Enter | Tabel tidak berisi baris; tampil pesan keadaan kosong (bukan tabel kosong tanpa pesan, bukan error). ⚠️ Teks pesan belum diketahui (halaman tanpa data sama sekali memakai "Belum ada data kelulusan") | Hasilnya sama | 1.0s | Negative | Pass | P3 | Flow 2, AC-12, FA-Goal3 |
+| TC20-N | Keadaan kosong | Kombinasi kriteria tanpa irisan | Filter yang valid tetapi tidak punya data bersama menampilkan keadaan kosong | 1. Pilih kombinasi Jenjang dan Pelatihan yang tidak punya data bersama pada seed (mis. jenjang SLB + kursus B), satu dropdown demi satu<br>2. Tunggu tabel dimuat ulang | Pesan keadaan kosong tampil; keterangan jumlah tidak menyesatkan (tidak "Menampilkan 1–10") | Hasilnya sama | 1.2s | Negative | Pass | P3 | AC-8, AC-12, FA-Goal1 |
+| TC21-N | Keamanan input | Payload XSS di kolom Cari | Input skrip di-escape, tidak dieksekusi | 1. Ketik `<script>alert(1)</script>` di kolom Cari<br>2. Tekan Enter<br>3. Perhatikan dialog dan isi kolom Cari/halaman | Tidak ada dialog `alert`; teks tampil literal (ter-escape) atau kosong; halaman tidak error 500 | Hasilnya sama | 1.6s | Negative | Pass | P1 | Flow 2, FA-Goal3 |
+| TC22-N | Keamanan input | Payload SQL injection di kolom Cari | Payload dasar tidak membocorkan data atau memicu error | 1. Ketik `' OR '1'='1` di kolom Cari<br>2. Tekan Enter | Hanya baris yang namanya/no. akunnya benar-benar memuat teks itu (umumnya tidak ada); bukan seluruh data; tidak ada error 500 atau pesan SQL | Hasilnya sama | 1.1s | Negative | Pass | P1 | Flow 2, FA-Goal3 |
 | TC23-N | Akses | Peserta membuka halaman Kelulusan langsung | Role non-Admin tidak boleh melihat data kelulusan | 1. Login sebagai Peserta<br>2. Buka `/moderation/kelulusan/` langsung | Akses ditolak (403, 404, atau redirect, KEP-014) tanpa data kelulusan dan bukan 500. ⚠️ Aturan role selain Admin tidak ditulis di tiket; dinilai dari role Admin Pusat sebagai satu-satunya pengguna | Hasilnya sama | 0.4s | Negative | Pass | P1 | AC-1 |
 | TC24-N | Akses | Buka halaman Kelulusan tanpa login | Pengunjung anonim diarahkan ke login | 1. Pada konteks tanpa sesi, buka `/moderation/kelulusan/` | Redirect ke halaman login atau akses ditolak; tidak ada data kelulusan tampil | Hasilnya sama | 0.6s | Negative | Pass | P1 | AC-1 |
 | TC25-N | Parameter | Parameter kursus tidak valid | ID kursus yang tidak ada atau berformat salah tidak menyebabkan error | 1. Buka `?kursus=bukan-uuid`<br>2. Buka `?kursus=00000000-0000-0000-0000-000000000000` | Tidak ada error 500; hasil kosong dengan keadaan kosong atau filter diabaikan (tidak membocorkan data kursus lain secara salah) | Hasilnya sama | 0.8s | Negative | Pass | P2 | AC-7 |
@@ -239,13 +249,14 @@ Feature
 | TC84-N | Instruktur Nasional: endpoint impor | Permintaan impor dari Instruktur Nasional ditolak 403 | Endpoint modal impor, template, dan simpan impor menolak akun Instruktur Nasional, sedangkan Admin dilayani | 1. Sebagai Instruktur Nasional kirim GET /moderation/kelulusan/import/ dan /moderation/kelulusan/import/template/<br>2. Kirim POST /moderation/kelulusan/import/ dengan token CSRF yang sah<br>3. Bandingkan POST yang sama dengan sesi Admin | Ketiganya 403 dan tidak ada data tersimpan; POST yang sama dari Admin dijawab di tingkat aplikasi (400 "Pilih berkas…"), sehingga 403 berasal dari izin, bukan dari CSRF | Hasilnya sama | 1.8s | Negative | Pass | P1 | BS-AC6 |
 | TC85-N | Instruktur Nasional: endpoint sinkronisasi | Permintaan sinkronisasi dari Instruktur Nasional ditolak 403 | Endpoint modal dan kirim sinkronisasi menolak akun Instruktur Nasional | 1. Sebagai Instruktur Nasional kirim GET /moderation/kelulusan/sinkron/<br>2. Kirim POST /moderation/kelulusan/sinkron/ dengan token CSRF yang sah<br>3. Buka Log Pengiriman SIAGA sebagai Admin | GET dan POST dijawab 403; tidak ada entri log pengiriman baru dan jumlah data belum dikirim tidak berubah | Hasilnya sama | 3.3s | Negative | Pass | P1 | BS-AC6 |
 | TC86-N | Instruktur Nasional: halaman admin | Instruktur Nasional membuka halaman Kelulusan admin dan log SIAGA langsung | Halaman admin /moderation/kelulusan/ dan /moderation/log-siaga/kelulusan/ tidak terbuka untuk Instruktur Nasional | 1. Sebagai Instruktur Nasional buka /moderation/kelulusan/<br>2. Buka /moderation/log-siaga/kelulusan/ | Keduanya ditolak (403) tanpa tabel, tombol impor, atau tombol sinkron | Hasilnya sama | 0.6s | Negative | Pass | P2 | BS-AC6, BS-AC7 |
-| TC87-N | Instruktur Nasional: input berbahaya | Payload XSS dan SQL injection di kolom Cari halaman Instruktur | Kolom Cari halaman Instruktur menangani payload sebagai teks | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Cari `<script>alert(1)</script>` lalu `' OR '1'='1` | Tidak ada dialog alert, payload tidak dieksekusi dan tampil sebagai teks; tidak ada baris yang bocor; tidak ada error 500 | Hasilnya sama | 1.9s | Negative | Pass | P2 | BS-AC3 |
+| TC87-N | Instruktur Nasional: input berbahaya | Payload XSS dan SQL injection di kolom Cari halaman Instruktur | Kolom Cari halaman Instruktur menangani payload sebagai teks | 1. Buka menu Kelulusan sebagai Instruktur Nasional<br>2. Cari `<script>alert(1)</script>` lalu `' OR '1'='1` | Tidak ada dialog alert, payload tidak dieksekusi dan tampil sebagai teks; tidak ada baris yang bocor; tidak ada error 500 | Hasilnya sama | 1.6s | Negative | Pass | P2 | BS-AC3 |
+| TC94-N | Pencarian: tanpa Enter | Mengetik di kolom Cari tanpa Enter tidak menjalankan pencarian | Memastikan pencarian hanya dijalankan lewat Enter (atau ikut terkirim saat dropdown dipilih) | 1. Buka /moderation/kelulusan/ sebagai Admin<br>2. Ketik sebagian nama seed di kolom Cari, jangan tekan Enter, tunggu 3 detik<br>3. Ulangi di /instruktur/kelulusan/ sebagai Instruktur Nasional | Halaman tidak dimuat ulang; URL, tabel, dan keterangan jumlah tidak berubah | Hasilnya sama | 8.3s | Negative | Pass | P2 | FA-Goal3 |
 
 ### Edge Case (TCxx-E)
 
 | Test Case ID | Test Scenario | Test Case | Test Case Description | Testing Steps | Expected Result | Actual Result | Comment | Type | Status | Priority | Ref |
 |--------------|---------------|-----------|----------------------|---------------|----------------|---------------|---------|------|--------|----------|-----|
-| TC26-E | Pencarian | Karakter wildcard `%` dan `_` dicari secara harfiah | `%` dan `_` tidak dianggap pola LIKE | 1. Ketik `%` di kolom Cari, klik Cari<br>2. Ketik `_`, klik Cari | Hasil hanya baris yang memuat karakter itu (umumnya kosong); bukan seluruh data | Hasilnya sama | 1.1s | Edge Case | Pass | P2 | AC-5 |
+| TC26-E | Pencarian | Karakter wildcard `%` dan `_` dicari secara harfiah | `%` dan `_` tidak dianggap pola LIKE | 1. Ketik `%` di kolom Cari, tekan Enter<br>2. Ketik `_`, tekan Enter | Hasil hanya baris yang memuat karakter itu (umumnya kosong); bukan seluruh data | Hasilnya sama | 1.5s | Edge Case | Pass | P2 | AC-5, FA-Goal3 |
 | TC27-E | Batas pagination | Halaman terakhir berisi sisa baris | Baris di halaman terakhir kurang dari per_page | 1. Baris per halaman 25<br>2. Buka halaman terakhir (z = 60 → halaman 3) | "Menampilkan 51–60 dari z peserta"; 10 baris bernomor 51–60; tombol berikutnya nonaktif atau tidak ada | Hasilnya sama | 0.9s | Edge Case | Pass | P3 | AC-10 |
 | TC28-E | Batas pagination | Nomor halaman di luar jangkauan | page melebihi jumlah halaman tidak error | 1. Buka `?page=9999` | Tidak ada error 500; halaman kosong dengan pesan atau diarahkan ke halaman valid | Hasilnya sama | 0.4s | Edge Case | Pass | P3 | AC-10 |
 | TC29-E | Batas pagination | per_page di luar pilihan 10/25/50 | Nilai tidak sah tidak memuat seluruh data | 1. Buka `?per_page=1000`<br>2. Buka `?per_page=0` dan `?per_page=abc` | Tidak ada error 500; jumlah baris dibatasi ke pilihan sah (mis. fallback 10) atau diabaikan, tidak memuat ratusan baris sekaligus. ⚠️ Perilaku tidak dirinci tiket | Hasilnya sama | 1.1s | Edge Case | Pass | P2 | AC-10, Constraint 1 |
@@ -261,12 +272,13 @@ Feature
 | TC71-E | Sinkronisasi: idempoten | Kirim ulang setelah semua tersinkron tidak mengirim data lagi | Sisi LMS tidak mengirim ulang data tersinkron; keberadaan duplikat di SIAGA tidak terlihat dari UI | 1. Setelah TC pengiriman sungguhan dan semua data berhasil, klik Sinkronisasi ke SIAGA lagi<br>2. Amati modal dan Log Pengiriman SIAGA | Modal menyatakan semua data sudah tersinkron dan tidak ada entri pengiriman baru; data ganda di SIAGA tidak dapat diamati dari UI LMS (KEP-026) | Hasilnya sama | 1.2s | Edge Case | Pass | P2 | BO-AC9 |
 | TC88-E | Instruktur Nasional: parameter URL | Parameter status sinkron di URL diabaikan | Instruktur Nasional tidak bisa menyaring atau mengintip status sinkron lewat parameter status | 1. Buka /instruktur/kelulusan/?status=belum<br>2. Buka /instruktur/kelulusan/?status=berhasil | Daftar sama dengan tanpa parameter (jumlah peserta tidak berubah); tidak ada penanda status sinkron pada baris atau di halaman | Hasilnya sama | 2.1s | Edge Case | Pass | P2 | BS-AC5 |
 | TC89-E | Instruktur Nasional: parameter URL | Parameter page, per_page, dan kursus tidak valid | Nilai di luar jangkauan tidak menimbulkan error server | 1. Buka /instruktur/kelulusan/?page=9999<br>2. Buka ?per_page=7 dan ?per_page=abc<br>3. Buka ?kursus=bukan-uuid | Halaman tetap terbuka (status < 500), tanpa pesan error teknis | Hasilnya sama | 1.3s | Edge Case | Pass | P3 | BS-AC3 |
+| TC95-E | Filter otomatis: kata kunci | Kata kunci yang belum di-Enter ikut terkirim saat dropdown dipilih | Memastikan pengiriman otomatis tidak membuang isi kolom Cari | 1. Buka /moderation/kelulusan/ sebagai Admin<br>2. Ketik sebagian nama seed tanpa menekan Enter<br>3. Pilih Jenjang SD<br>4. Ulangi di /instruktur/kelulusan/ | Daftar dimuat ulang dengan kata kunci dan jenjang diterapkan bersamaan; kata kunci tetap ada di kolom Cari. ⚠️ Tidak ditulis di tiket; disimpulkan dari To Do 1 (form dikirim otomatis) | Hasilnya sama | 2.0s | Edge Case | Pass | P3 | FA-Goal1 |
 
 ---
 
 ## Test Coverage Analysis
 
-**Prioritas**: P1 22 · P2 52 · P3 13 (rubrik risk-based-prioritization) — P1: TC38-P, TC39-P, TC63-P, TC64-P, TC72-P, TC78-P, TC21-N, TC22-N, TC23-N, TC24-N, TC48-N, TC49-N, TC50-N, TC52-N, TC53-N, TC79-N, TC80-N, TC82-N, TC83-N, TC84-N, TC85-N, TC55-E
+**Prioritas**: P1 24 · P2 55 · P3 14 (rubrik risk-based-prioritization) — P1: TC38-P, TC39-P, TC63-P, TC64-P, TC72-P, TC78-P, TC90-P, TC91-P, TC21-N, TC22-N, TC23-N, TC24-N, TC48-N, TC49-N, TC50-N, TC52-N, TC53-N, TC79-N, TC80-N, TC82-N, TC83-N, TC84-N, TC85-N, TC55-E
 
 ### Functional Coverage
 ✅ **Menu & halaman** - sidebar, kolom tabel, kolom Program berkursus/tanpa kursus, urutan terbaru di atas
@@ -289,7 +301,7 @@ Feature
 
 ## Test Artifacts
 
-### Screenshots — Expected Result dari Positive Test (39 TC)
+### Screenshots — Expected Result dari Positive Test (43 TC)
 
 Bukti visual dari Positive test case; path relatif ke folder `screenshots/` (tracked di git). TC64-P hanya diverifikasi lewat assertion di Log Pengiriman SIAGA.
 
@@ -577,6 +589,32 @@ _Langkah 1: total sama dengan admin_
 
 ![tanpa kontrol impor dan sinkron](./screenshots/positive-TC78-tanpa-kontrol-impor-dan-sinkron.png)
 _Langkah 1: tanpa kontrol impor dan sinkron_
+
+#### TC90-P — Tiap dropdown filter langsung menerapkan hasil di halaman Admin
+
+![filter otomatis admin](./screenshots/positive-TC90-filter-otomatis-admin.png)
+_Langkah 1: filter otomatis admin_
+
+#### TC91-P — Tiap dropdown filter langsung menerapkan hasil di halaman Instruktur
+
+![filter otomatis instruktur](./screenshots/positive-TC91-filter-otomatis-instruktur.png)
+_Langkah 1: filter otomatis instruktur_
+
+#### TC92-P — Tombol Cari tidak ada dan Reset mengosongkan filter di halaman Admin
+
+![sebelum reset admin](./screenshots/positive-TC92-sebelum-reset-admin.png)
+_Langkah 1: sebelum reset admin_
+
+![sesudah reset admin](./screenshots/positive-TC92-sesudah-reset-admin.png)
+_Langkah 2: sesudah reset admin_
+
+#### TC93-P — Tombol Cari tidak ada dan Reset mengosongkan filter di halaman Instruktur
+
+![sebelum reset instruktur](./screenshots/positive-TC93-sebelum-reset-instruktur.png)
+_Langkah 1: sebelum reset instruktur_
+
+![sesudah reset instruktur](./screenshots/positive-TC93-sesudah-reset-instruktur.png)
+_Langkah 2: sesudah reset instruktur_
 
 _(Negative & Edge Case tidak ditampilkan di section ini — verify cukup via assertion. Kalau test fail, Playwright auto-screenshot tersimpan di `test-results/`.)_
 
@@ -1224,6 +1262,42 @@ _(Negative & Edge Case tidak ditampilkan di section ini — verify cukup via ass
 1. ✅ Buka ?page=9999, per_page=7, per_page=abc, kursus tidak valid, page=-1
 
 **Hasil**: Pass
+### TC90-P: Tiap dropdown filter langsung menerapkan hasil di halaman Admin (2.6s)
+**Step-by-Step Execution:**
+1. ✅ Langkah sesuai tabel Test Cases
+
+**Hasil**: Pass
+
+### TC91-P: Tiap dropdown filter langsung menerapkan hasil di halaman Instruktur (2.2s)
+**Step-by-Step Execution:**
+1. ✅ Langkah sesuai tabel Test Cases
+
+**Hasil**: Pass
+
+### TC92-P: Tombol Cari tidak ada dan Reset mengosongkan filter di halaman Admin (2.9s)
+**Step-by-Step Execution:**
+1. ✅ Langkah sesuai tabel Test Cases
+
+**Hasil**: Pass
+
+### TC93-P: Tombol Cari tidak ada dan Reset mengosongkan filter di halaman Instruktur (2.2s)
+**Step-by-Step Execution:**
+1. ✅ Langkah sesuai tabel Test Cases
+
+**Hasil**: Pass
+
+### TC94-N: Mengetik di kolom Cari tanpa Enter tidak menjalankan pencarian (8.3s)
+**Step-by-Step Execution:**
+1. ✅ Langkah sesuai tabel Test Cases
+
+**Hasil**: Pass
+
+### TC95-E: Kata kunci yang belum di-Enter ikut terkirim saat dropdown dipilih (2.0s)
+**Step-by-Step Execution:**
+1. ✅ Langkah sesuai tabel Test Cases
+
+**Hasil**: Pass
+
 ---
 
 ## Technical Implementation Details
@@ -1240,7 +1314,7 @@ _(Negative & Edge Case tidak ditampilkan di section ini — verify cukup via ass
 - `#id_kelulusan_jenjang` (getByLabel Jenjang) - filter Jenjang (`jenjang`)
 - `#id_kelulusan_kursus` (getByLabel Pelatihan) - filter Pelatihan (`kursus`, `none` = tanpa kursus)
 - `#id_kelulusan_per_page` (getByLabel Baris per halaman) - 10/25/50
-- `getByRole('button', { name: 'Cari' })`, `getByRole('link', { name: 'Reset' })` - kirim dan reset
+- Dropdown filter mengirim form sendiri (`@change`), pencarian lewat Enter; `kelulusan-filter-reset` untuk Reset; tombol Cari tidak ada (0016FA)
 - `getByRole('link', { name: 'Kelulusan' })` di sidebar - navigasi menu
 - `getByRole('table')` / `getByRole('columnheader')` / `getByRole('row')` - tabel hasil
 - `getByText(/Menampilkan \d+–\d+ dari \d+ peserta/)` - keterangan pagination
@@ -1257,7 +1331,7 @@ _(Negative & Edge Case tidak ditampilkan di section ini — verify cukup via ass
 ## Quality Metrics
 
 ### Test Reliability
-- **Success Rate**: 100% (69/69)
+- **Success Rate**: 100% (93/93; 28 TC dari run 2026-12-29, 65 dari run 2026-12-22)
 - **Flakiness**: tidak terdeteksi — run penuh sebelum replan (3×, hasil identik) dan run setelah replan stabil
 - **Retry Required**: 0
 
@@ -1293,7 +1367,7 @@ _(Negative & Edge Case tidak ditampilkan di section ini — verify cukup via ass
 
 ## Conclusion
 
-Fitur Kelulusan (tiket 0016BM daftar, 0016BN impor, 0016BO sinkronisasi ke SIAGA) berfungsi sesuai tiket dan keputusan BA pada 69 dari 69 test case (100%), termasuk seluruh 14 TC prioritas P1. Tidak ada temuan terbuka.
+Fitur Kelulusan (tiket 0016BM daftar, 0016BN impor, 0016BO sinkronisasi ke SIAGA) berfungsi sesuai tiket dan keputusan BA pada 93 dari 93 test case (28 dijalankan 2026-12-29 setelah CR 0016FA, 65 dari run 2026-12-22). Filter otomatis, tombol Reset, dan pencarian lewat Enter (tiket 0016FA) sesuai di halaman Admin dan Instruktur. Tidak ada temuan terbuka.
 
 ### Key Results:
 ✅ Daftar, pencarian, filter, dan pagination server-side sesuai tiket
@@ -1311,5 +1385,5 @@ Fitur Kelulusan (tiket 0016BM daftar, 0016BN impor, 0016BO sinkronisasi ke SIAGA
 ---
 
 **Test File Location**: `tests/e2e/0016-kelulusan-admin-test.spec.ts`
-**Test Report Generated**: 2026-12-22
+**Test Report Generated**: 2026-12-29
 **QA Engineer**: Rakib
