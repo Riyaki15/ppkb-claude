@@ -1,0 +1,1215 @@
+{
+ "format": 1,
+ "test": "0025",
+ "tanggal": "2026-12-30",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "0013G3",
+ "tiket": {
+  "0013G3": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "878edd086857",
+   "sections": {
+    "Role User": [
+     "SuperAdmin (Direktorat Pusat)"
+    ],
+    "User Stories": [
+     "Sebagai admin, saya ingin melihat semua paket soal beserta kelengkapan, status, dan publikasinya, serta mengatur paket mana yang muncul di Konten - Program Kursus."
+    ],
+    "Goal / Expected Result": [
+     "Halaman daftar paket soal di menu Data Master. Soal ditulis langsung di dalam paket"
+    ],
+    "URL": [
+     "Data Master › Paket Soal."
+    ],
+    "Fields": [
+     "Kolom tabel: Paket (nama, kode, grup varian), jenis kuis, Jenjang, Soal (jumlah / target + rincian per kompetensi), Status, **Publikasi (Aktif / Tidak aktif)**, Aksi",
+     "Kartu ringkasan: Paket (jumlah paket & total butir), Siap dipakai (+ jumlah paket aktif di konten), Draf, Dipakai",
+     "Filter: kata kunci (nama/kode/grup), status, jenjang, publikasi; tab peruntukan AKG / Pre-test / Post-test / Kuis materi"
+    ],
+    "Flow": [
+     "Admin membuka Data Master › Paket Soal",
+     "Admin menyaring dengan tab jenis kuis, kata kunci, status, jenjang, atau publikasi",
+     "Admin menyalakan/mematikan saklar Publikasi pada paket yang Siap dipakai atau Dipakai",
+     "Klik \"Kelola Soal\" / \"Lihat Soal\" membuka halaman soal paket; klik \"Edit\" membuka Pengaturan Paket; \"Tambah Paket\" membuka form paket baru"
+    ],
+    "Constraint": [
+     "Status (Draf / Siap dipakai / Dipakai) dihitung otomatis; Publikasi diatur manual oleh admin",
+     "Siap dipakai belum tentu muncul di konten: hanya paket berpublikasi **Aktif** yang muncul sebagai pilihan Quiz di Konten - Program Kursus",
+     "Paket berstatus Draf tidak bisa diaktifkan",
+     "Paket baru dan hasil duplikat berpublikasi Tidak aktif",
+     "Semua soal pilihan ganda A–E"
+    ],
+    "To Do": [
+     "API list paket dengan filter & hitungan per tab",
+     "Field publikasi (aktif) pada paket + API ubah publikasi",
+     "Halaman daftar + kartu ringkasan + filter + tab + saklar publikasi",
+     "Penanda peringatan bila komposisi varian dalam satu grup berbeda"
+    ],
+    "Acceptance Criteria": [
+     "Tabel menampilkan nama, kode, grup varian, jenis kuis, jenjang, jumlah soal, status, dan publikasi setiap paket",
+     "Kolom Soal menampilkan \"jumlah / target\" bila paket punya target; paket non-AKG tanpa target hanya menampilkan jumlah soal",
+     "Rincian per kompetensi menampilkan jumlah soal, ditambah target bila diisi; paket tanpa soal dan tanpa target bertuliskan \"tanpa target\"",
+     "Kolom Publikasi menampilkan saklar dengan label Aktif / Tidak aktif untuk paket berstatus Siap dipakai atau Dipakai",
+     "Paket berstatus Draf menampilkan \"Belum bisa diaktifkan\" tanpa saklar",
+     "Menyalakan saklar membuat paket Aktif dan tampil notifikasi bahwa paket muncul di Konten - Program Kursus; mematikannya membuat Tidak aktif dan paket disembunyikan dari konten",
+     "Paket baru dan paket hasil duplikat berpublikasi Tidak aktif",
+     "Paket yang berubah kembali menjadi Draf otomatis menjadi Tidak aktif",
+     "Filter publikasi (Semua / Aktif / Tidak aktif) bisa dikombinasikan dengan filter lain",
+     "Kartu Siap dipakai menampilkan jumlah paket yang aktif di konten",
+     "Paket yang berlaku untuk PAUD, DASMEN, dan DIKSUS sekaligus ditampilkan sebagai \"Semua jenjang\"",
+     "Kartu ringkasan menampilkan jumlah paket, total butir, jumlah Siap dipakai, Draf, dan Dipakai sesuai data",
+     "Tab jenis kuis (Semua, AKG, Pre-test, Post-test, Kuis materi) menyaring tabel dan menampilkan jumlah paket per tab",
+     "Pencarian mencocokkan nama, kode, dan grup varian tanpa membedakan huruf besar/kecil",
+     "Paket berstatus Dipakai menampilkan jumlah peserta dan tombol \"Lihat Soal\"; paket lain menampilkan \"Kelola Soal\"",
+     "Paket yang komposisi kompetensinya berbeda dengan varian lain dalam grup yang sama diberi peringatan",
+     "Bila tidak ada paket yang cocok, tampil pesan kosong \"Tidak ada paket yang cocok\""
+    ],
+    "Evidence Expected Result": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/579d7da5-10f2-450d-a666-7855a50c8a61.png)"
+    ]
+   }
+  },
+  "0013G4": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "650543c9282c",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai admin, saya ingin membuat dan mengatur paket soal, termasuk kompetensi yang dinilai dan target jumlah soalnya, supaya paket bisa dipakai di Quiz dan skornya bisa dihitung per kompetensi."
+    ],
+    "Goal / Expected Result": [
+     "Modal Tambah Paket dan Pengaturan Paket."
+    ],
+    "URL": [
+     "Data Master › Paket Soal › Tambah Paket / Edit."
+    ],
+    "Fields": [
+     "Nama paket (wajib, maks. 150)",
+     "Kode (wajib, unik, maks. 40, disimpan huruf besar)",
+     "Jenis Kuis : AKG / Pre-test / Post-test / Kuis materi",
+     "Berlaku untuk jenjang (wajib, min. 1): PAUD, DASMEN, DIKSUS + pilihan \"Semua jenjang\"",
+     "Grup varian (opsional, jika sudah ada yang tersimpan ambil dari grup yang sudah ada sebelumnya)",
+     "Kompetensi yang dinilai & target soal: kategori dari Data Master › Kompetensi › Kategori Kompetensi, total dihitung otomatis. **Wajib untuk AKG** (min. 1 kompetensi, target min. 1). **Opsional untuk Pre-test, Post-test, dan Kuis materi**; bila diisi, target hanya panduan"
+    ],
+    "Flow": [
+     "Tambah: isi form → Simpan → langsung diarahkan ke halaman Kelola Soal paket baru",
+     "Edit: ubah isian → Simpan",
+     "Hapus: konfirmasi → paket dan seluruh soalnya terhapus"
+    ],
+    "Constraint": [
+     "Paket AKG **dan paket yang berlaku untuk semua jenjang** (PAUD, DASMEN, DIKSUS sekaligus) hanya menampilkan Pedagogik & Profesional, apa pun jenis kuis nya. Paket untuk satu atau dua jenjang boleh memakai semua kategori",
+     "Paket AKG baru default berlaku untuk semua jenjang, dengan Pedagogik dan Profesional masing-masing 25 soal",
+     "Paket non-AKG baru dimulai tanpa kompetensi dan target",
+     "Paket non-AKG tanpa kompetensi yang dicentang: butir soal boleh memakai kategori kompetensi yang diizinkan (Pedagogik & Profesional)",
+     "Paket yang sudah dikerjakan peserta: hanya nama dan grup varian yang bisa diubah; tombol Hapus nonaktif",
+     "Butir soal hanya ditandai sampai Kompetensi, tanpa Materi"
+    ],
+    "To Do": [
+     "API create/update/delete paket + validasi kode unik",
+     "Modal form dengan perhitungan total target otomatis",
+     "Penyaringan kategori kompetensi berdasarkan jenis kuis dan jenjang"
+    ],
+    "Acceptance Criteria": [
+     "Nama paket, kode, dan jenjang wajib diisi; pesan error tampil di field yang salah",
+     "Kode yang sudah dipakai paket lain ditolak dengan pesan \"Kode sudah dipakai\"",
+     "Centang \"Semua jenjang\" mencentang PAUD, DASMEN, dan DIKSUS; mencentang sebagian membuat pilihan itu setengah tercentang",
+     "Daftar kompetensi diambil dari Kategori Kompetensi di Data Master.",
+     "Bila jenis kuis AKG, hanya Pedagogik dan Profesional yang tampil; kategori lain disembunyikan dan dilepas centangnya",
+     "Bila paket berlaku untuk semua jenjang (PAUD, DASMEN, dan DIKSUS), hanya Pedagogik dan Profesional yang tampil apa pun jenis kuis; kategori lain disembunyikan dan dilepas centangnya",
+     "Melepas salah satu jenjang dari \"Semua jenjang\" pada paket non-AKG menampilkan kembali semua kategori kompetensi (Pedagogik, Profesional)",
+     "Bila jenis kuis AKG, minimal satu kompetensi wajib dicentang dan target tiap kompetensi minimal 1; tanda wajib (*) tampil",
+     "Bila jenis kuis Pre-test, Post-test, atau Kuis materi, kompetensi dan target boleh dikosongkan; tanda wajib (*) tidak tampil dan paket tetap bisa disimpan",
+     "Keterangan di bawah isian berubah sesuai jenis kuis dan jenjang (wajib untuk AKG; opsional untuk non-AKG; hanya Pedagogik & Profesional untuk semua jenjang)",
+     "Input target hanya aktif untuk kompetensi yang dicentang dan total soal terhitung otomatis; tanpa target tampil \"tanpa target\"",
+     "Grup varian menawarkan nama grup yang sudah ada",
+     "Setelah paket baru disimpan, admin diarahkan ke halaman Kelola Soal paket tersebut; paket baru berpublikasi Tidak aktif",
+     "Pada paket yang terpasang di Quiz, simpan Pengaturan Paket yang membuat paket kembali Draf (mis. mengubah target) ditolak dengan pesan di dalam form, dan tombol Hapus nonaktif",
+     "Pada paket yang sudah dikerjakan peserta, kode, jenis kuis, jenjang, dan target terkunci, dan tombol Hapus nonaktif",
+     "Hapus paket meminta konfirmasi dan menghapus seluruh soal di dalamnya"
+    ],
+    "Evidence Expected Result": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/2bedbca1-2026-4c48-8b42-872596db631a.png)"
+    ]
+   }
+  },
+  "0013G5": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "48a803ac49a6",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai admin, saya ingin menulis dan merapikan butir soal pilihan ganda langsung di dalam paket, dengan setiap butir ditandai kompetensinya."
+    ],
+    "Goal / Expected Result": [
+     "Halaman Kelola Soal berisi daftar kartu soal dan form Tambah/Edit Soal."
+    ],
+    "URL": [
+     "Data Master › Paket Soal › [kode paket]."
+    ],
+    "Fields": [
+     "Kompetensi (wajib, hanya kompetensi yang dinilai di paket)",
+     "Pertanyaan (wajib, maks. 2000)",
+     "Pilihan A–E (kelimanya wajib, maks. 500) + penanda kunci (wajib, satu)",
+     "Pembahasan (opsional, maks. 1000)"
+    ],
+    "Flow": [
+     "Tambah Soal → isi → Simpan, atau \"Simpan & tambah lagi\" untuk lanjut ke soal berikutnya",
+     "Per kartu soal: ↑ ↓ (ubah urutan), Edit, Hapus",
+     "Tab kompetensi dan pencarian teks untuk menyaring kartu"
+    ],
+    "Constraint": [
+     "Tanpa field Materi; butir cukup ditandai Kompetensi",
+     "Soal boleh melebihi target (tidak diblokir); kelebihan ditangani oleh pengecekan kelayakan paket",
+     "Paket berstatus Dipakai tidak menampilkan tombol ubah apa pun"
+    ],
+    "To Do": [
+     "API CRUD butir soal + urutan",
+     "Kartu soal (nomor, chip kompetensi, teks, pilihan dengan kunci disorot, pembahasan)",
+     "Modal Tambah/Edit Soal dengan validasi",
+     "Tab kompetensi + pencarian teks soal/pilihan"
+    ],
+    "Acceptance Criteria": [
+     "Kartu soal menampilkan nomor urut, chip kompetensi, teks pertanyaan, pilihan A–E dengan kunci disorot, dan pembahasan bila ada",
+     "Form menolak simpan bila kompetensi kosong, pertanyaan kosong, ada pilihan kosong, ada dua pilihan yang sama persis, atau kunci belum ditandai",
+     "Dropdown kompetensi berisi kompetensi yang dicentang di paket; untuk paket non-AKG tanpa kompetensi, berisi Pedagogik dan Profesional. BTQ dan Umum tidak pernah tampil",
+     "Form tidak memiliki field Materi",
+     "\"Simpan & tambah lagi\" menyimpan soal lalu membuka form baru dengan kompetensi yang sama",
+     "Edit menyimpan perubahan pada soal yang sama tanpa mengubah nomornya",
+     "Hapus meminta konfirmasi yang menyebut nomor dan kompetensi soal",
+     "Tombol ↑ dan ↓ menukar urutan soal; ↑ nonaktif pada soal pertama dan ↓ nonaktif pada soal terakhir",
+     "Tab kompetensi menampilkan kompetensi yang dicentang di paket atau yang sudah memiliki soal, beserta jumlah soalnya",
+     "Pencarian mencocokkan teks pertanyaan dan teks pilihan",
+     "Paket tanpa soal menampilkan pesan kosong dengan tombol Tambah Soal"
+    ],
+    "Evidence Expected Result": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/116aaa09-8d5c-4207-aae0-c9a598d47960.png)",
+     "Tambah Soal",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/78015511-cc55-4acc-ae82-db9cd0381d2d.png)"
+    ]
+   }
+  },
+  "0013G6": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "c3303a7da1cb",
+   "sections": {
+    "Role User": [
+     "SuperAdmin (Direktorat Pusat)"
+    ],
+    "User Stories": [
+     "Sebagai admin pusat, saya ingin sistem memberi tahu apakah paket sudah layak dipakai, saya sendiri yang memutuskan kapan paket layak itu ditampilkan di Konten - Program Kursus, dan Quiz yang sudah memakai paket tidak pernah menunjuk ke paket yang rusak."
+    ],
+    "Goal / Expected Result": [
+     "Panel Komposisi dan Kelayakan paket di halaman Kelola Soal, status paket otomatis, saklar publikasi, dan perlindungan paket yang sudah terpasang di Quiz."
+    ],
+    "URL": [
+     "Data Master › Paket Soal › [kode paket], panel samping dan kepala halaman. Acuan tampilan: prototipe `master-paket-soal-prototype.html`."
+    ],
+    "Fields": [
+     "Komposisi per kompetensi: jumlah soal / target (bar) bila target diisi, atau jumlah soal saja bila tanpa target",
+     "Total: jumlah soal / total target, atau jumlah soal saja",
+     "Checklist kelayakan + keterangan status dan publikasi",
+     "Saklar Publikasi (Aktif / Tidak aktif) di samping status, untuk paket yang tidak Draf",
+     "Peringatan \"terpasang di N Quiz\" beserta daftar Quiz-nya"
+    ],
+    "Flow": [
+     "Setiap kali soal atau pengaturan paket berubah, komposisi, checklist, dan status dihitung ulang",
+     "Bila paket Aktif kembali menjadi Draf, publikasinya otomatis dimatikan dan admin diberi tahu",
+     "Bila paket terpasang di Quiz dan perubahan akan membuatnya Draf, perubahan dibatalkan dan admin diberi tahu alasannya",
+     "Klik \"tampilkan\" pada butir belum lengkap → tab \"Belum lengkap\" menyaring kartu bermasalah"
+    ],
+    "Constraint": [
+     "**AKG**: Siap dipakai bila total soal dan jumlah soal tiap kompetensi sama persis dengan target, dan semua soal lengkap",
+     "**Pre-test, Post-test, Kuis materi**: Siap dipakai bila berisi minimal 1 soal dan semua soal lengkap; target (bila diisi) hanya panduan",
+     "Dipakai bila paket sudah dikerjakan peserta; selain itu Draf",
+     "**Status kelayakan terpisah dari publikasi.** Pilihan paket di Quiz (Konten - Program Kursus) hanya berisi paket yang tidak Draf **dan** Aktif",
+     "**Menonaktifkan paket hanya menyembunyikannya dari pilihan Quiz baru.** Quiz yang sudah memakai paket tetap berjalan, termasuk peserta yang sedang mengerjakan",
+     "**Paket terpasang** = sudah dipilih di minimal satu Quiz tetapi belum dikerjakan peserta. Soalnya tetap boleh diperbaiki dan langsung berlaku di Quiz tersebut, tetapi perubahan yang membuat paket kembali Draf ditolak, dan paket tidak bisa dihapus. Untuk perubahan besar, admin menduplikat paket",
+     "Kelebihan soal tidak diblokir pada paket yang belum terpasang"
+    ],
+    "To Do": [
+     "Fungsi kelayakan di backend dengan aturan berbeda untuk AKG dan non-AKG (dipakai daftar paket, halaman soal, dan pemilih paket di Quiz)",
+     "Filter pemilih paket di Quiz: status bukan Draf dan publikasi Aktif; Quiz yang sudah ada tetap memakai paketnya walau paket dinonaktifkan",
+     "Relasi paket ↔ Quiz untuk menghitung \"terpasang\"",
+     "Validasi di backend: tolak simpan bila paket terpasang dan hasil perubahan berstatus Draf (berlaku untuk tambah, edit, hapus, duplikat soal, import, salin, dan pengaturan paket)",
+     "Penonaktifan otomatis saat paket kembali Draf",
+     "Panel komposisi + checklist + penanda masalah per kartu + saklar publikasi + peringatan terpasang"
+    ],
+    "Acceptance Criteria": [
+     "Untuk kompetensi yang punya target, bar komposisi menampilkan jumlah soal / target; untuk kompetensi tanpa target hanya jumlah soal",
+     "Bar berwarna merah bila jumlah soal melebihi target",
+     "Kartu soal yang teksnya kosong, pilihannya ada yang kosong, kuncinya belum dipilih, atau kompetensinya tidak boleh dipakai di paket diberi label masalah",
+     "Tab \"Belum lengkap\" hanya muncul bila ada soal bermasalah dan menyaring kartu tersebut",
+     "Paket AKG: checklist memuat total soal sama dengan target, jumlah per kompetensi sama dengan target, dan semua soal lengkap; status Siap dipakai hanya bila ketiganya terpenuhi",
+     "Paket Pre-test, Post-test, dan Kuis materi: checklist memuat \"berisi minimal 1 soal\" dan \"semua soal lengkap\"; status Siap dipakai bila keduanya terpenuhi, walaupun jumlah soal belum atau melebihi target",
+     "Pada paket non-AKG yang mengisi target, checklist menyebut target sebagai panduan yang tidak wajib",
+     "Paket yang sudah dikerjakan peserta berstatus Dipakai apa pun isi checklist-nya",
+     "Saklar Publikasi tampil di kepala halaman untuk paket Siap dipakai atau Dipakai, dan tidak tampil untuk paket Draf",
+     "Keterangan status membedakan \"Siap dipakai & Aktif\" (muncul di Quiz) dan \"Siap dipakai, belum aktif\" (tidak muncul di Quiz)",
+     "Pemilih paket saat membuat Quiz di Konten - Program Kursus hanya menampilkan paket yang tidak Draf dan berpublikasi Aktif",
+     "Menonaktifkan paket tidak mengubah Quiz yang sudah memakainya; Quiz itu tetap bisa dibuka dan dikerjakan, dan notifikasi menyebut jumlah Quiz yang tetap berjalan",
+     "Bila perubahan soal atau pengaturan membuat paket Aktif kembali Draf, publikasinya otomatis menjadi Tidak aktif dan tampil notifikasi",
+     "Paket yang terpasang di Quiz menampilkan peringatan berisi jumlah dan nama Quiz di halaman soal, serta keterangan \"terpasang di N Quiz\" di daftar paket",
+     "Pada paket terpasang, perbaikan yang tidak mengubah kelengkapan (mis. memperbaiki teks soal atau pilihan) tersimpan dan langsung berlaku",
+     "Pada paket terpasang, perubahan yang membuat paket Draf (mis. menghapus soal AKG, menambah soal melebihi target AKG, mengosongkan kunci) ditolak, data dikembalikan seperti semula, dan alasan penolakan ditampilkan",
+     "Penolakan berlaku sama untuk tambah, edit, hapus, duplikat soal, import Excel, salin dari paket lain, dan simpan Pengaturan Paket, termasuk bila dipanggil langsung lewat API",
+     "Tombol Hapus paket nonaktif pada paket yang terpasang di Quiz",
+     "Status dan publikasi di halaman soal sama dengan di daftar paket",
+     "Notifikasi \"Jumlah soal sudah sesuai target\" tampil saat soal yang menggenapi target ditambahkan"
+    ],
+    "Evidence Expected Result": [
+     "Kompetensi target soal yang tidak terisi dan tidak checklist",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/af50b0ce-3037-4145-8c46-5fd3343d9ba8.png)",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/83e72c32-e264-4585-bb3e-84f741214779.png)",
+     "Kompetensi target soal yang terisi dan ter checklist & khusus AKG wajib mengisi target kompetensi",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/3be74089-101b-4539-a516-678617651bd1.png)",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/974b35a8-90a8-4e66-9320-9bbae5295559.png)"
+    ]
+   }
+  },
+  "0013G7": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "35116a3d2202",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai admin pusat, saya ingin memasukkan banyak soal sekaligus dari Excel yang disusun tim materi, supaya tidak perlu mengetik 50 soal satu per satu."
+    ],
+    "Goal / Expected Result": [
+     "Modal Import Soal dari Excel di halaman Kelola Soal."
+    ],
+    "URL": [
+     "Data Master › Paket Soal › [kode paket]"
+    ],
+    "Fields": [
+     "Template .xlsx kolom: No, Pertanyaan, A, B, C, D, E, Kunci, Kompetensi, Pembahasan",
+     "Unggah berkas (seret atau pilih)",
+     "Cara memasukkan: Tambahkan ke soal yang ada / Ganti semua soal"
+    ],
+    "Flow": [
+     "Unduh template → isi → unggah → sistem membaca dan menampilkan ringkasan baris diterima & ditolak → klik Import"
+    ],
+    "Constraint": [
+     "Kolom Kompetensi hanya menerima kompetensi yang dinilai di paket",
+     "Tidak tersedia untuk paket berstatus Dipakai"
+    ],
+    "To Do": [
+     "Generate template .xlsx",
+     "Parser + validasi per baris (aturan sama dengan form Tambah Soal)",
+     "Pratinjau hasil baca dan proses import"
+    ],
+    "Acceptance Criteria": [
+     "Template .xlsx bisa diunduh dengan kolom No, Pertanyaan, A–E, Kunci, Kompetensi, Pembahasan",
+     "Kolom Kompetensi menerima kompetensi yang dicentang di paket; untuk paket non-AKG tanpa kompetensi, menerima Pedagogik dan Profesional. Nilai lain (mis. BTQ, Umum) ditolak",
+     "Setelah berkas diunggah, tampil nama berkas, jumlah baris terbaca, jumlah soal siap di-import beserta rincian per kompetensi",
+     "Baris yang ditolak ditampilkan dengan nomor baris dan alasannya (mis. kunci kosong, pilihan kosong, kompetensi tidak boleh dipakai di paket)",
+     "Baris yang ditolak tidak ikut di-import; baris yang valid tetap bisa di-import",
+     "Mode \"Tambahkan\" menambah soal di belakang soal yang ada; mode \"Ganti semua\" menghapus soal lama lalu memasukkan hasil import",
+     "Tombol Import nonaktif sebelum ada berkas yang terbaca",
+     "Pada paket yang terpasang di Quiz, import yang membuat paket kembali Draf ditolak, soal lama tetap utuh, dan alasannya tampil di modal import",
+     "Setelah import, halaman Kelola Soal, komposisi, dan status paket langsung diperbarui",
+     "Menu Import tidak tersedia pada paket berstatus Dipakai"
+    ]
+   }
+  },
+  "00149K": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "90d97d304c09",
+   "sections": {
+    "Role User": [
+     "Admin / pengelola konten yang memiliki akses ke menu Paket Soal."
+    ],
+    "User Stories": [
+     "Sebagai admin, saya ingin dapat menghapus Paket Soal yang tidak diperlukan dari menu Aksi di daftar Paket Soal. Dengan begitu data tetap rapi. Paket Soal yang sudah dipakai di Program Kursus atau sudah dikerjakan peserta tidak boleh terhapus, supaya data program dan hasil pengerjaan peserta tetap aman."
+    ],
+    "Goal / Expected Result": [
+     "Menu Aksi pada daftar Paket Soal memiliki opsi **Hapus**.",
+     "Paket Soal hanya dapat dihapus jika memenuhi dua syarat:",
+     "Belum dipakai/ditautkan di Program Kursus mana pun.",
+     "Belum ada peserta yang mengerjakan paket soal tersebut di Program Kursus.",
+     "Jika syarat tidak terpenuhi, penghapusan ditolak dengan pesan yang jelas."
+    ],
+    "URL": [
+     "https://ppkb-pai.internal.impstudio.id/moderation/paket-soal/"
+    ],
+    "Fields": [
+     "Aksi: **Hapus** (tombol/menu pada setiap baris Paket Soal)",
+     "Dialog konfirmasi hapus: pesan konfirmasi, tombol *Batal* dan *Hapus*",
+     "Pesan sukses dan pesan peringatan (alasan penolakan)"
+    ],
+    "Flow": [
+     "User membuka menu Paket Soal.",
+     "User memilih Aksi → Hapus pada salah satu Paket Soal.",
+     "Sistem menampilkan dialog konfirmasi.",
+     "User mengonfirmasi.",
+     "Sistem memvalidasi:",
+     "Apakah Paket Soal dipakai di Program Kursus?",
+     "Apakah sudah ada peserta yang mengerjakan Paket Soal di Program Kursus?",
+     "Jika kedua pengecekan negatif, sistem menghapus Paket Soal, menampilkan pesan sukses, dan memuat ulang daftar.",
+     "Jika salah satu positif, sistem membatalkan penghapusan dan menampilkan pesan error sesuai penyebab."
+    ],
+    "Constraint": [
+     "Validasi harus dilakukan di sisi server (backend), bukan hanya di UI.",
+     "Paket Soal yang sudah dipakai di Program Kursus atau sudah dikerjakan peserta tidak boleh terhapus.",
+     "Penghapusan tidak boleh merusak data lain. Jika Paket Soal punya relasi turunan, misalnya soal di dalam paket, perlakuannya harus konsisten (hapus relasi atau soft delete sesuai pola yang sudah ada).",
+     "Hanya role yang berwenang yang dapat melihat dan menjalankan aksi Hapus."
+    ],
+    "To Do": [
+     "Tambahkan opsi Hapus pada menu Aksi daftar Paket Soal.",
+     "Buat dialog konfirmasi hapus.",
+     "Buat endpoint/proses hapus Paket Soal.",
+     "Tambahkan validasi: Paket Soal belum dipakai di Program Kursus.",
+     "Tambahkan validasi: belum ada peserta yang mengerjakan Paket Soal di Program Kursus.",
+     "Tampilkan pesan sukses dan pesan error yang sesuai.",
+     "Lakukan pengujian untuk semua skenario (bisa dihapus, dipakai di Program Kursus, sudah dikerjakan peserta)."
+    ],
+    "Acceptance Criteria": [
+     "Opsi Hapus muncul di menu Aksi setiap Paket Soal.",
+     "Paket Soal yang belum dipakai di Program Kursus dan belum dikerjakan peserta berhasil dihapus setelah konfirmasi, dan hilang dari daftar.",
+     "Paket Soal yang sudah dipakai di Program Kursus gagal dihapus dan menampilkan pesan error yang jelas.",
+     "Paket Soal yang sudah dikerjakan peserta di Program Kursus gagal dihapus dan menampilkan pesan error yang jelas.",
+     "Membatalkan dialog konfirmasi tidak menghapus data.",
+     "Validasi tetap berlaku jika endpoint dipanggil langsung, tanpa lewat UI."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0014DN": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "234c6d392d24",
+   "sections": {
+    "User Story": [
+     "Sebagai pengelola paket soal, saya ingin menambah dan menghapus pilihan jawaban pada setiap soal di Paket Soal secara dinamis, sehingga jumlah pilihan jawaban dapat disesuaikan dengan kebutuhan pertanyaan."
+    ],
+    "Role User": [
+     "Admin"
+    ],
+    "Link Halaman": [
+     "https://ppkb-pai.internal.impstudio.id/moderation/paket-soal/7/"
+    ],
+    "Current Condition": [
+     "Ada tulisan \"None\" pada opsi jawaban",
+     "Ada Opsi jawaban E di section Pilihan Jawaban-"
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/bbd721ee-10f6-4e41-a21e-4747bc15982d.png)"
+    ],
+    "Goal / Expected Result": [
+     "Tulisan 'None\" di hapus saja",
+     "Setiap pertanyaan memiliki **4 pilihan jawaban default yang wajib ada** dan tidak dapat dihapus.",
+     "Tersedia tombol **Tambah Jawaban** untuk menambah pilihan jawaban ke-5 dan seterusnya.",
+     "Pilihan jawaban tambahan (di atas 4) memiliki tombol **Hapus**. Tombol hapus tidak tampil atau nonaktif untuk 4 pilihan pertama.",
+     "Validasi: 4 pilihan pertama wajib diisi dan jumlah pilihan tidak boleh kurang dari 4. Pilihan tambahan yang dibiarkan kosong tidak dapat disimpan atau diabaikan.",
+     "Pilihan jawaban yang ditandai sebagai kunci jawaban tidak dapat dihapus sebelum kunci diganti. Jika tidak, tampilkan peringatan.",
+     "Data pilihan jawaban (termasuk yang tambahan) tersimpan dengan benar. Saat form dibuka kembali, semua pilihan tampil sesuai data tersimpan.",
+     "Data pertanyaan lama yang berisi 4 pilihan tetap tampil normal dan tidak terdampak."
+    ],
+    "To Do": []
+   }
+  },
+  "0014EA": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "2e9423740069",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai Admin, saya ingin kotak pilihan jawaban pada modal Tambah Soal tampil kosong, agar saya dapat mengisi pilihan jawaban tanpa menghapus teks \"None\" dan tidak mendapat pesan error yang membingungkan saat menyimpan.",
+     "**[BUG] Paket Soal - Halaman Tambah Soal - Tulisan \"None\" pada pilihan jawaban**"
+    ],
+    "Current Condition": [
+     "Saat modal Tambah Soal dibuka, setiap kotak pilihan jawaban (A–E) berisi teks \"None\", bukan kosong",
+     "Bila admin langsung menyimpan, semua pilihan bernilai \"None\" sehingga ditolak dengan pesan \"Pilihan B sama dengan A\" yang membingungkan"
+    ],
+    "Goal / Expected Result": [
+     "Kotak pilihan jawaban pada form baru tampil kosong (hanya placeholder \"Pilihan A\", \"Pilihan B\", …)",
+     "Tidak ada teks \"None\" di mana pun pada modal Tambah Soal"
+    ],
+    "URL": [
+     "/moderation/paket-soal/<id>/ → tombol \"+ Tambah Soal\""
+    ],
+    "Fields": [],
+    "Flow": [
+     "Login sebagai Admin",
+     "Buka Data Master › Paket Soal, pilih salah satu paket (/moderation/paket-soal/7/)",
+     "Klik tombol \"+ Tambah Soal\"",
+     "Lihat bagian Pilihan jawaban: setiap kotak berisi teks \"None\""
+    ],
+    "Constraint": [
+     "Environment: Staging",
+     "Priority: Normal",
+     "Level developer: Senior (bagusyuli@impstudio.co.id). Story Point 1: perbaikan nilai awal input, sangat sederhana",
+     "Penyebab: `PaketQuestionForm.letter_fields` mengirim `field.value() or field.initial` (keduanya None pada form baru), lalu template mencetaknya ke atribut `value`",
+     "Evidence: lampirkan screenshot dari tiket asal \"LMS - Paket Soal - Halaman Tambah Soal\""
+    ],
+    "To Do": [
+     "Perbaiki `PaketQuestionForm.letter_fields` agar nilai awal berupa string kosong (bukan None) pada form baru",
+     "Pastikan template tidak mencetak \"None\" ke atribut `value`",
+     "Tambah test regresi untuk respons modal Tambah Soal"
+    ],
+    "Acceptance Criteria": [
+     "[ ] Modal Tambah Soal tidak menampilkan teks \"None\" pada pilihan jawaban",
+     "[ ] Form Edit Soal tetap menampilkan pilihan tersimpan",
+     "[ ] Test regresi: respons modal Tambah Soal tidak mengandung \"None\""
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0014EB": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "7721e571bade",
+   "sections": {
+    "Role User": [
+     "Admin (pengelola paket soal)"
+    ],
+    "User Stories": [
+     "Sebagai Admin pengelola paket soal, saya ingin menambah dan menghapus pilihan jawaban pada setiap soal secara dinamis agar jumlah pilihan dapat disesuaikan dengan kebutuhan pertanyaan"
+    ],
+    "Goal / Expected Result": [
+     "Setiap soal memiliki 4 pilihan default (A–D) yang wajib diisi dan tidak dapat dihapus",
+     "Tombol \"+ Tambah Jawaban\" menambah pilihan ke-5 dan seterusnya (maksimal 26, A–Z)",
+     "Pilihan tambahan (di atas 4) memiliki tombol Hapus; A–D tidak memiliki tombol Hapus",
+     "Pilihan yang ditandai sebagai kunci jawaban tidak dapat dihapus sebelum kunci dipindah; tampil peringatan \"Pilihan X adalah kunci jawaban. Pindahkan kunci ke pilihan lain sebelum menghapus.\"",
+     "Semua pilihan (termasuk tambahan) tersimpan dan tampil kembali sesuai data saat form dibuka lagi",
+     "Data soal lama (5 pilihan) tetap tampil normal; pilihan E menjadi pilihan tambahan yang boleh dihapus",
+     "Import Excel: kolom A–D wajib, E dan kolom huruf berikutnya (F, G, …) opsional; kunci harus menunjuk pilihan yang terisi",
+     "Kuis yang memakai paket ikut mengikuti jumlah pilihan baru lewat sinkronisasi paket"
+    ],
+    "URL": [
+     "/moderation/paket-soal/<id>/ (Kelola Soal → modal Tambah Soal / Edit Soal)",
+     "/moderation/paket-soal/<id>/import/ (Import Excel)"
+    ],
+    "Fields": [
+     "Pilihan jawaban (`choice_text`): dinamis, minimal 4 (A–D) wajib diisi, maksimal 26 (A–Z)",
+     "Kunci jawaban (`correct_choice`): radio, wajib ditandai pada salah satu pilihan terisi",
+     "Tombol \"+ Tambah Jawaban\" dan tombol Hapus (hanya untuk pilihan di atas 4)"
+    ],
+    "Flow": [
+     "Admin membuka Kelola Soal → modal Tambah Soal / Edit Soal",
+     "Form menampilkan 4 pilihan kosong A–D tanpa tombol Hapus",
+     "Admin klik \"+ Tambah Jawaban\" untuk menambah pilihan E, F, … (masing-masing punya tombol Hapus)",
+     "Admin menandai kunci jawaban; menghapus pilihan kunci menampilkan peringatan dan pilihan tidak terhapus",
+     "Admin simpan; sistem memvalidasi lalu menyimpan ke `options` + `answer_key`",
+     "Alternatif: Admin import Excel (A–D wajib, E dan seterusnya opsional)"
+    ],
+    "Constraint": [
+     "Kondisi saat ini: setiap soal wajib tepat 5 pilihan (A–E), tanpa tombol tambah/hapus; model menyimpan 5 kolom tetap (choice_a..choice_e) dan kunci hanya a–e; Import Excel mewajibkan kolom A–E terisi",
+     "Bukti kondisi saat ini: lampirkan screenshot dari tiket asal \"LMS - Paket Soal - Halaman Tambah Soal\"",
+     "Validasi: minimal 4 pilihan, pilihan tambahan kosong ditolak (\"Pilihan E masih kosong. Isi atau hapus pilihan tersebut.\"), pilihan duplikat ditolak, kunci wajib ditandai",
+     "Migrasi data lama tidak boleh menghilangkan data (reversible)",
+     "Priority: Normal",
+     "Story Point: 5 (Senior — perubahan model + migrasi data, form dinamis, import, dan sinkronisasi kuis)"
+    ],
+    "To Do": [
+     "Buat `apps/core/answer_choices.py` (MIN_CHOICES=4, MAX_CHOICES=26, CHOICE_MAX_LENGTH, choice_letter); `quizzes/services/choice_inputs.py` memakai konstanta ini",
+     "Model `PaketSoalQuestion`: ganti `choice_a..choice_e` dengan `options` (JSONField list), `answer_key` huruf a–z tanpa choices tetap; property `choices` dihitung dari `options`",
+     "Migration `core.0026`: tambah `options`, salin data lama A–E, hapus kolom lama (reversible)",
+     "Service `apps/core/services/paket_choices.py`: parsing POST `choice_text` + `correct_choice`, validasi jumlah/isi/panjang/duplikat, state JSON komponen Alpine",
+     "`PaketQuestionForm`: baca pilihan dinamis, simpan ke `options` + `answer_key`, tampilkan error di bagian Pilihan jawaban",
+     "Template `paket_question_form.html`: pakai komponen Alpine `quizChoices` (static/js/quiz-choices.js) dengan radio kunci, tombol Hapus, peringatan, dan \"+ Tambah Jawaban\"; muat skrip di `paket_detail.html` + `paket_modal_page.html`",
+     "Sesuaikan duplikat soal + salin paket (salin `options`), kelengkapan butir (≥4 pilihan terisi + kunci valid), statistik butir tidak lengkap, dan label ceklis kelayakan",
+     "Import Excel: A–D wajib, kolom huruf berikutnya opsional, sel kosong di ujung diabaikan, validasi kunci",
+     "Update seed `seed_demo_paket`, factory test, dan test terkait; tambah test pilihan dinamis + sinkronisasi jumlah pilihan ke kuis"
+    ],
+    "Acceptance Criteria": [
+     "[ ] Form Tambah Soal menampilkan 4 pilihan kosong A–D tanpa tombol Hapus",
+     "[ ] \"+ Tambah Jawaban\" menambah pilihan E, F, … yang masing-masing punya tombol Hapus",
+     "[ ] Menghapus pilihan kunci menampilkan peringatan dan pilihan tidak terhapus",
+     "[ ] Simpan ditolak bila < 4 pilihan, ada pilihan tambahan kosong, ada duplikat, atau kunci belum ditandai",
+     "[ ] Soal dengan 6 pilihan tersimpan dan tampil 6 pilihan saat dibuka kembali",
+     "[ ] Soal lama 5 pilihan tampil normal; E dapat dihapus",
+     "[ ] Import Excel menerima E kosong dan membaca kolom F bila ada",
+     "[ ] Kuis yang memakai paket mengikuti jumlah pilihan terbaru",
+     "[ ] Migrasi menyalin data pilihan lama tanpa kehilangan data"
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "00151S": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "bb7f797d4de0",
+   "sections": {
+    "User Story": [
+     "Sebagai Admin, saya ingin pilihan jenjang pada pengaturan paket soal hanya muncul ketika berlaku jenjang yang dipilih adalah DASMEN, agar jenjang yang dipilih sesuai dengan kelompok jenjangnya."
+    ],
+    "Role User": [
+     "Admin"
+    ],
+    "Link Halaman": [
+     "Halaman Pengaturan Paket Soal (Admin)"
+    ],
+    "Current Condition": [
+     "Pada pengaturan paket soal, pilihan jenjang belum bergantung pada nilai \"berlaku jenjang\" yang dipilih. Pilihan jenjang tidak dibatasi hanya untuk kelompok jenjang DASMEN."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/7e393219-d7cd-493d-80fc-9394e8832c62.png)"
+    ],
+    "Goal / Expected Result": [
+     "Jika \"berlaku jenjang\" yang dipilih hanya **DASMEN**, tampil dropdown pilihan jenjang.",
+     "Opsi dropdown diambil dari master data jenjang sesuai kelompok jenjang DASMEN, yaitu SD, SMP, SMA, dan SMK.",
+     "Jika \"berlaku jenjang\" yang dipilih selain DASMEN, dropdown pilihan jenjang tidak tampil.",
+     "Perubahan berlaku untuk role Admin."
+    ],
+    "To Do": [
+     "Tambahkan kondisi tampil/sembunyi dropdown jenjang berdasarkan nilai \"berlaku jenjang\" pada form pengaturan paket soal.",
+     "Ambil opsi jenjang dari master data jenjang yang difilter kelompok jenjang DASMEN (SD, SMP, SMA, SMK).",
+     "Sembunyikan dropdown dan reset nilai jenjang yang sudah dipilih saat pilihan berlaku jenjang diubah ke selain DASMEN.",
+     "Pastikan validasi dan penyimpanan data hanya memproses jenjang saat berlaku jenjang DASMEN.",
+     "Lakukan pengujian pada role Admin untuk skenario DASMEN dan non-DASMEN."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "001581": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "63ae1103e1c4",
+   "sections": {
+    "User Story": [
+     "Sebagai Admin, saya ingin menulis soal dan pilihan jawaban dalam huruf Arab (lengkap dengan harakat dan angka) pada menu Kelola Soal di Paket Soal. Teks Arab harus tersimpan dan tampil kembali dengan benar, termasuk arah tulisannya (RTL), supaya saya bisa membuat soal berbahasa Arab."
+    ],
+    "Role User": [
+     "Admin"
+    ],
+    "Link Halaman": [
+     "Data Master → Paket Soal → aksi Kelola Soal"
+    ],
+    "Current Condition": [
+     "Textarea **Pertanyaan** dan field **Pilihan Jawaban** (textfield) belum dipastikan mendukung huruf Arab.",
+     "Kombinasi huruf Arab, harakat, dan angka belum dipastikan tersimpan dan tampil sesuai input.",
+     "Karakter Arab berisiko berubah atau rusak saat disimpan atau ditampilkan kembali, misalnya karena charset/collation database atau encoding.",
+     "Arah tulisan RTL belum didukung. Teks Arab tampil dengan arah LTR sehingga susunannya tidak sesuai."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/3d6d363d-1591-487d-b82a-4f8795bfba43.png)"
+    ],
+    "Goal / Expected Result": [
+     "Textarea Pertanyaan dan textfield Pilihan Jawaban dapat menerima input huruf Arab.",
+     "Kombinasi huruf Arab, harakat (contoh: َ ُ ِ ْ ّ), dan angka dapat diinput dengan benar.",
+     "Teks Arab tersimpan dan tampil kembali tanpa perubahan karakter. Ini berlaku di form kelola soal, halaman daftar/detail, dan tampilan lain yang menampilkan soal.",
+     "Pengaturan arah tulisan RTL (Right-to-Left) tersedia. Teks Arab tampil rata kanan dengan urutan karakter yang benar.",
+     "Teks non-Arab (Latin) yang sudah ada tetap berfungsi dan tampil seperti sebelumnya."
+    ],
+    "To Do": [
+     "Cek charset dan collation kolom pertanyaan dan pilihan jawaban di database. Gunakan `utf8mb4` atau yang setara agar harakat dan karakter Arab tersimpan utuh.",
+     "Pastikan encoding UTF-8 dipakai di seluruh alur: form, request, backend, dan response.",
+     "Pada textarea Pertanyaan dan textfield Pilihan Jawaban, tambahkan dukungan RTL, misalnya atribut `dir=\"auto\"` atau opsi toggle RTL/LTR, dan atur `text-align` yang sesuai.",
+     "Pastikan proses sanitasi, trim, atau normalisasi input tidak menghapus atau mengubah harakat dan karakter Arab.",
+     "Terapkan tampilan RTL yang sama di halaman yang menampilkan soal dan pilihan jawaban, yaitu daftar, detail, dan preview.",
+     "Uji input, simpan, dan tampil ulang dengan skenario berikut: teks Arab saja, Arab + harakat, Arab + angka, campuran Arab dan Latin, serta edit data lama.",
+     "Uji regresi untuk soal berbahasa Indonesia/Inggris yang sudah ada."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0015B4": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "1a286806fef2",
+   "sections": {
+    "User Story": [
+     "Sebagai admin/fasilitator, saya ingin menulis pertanyaan menggunakan Rich Text Editor yang mendukung format teks dan penyisipan gambar. Dengan begitu, soal bisa dibuat lebih jelas dan informatif, dan tampilannya sama persis saat dikerjakan peserta."
+    ],
+    "Role User": [
+     "Admin",
+     "Fasilitator",
+     "Peserta (melihat hasil tampilan pertanyaan)"
+    ],
+    "Link Halaman": [
+     "Halaman Kelola Soal (form tambah/ubah pertanyaan)",
+     "Halaman pengerjaan soal oleh peserta"
+    ],
+    "Current Condition": [
+     "Kolom pertanyaan pada Kelola Soal masih berupa *textarea* biasa.",
+     "Tidak ada fitur upload/attachment gambar pada pertanyaan.",
+     "Tidak ada pengaturan format teks (bold, italic, underline, perataan teks).",
+     "Gambar tidak dapat disisipkan di antara teks, dan tidak ada pengaturan ukuran gambar.",
+     "Halaman peserta hanya menampilkan pertanyaan sebagai teks polos."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/004fba91-d5b2-4bec-8cc3-63f3ef0b6d8d.png)"
+    ],
+    "Goal / Expected Result": [
+     "Kolom pertanyaan menyediakan fitur upload/attachment gambar.",
+     "Format yang didukung: JPG, JPEG, dan PNG.",
+     "Gambar dapat disisipkan di antara teks pertanyaan.",
+     "Kolom pertanyaan berupa Rich Text Editor, bukan textarea.",
+     "Mendukung Bold, Italic, Underline, dan perataan teks.",
+     "Tombol Enter membuat baris atau paragraf baru sesuai kebutuhan penulisan.",
+     "Gambar dapat di-resize.",
+     "Proporsi gambar terjaga (tidak gepeng, terlalu besar, atau terlalu kecil).",
+     "Gambar tidak terpotong dan tetap responsif mengikuti ukuran layar.",
+     "Gambar pada pertanyaan tampil saat peserta mengerjakan soal.",
+     "Format teks, baris, paragraf, dan ukuran gambar mengikuti hasil pengaturan di text editor.",
+     "Tampilan pertanyaan konsisten antara halaman Kelola Soal dan halaman peserta."
+    ],
+    "Acceptance Criteria": [
+     "Admin/fasilitator dapat menyisipkan gambar pada pertanyaan.",
+     "Admin/fasilitator dapat mengatur ukuran gambar.",
+     "Pertanyaan mendukung format Rich Text Editor.",
+     "Tombol Enter berfungsi untuk membuat baris/paragraf baru.",
+     "Gambar dan format teks tersimpan dengan benar.",
+     "Gambar tampil proporsional di halaman peserta.",
+     "Format pertanyaan tidak berubah ketika soal dibuka kembali."
+    ],
+    "To Do": [
+     "Ganti textarea pertanyaan di Kelola Soal dengan Rich Text Editor (toolbar: Bold, Italic, Underline, perataan teks, sisipkan gambar).",
+     "Pastikan Enter membuat baris/paragraf baru dengan benar.",
+     "Buat fitur upload gambar (validasi JPG/JPEG/PNG, batas ukuran file) dan sisipkan di posisi kursor.",
+     "Buat endpoint dan penyimpanan file gambar di backend.",
+     "Tambahkan fitur resize gambar dengan proporsi terjaga (aspect ratio), tanpa terpotong dan responsif.",
+     "Simpan konten pertanyaan sebagai HTML, lalu sanitasi HTML di sisi server untuk mencegah XSS.",
+     "Render konten HTML pertanyaan di halaman peserta dengan style yang sama seperti di editor.",
+     "Pastikan format dan gambar tidak berubah saat soal dibuka kembali untuk diedit.",
+     "Cek kompatibilitas data pertanyaan lama yang masih berupa teks polos.",
+     "Uji fungsional dan responsif (desktop dan mobile) di halaman Kelola Soal dan halaman peserta."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0015BY": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "5559c2015d06",
+   "sections": {
+    "User Story": [
+     "Sebagai admin, saya ingin melihat preview paket soal dengan tampilan seperti yang dilihat peserta, supaya saya bisa memeriksa kesesuaian soal dan menemukan typo sebelum paket soal dipublish."
+    ],
+    "Role User": [
+     "Admin"
+    ],
+    "Link Halaman": [
+     "Menu Paket Soal (halaman daftar paket soal di role Admin). URL tepatnya belum diketahui dan perlu dikonfirmasi."
+    ],
+    "Current Condition": [
+     "Menu Paket Soal di role admin belum punya aksi preview.",
+     "Admin tidak bisa melihat soal sebagaimana tampilannya di sisi peserta sebelum paket dipublish.",
+     "Kesalahan pada soal, seperti typo atau pilihan jawaban yang tidak sesuai, baru ketahuan setelah paket dipublish atau dikerjakan peserta."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/b8d71523-cc76-4571-8c9c-30f07f56a5a6.png)"
+    ],
+    "Goal / Expected Result": [
+     "Tersedia aksi **Preview** pada setiap paket soal di menu Paket Soal (role admin).",
+     "Preview menampilkan pertanyaan beserta pilihan jawabannya, sama seperti yang dilihat peserta.",
+     "Navigasi di preview sama dengan halaman peserta mengerjakan soal, misalnya nomor soal, tombol next/previous, dan perpindahan antar halaman soal.",
+     "Preview bersifat read-only. Tidak ada jawaban yang tersimpan, tidak ada sesi pengerjaan yang dibuat, dan tidak ada nilai yang dihitung.",
+     "Preview bisa dibuka untuk paket yang belum dipublish, sehingga admin bisa mengecek soal sebelum publish.",
+     "Admin bisa keluar dari preview dan kembali ke daftar paket soal."
+    ],
+    "To Do": [
+     "Tambahkan tombol/aksi Preview pada daftar paket soal di role admin.",
+     "Buat route/halaman preview paket soal khusus admin, dengan pengecekan hak akses.",
+     "Ambil data soal dan pilihan jawaban dari paket soal yang dipilih, termasuk paket berstatus belum publish.",
+     "Gunakan ulang komponen tampilan dan navigasi soal dari halaman peserta mengerjakan soal supaya hasilnya konsisten.",
+     "Nonaktifkan penyimpanan jawaban, timer/submit, dan pembuatan sesi pengerjaan pada mode preview.",
+     "Tambahkan tombol keluar/kembali ke daftar paket soal.",
+     "Tangani kasus paket tanpa soal dengan menampilkan pesan kosong.",
+     "Uji beberapa tipe soal, navigasi antar soal, dan hak akses (non-admin tidak bisa membuka preview)."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0015CM": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "b1c34287638a",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "Current Condition": [
+     "Di staging (DigitalOcean Spaces), gambar yang diunggah pada field \"Pertanyaan\" (CKEditor 5) muncul ±1 detik lalu hilang",
+     "Membuka URL gambar langsung menampilkan XML `AccessDenied` (\"Access Denied\")",
+     "Di lokal gambar tampil normal karena storage `default` memakai disk (`/media/`)",
+     "Penyebab: `store_question_image` mengembalikan `MEDIA_URL` + nama (URL polos tanpa tanda tangan) dan URL itu yang disimpan di HTML soal. Bucket staging menolak akses anonim (kasus yang sama dengan banner SIAGA), sehingga browser menerima 403 saat CKEditor mengganti pratinjau lokal dengan URL tersebut",
+     "Berlaku juga untuk editor soal yang sama di builder kuis kursus (Fasilitator/Admin) dan bundel materi (Instruktur)"
+    ],
+    "Expected Result": [
+     "Gambar yang diunggah di editor soal tetap tampil setelah upload, setelah soal disimpan, di Preview paket, dan di form kuis Peserta",
+     "Tidak ada perubahan pada bucket/ACL/cloud storage (cukup di sisi aplikasi)",
+     "Solusi (commit 89a1f858): HTML soal menyimpan URL tetap LMS `/editor/gambar-soal/<hex32>/<nama>` (`core:question_image`, wajib login). Saat dibuka, LMS membalas 302 ke URL storage bertanda tangan yang baru dibuat (`Cache-Control: private, max-age=300`), pola yang sama dengan banner SIAGA",
+     "Key storage hanya dari pola URL ketat sehingga endpoint tidak bisa menandatangani objek lain; nama file diubah menjadi ASCII; sanitizer menerima URL tetap dan prefix MEDIA_URL lama",
+     "Catatan deploy: gambar yang sudah diunggah di staging dengan URL lama tetap 403, perlu diunggah ulang"
+    ],
+    "Link Halaman": [
+     "/moderation/paket-soal/ (modal Tambah/Edit Soal)",
+     "/editor/gambar-soal/ (endpoint upload)"
+    ],
+    "Step to Reproduce": [
+     "Login sebagai Admin di staging",
+     "Buka /moderation/paket-soal/ lalu Kelola Soal sebuah paket",
+     "Klik Tambah Soal, pada field Pertanyaan klik tombol gambar dan pilih berkas PNG/JPG",
+     "Gambar tampil sekitar 1 detik lalu hilang/rusak",
+     "Buka URL gambar langsung, muncul XML AccessDenied"
+    ],
+    "Evidence": [
+     "(screenshot editor + XML AccessDenied dari staging)"
+    ],
+    "Environment": [
+     "Staging"
+    ]
+   }
+  },
+  "0015CP": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "6a3ed8d77aaa",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "Current Condition": [
+     "Di preview paket soal dengan sakelar kunci aktif (`?kunci=1`), blok \"Info pembuat soal\" menulis kunci sebagai huruf, mis. \"Kunci jawaban: E\".",
+     "Kartu soal pada preview sama dengan form peserta, yang tidak menampilkan huruf A-E (hanya teks pilihan).",
+     "Huruf kunci tidak bisa dicocokkan di layar; pembuat soal harus menghitung sendiri urutan pilihan.",
+     "Datanya tidak salah: huruf dihitung dari urutan simpan pilihan (`PaketSoalQuestion.choices`) lalu dirender apa adanya."
+    ],
+    "Expected Result": [
+     "Kunci jawaban tampil sebagai teks pilihan yang benar, mis. \"Kunci jawaban: Ayam\".",
+     "Kunci yang menunjuk pilihan yang tidak ada tampil \"belum ditentukan\".",
+     "Kartu soal bersama dan tampilan peserta tidak berubah."
+    ],
+    "Link Halaman": [
+     "/moderation/paket-soal/<id>/preview/?kunci=1"
+    ],
+    "Step to Reproduce": [
+     "Login sebagai admin",
+     "Buka /moderation/paket-soal/ lalu klik Preview pada paket yang berisi soal pilihan ganda (mis. \"Hewan berkaki dua ...\" dengan 5 pilihan)",
+     "Klik \"Tampilkan kunci & pembahasan\"",
+     "Lihat blok \"Info pembuat soal\" di bawah kartu soal: tertulis \"Kunci jawaban: E\", sedangkan pilihan pada kartu tidak berlabel huruf"
+    ],
+    "Evidence": [
+     "Screenshot preview paket \"AKG PAKET A TOT NASIONAL PPKB\" soal 1: pilihan (Ikan, Hiu, Kepiting, Rusa, Ayam) tanpa abjad A-E, sedangkan kunci tertulis \"E\". Mohon dilampirkan manual dari laporan."
+    ],
+    "Environment": [
+     "Staging (ditemukan saat uji manual di lokal; fitur preview sudah ter-merge ke develop)"
+    ]
+   }
+  },
+  "0015F0": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "7b9bfaf7203c",
+   "sections": {
+    "Role User": [
+     "Admin, Fasilitator, dan Instruktur (pengguna editor teks soal kuis dan Paket Soal)"
+    ],
+    "Current Condition": [
+     "Tombol sisip gambar di editor teks soal (CKEditor) mengunggah berkas ke endpoint `core:question_image_upload`.",
+     "Validasi dimensi dilakukan di `_detect_format` (apps/core/services/question_images.py), tetapi hanya menangkap `UnidentifiedImageError`, `OSError`, `SyntaxError`, dan `ValueError`.",
+     "Untuk gambar yang mengklaim lebih dari sekitar 178 juta piksel (2 × `Image.MAX_IMAGE_PIXELS`), `Image.open` melempar `PIL.Image.DecompressionBombError`. Kelas ini turunan `Exception` biasa, sehingga tidak tertangkap.",
+     "Exception jatuh ke `except Exception` di view dan pengguna menerima 500 \"Gambar gagal diunggah. Coba lagi.\" beserta traceback di log, seolah-olah ada gangguan server.",
+     "Berkas PNG di bawah 2 MB sudah cukup untuk memicunya karena hanya header yang mengklaim dimensi; tidak perlu data piksel."
+    ],
+    "Expected Result": [
+     "Gambar berdimensi terlalu besar ditolak sebagai input tidak valid dengan status 400 dan pesan \"Dimensi gambar terlalu besar.\" (sama dengan penolakan batas 25 juta piksel yang sudah ada).",
+     "Tidak ada berkas yang tersimpan ke storage dan tidak ada traceback di log."
+    ],
+    "Link Halaman": [
+     "POST /editor/gambar-soal/ (core:question_image_upload)",
+     "Dipakai dari form Tambah/Edit Pertanyaan di builder kuis dan modal Tambah/Edit Soal Paket Soal"
+    ],
+    "Step to Reproduce": [
+     "Login sebagai Admin, Fasilitator, atau Instruktur.",
+     "Kirim POST multipart ke `/editor/gambar-soal/` dengan field `upload` berisi PNG yang header IHDR-nya mengklaim 20000 × 20000 piksel (berkas di bawah 1 KB, tanpa data piksel).",
+     "Respons 500 dengan pesan \"Gambar gagal diunggah. Coba lagi.\""
+    ],
+    "Evidence": [
+     "Reproduksi lewat test (sebelum perbaikan): `AssertionError: 500 != 400` dengan `PIL.Image.DecompressionBombError: Image size (400000000 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack.`",
+     "Ditemukan lewat analisis kode, belum ada laporan kejadian dari pengguna."
+    ],
+    "Environment": [
+     "Staging"
+    ]
+   }
+  },
+  "0015GR": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "e41851d9743a",
+   "sections": {
+    "User Story": [
+     "Sebagai Admin, saya ingin tetap bisa mengubah data pada Kelola Soal di menu Paket Soal walaupun paket soal tersebut sudah dikerjakan oleh peserta. Dengan begitu, saya bisa memperbaiki kesalahan soal, opsi jawaban, atau kunci jawaban tanpa harus membuat paket soal baru."
+    ],
+    "Role User": [
+     "Admin"
+    ],
+    "Link Halaman": [
+     "Menu Paket Soal → Kelola Soal (URL halaman perlu dilengkapi oleh developer)."
+    ],
+    "Current Condition": [
+     "Di menu Paket Soal, halaman Kelola Soal tidak bisa diubah atau diedit setelah paket soal dikerjakan oleh peserta.",
+     "Tombol edit, tambah, dan hapus soal dikunci atau tidak berfungsi untuk paket yang sudah punya data pengerjaan peserta.",
+     "Admin tidak bisa memperbaiki soal yang salah pada paket yang sudah dikerjakan."
+    ],
+    "Evidence Current Condition": [
+     "Halaman Paket Soal - Kelola Soal"
+    ],
+    "Goal / Expected Result": [
+     "Admin bisa mengubah data Kelola Soal (misalnya teks soal, opsi jawaban, kunci jawaban, bobot nilai, dan urutan) walaupun paket soal sudah dikerjakan oleh peserta.",
+     "Pembatasan edit berdasarkan status \"sudah dikerjakan\" dihilangkan atau diganti dengan aturan baru yang mengizinkan perubahan, baik di UI maupun di validasi backend.",
+     "Data jawaban dan hasil peserta yang sudah ada tetap tersimpan dan tidak rusak setelah soal diubah.",
+     "Admin melihat peringatan konfirmasi sebelum menyimpan perubahan pada paket yang sudah dikerjakan, karena perubahan bisa memengaruhi hasil peserta.",
+     "Paket yang belum dikerjakan tetap bisa diedit seperti biasa."
+    ],
+    "To Do": [
+     "Cari logika yang mengunci edit Kelola Soal saat paket sudah dikerjakan peserta, di frontend (tombol disabled atau hidden) dan di backend (validasi atau guard).",
+     "Hilangkan atau ubah validasi tersebut supaya Admin bisa menambah, mengubah, dan menghapus soal pada paket yang sudah dikerjakan.",
+     "Tentukan aturan dampak ke data peserta yang sudah ada (jawaban, skor, hasil), dan konfirmasikan ke PO apakah skor dihitung ulang atau dibiarkan.",
+     "Tambahkan dialog konfirmasi atau peringatan di UI saat Admin menyimpan perubahan pada paket yang sudah dikerjakan.",
+     "Pastikan akses edit ini hanya untuk role Admin.",
+     "Uji skenario berikut: paket belum dikerjakan, paket sudah dikerjakan, dan edit soal yang sudah dijawab peserta.",
+     "Lakukan regression test pada alur pengerjaan soal dan tampilan hasil peserta."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0015H3": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "ada93b293df6",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "Current Condition": [
+     "Pada fitur Paket Soal - Kelola Soal - Import Soal, proses import gagal karena terkena validasi jumlah karakter pada kolom pertanyaan yang dibatasi maksimal 2000 karakter. Beberapa soal memang memiliki teks pertanyaan yang panjang (lebih dari 2000 karakter), sehingga soal tersebut tidak dapat diimport."
+    ],
+    "Expected Result": [
+     "Validasi batas maksimal 2000 karakter pada pertanyaan saat import soal dihilangkan (take out), sehingga soal dengan teks pertanyaan panjang tetap dapat diimport dengan sukses."
+    ],
+    "Link Halaman": [
+     "Paket Soal → Kelola Soal → Import Soal"
+    ],
+    "Step to Reproduce": [
+     "Login sebagai Admin.",
+     "Buka menu Paket Soal, lalu pilih paket soal yang diinginkan.",
+     "Masuk ke Kelola Soal, lalu pilih Import Soal.",
+     "Upload file import yang berisi soal dengan teks pertanyaan lebih dari 2000 karakter.",
+     "Jalankan proses import.",
+     "Muncul error validasi karena karakter pada pertanyaan lebih dari 2000, dan import gagal."
+    ],
+    "Evidence": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/ae704f9d-3856-485e-8dab-7024283857b6.png)"
+    ],
+    "Environment": [
+     "Staging"
+    ]
+   }
+  },
+  "0015H6": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "7f417b143505",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "Current Condition": [
+     "Pada fitur Paket Soal - Kelola Soal - Import Soal, terdapat validasi ukuran file maksimal **2MB**. File Excel soal yang digunakan umumnya berukuran lebih dari 2MB, sehingga proses import ditolak oleh validasi dan Admin tidak dapat mengimpor soal."
+    ],
+    "Expected Result": [
+     "Batas maksimal ukuran file import soal dinaikkan menjadi **10MB**.",
+     "File Excel dengan ukuran hingga 10MB berhasil diunggah dan diproses.",
+     "File dengan ukuran lebih dari 10MB tetap ditolak dengan pesan validasi yang menyebutkan batas 10MB.",
+     "Validasi di sisi frontend dan backend konsisten (sama-sama 10MB), termasuk batas upload pada konfigurasi server jika ada."
+    ],
+    "Link Halaman": [
+     "https://ppkb-pai.internal.impstudio.id/moderation/paket-soal/32/"
+    ],
+    "Step to Reproduce": [
+     "Login sebagai Admin.",
+     "Buka menu Paket Soal, lalu pilih paket soal yang diinginkan.",
+     "Masuk ke Kelola Soal, lalu klik Import Soal.",
+     "Pilih file Excel soal dengan ukuran lebih dari 2MB (misalnya 5MB).",
+     "Upload file tersebut.",
+     "Muncul error validasi karena ukuran file melebihi 2MB dan import gagal."
+    ],
+    "Evidence": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/1cd071c1-e41a-43f4-8408-7a0892fe30b7.png)"
+    ],
+    "Environment": [
+     "Staging"
+    ]
+   }
+  },
+  "0015IK": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "6f1be706b526",
+   "sections": {
+    "User Story": [
+     "Sebagai Admin, saya ingin bobot nilai tiap soal di Kelola Soal dinyatakan sebagai persentase yang totalnya tepat 100%, agar bobot kuis selalu terdefinisi",
+     "konsisten dan saya bisa menata bobot soal tanpa satu bobot ikut terhitung ulang."
+    ],
+    "Role User": [
+     "Admin"
+    ],
+    "Link Halaman": [
+     "/moderation/paket-soal/ (daftar paket)",
+     "/moderation/paket-soal/<id>/ (Kelola Soal)",
+     "/moderation/hx/paket/paket-soal/<id>/weights/ (editor bobot massal)",
+     "/moderation/hx/paket/paket-soal/<id>/redistribute-weights/ (bagi rata bobot)",
+     "/moderation/hx/paket/paket-soal/<id>/import/ (impor Excel)"
+    ],
+    "Current Condition": [
+     "Bobot nilai tiap soal berupa angka bebas (default 1) tanpa aturan total, sehingga skor maksimum kuis tidak terdefinisi konsisten.",
+     "Mengubah bobot satu soal menulis ulang bobot soal lain secara otomatis, sehingga nilai yang sudah diatur Admin hilang tanpa pemberitahuan.",
+     "Belum ada cara menata bobot beberapa soal sekaligus; pada paket yang sudah 100% satu soal pun tidak bisa dinaikkan sendiri.",
+     "Kolom Bobot pada file Excel belum ada aturan yang jelas: baris kosong dan baris terisi diperlakukan sama."
+    ],
+    "Evidence Current Condition": [
+     "apps/core/models/paket_soal.py: PaketSoalQuestion tidak punya field bobot persentase",
+     "apps/core/services/paket_questions.py: edit satu bobot memanggil penyesuaian bobot soal lain",
+     "apps/core/templates/core/moderation/paket_detail.html: tidak ada panel pengatur bobot"
+    ],
+    "Goal / Expected Result": [
+     "Setiap butir soal punya bobot berupa persentase integer 0–100, dan total bobot satu paket wajib tepat 100% agar paket berstatus Siap dipakai.",
+     "Bobot bersifat eksplisit: mengubah satu bobot tidak pernah menulis ulang bobot soal lain.",
+     "Bobot yang membuat total melewati 100% ditolak dengan pesan yang menyebut sisa bobot dan total akhir.",
+     "Total di bawah 100% tetap diizinkan sebagai ruang kerja — paket berstatus Draf dengan checklist merah.",
+     "Soal baru, salinan, dan impor tanpa bobot memakai sisa bobot paket, dengan peringatan di form bila paket sudah 100%.",
+     "Admin dapat mengedit bobot beberapa soal sekaligus lewat editor bobot massal.",
+     "Distribusi rata 100% hanya berjalan atas permintaan Admin lewat tombol \"Bagi rata bobot\".",
+     "Impor Excel dengan kolom Bobot eksplisit memakai angka admin apa adanya; baris tanpa bobot dibagi rata; baris campur ditolak.",
+     "Bobot tidak pernah hilang antara pratinjau impor dan commit."
+    ],
+    "To Do": [
+     "Tambah field PaketSoalQuestion.points (PositiveSmallIntegerField, default 0, MinValueValidator 0) di apps/core/models/paket_soal.py, lalu migrasi core",
+     "Buat migrasi core 0030 yang mengonversi bobot lama per paket menjadi persentase total 100% secara proporsional dengan pembagian sisa pembulatan",
+     "Buat modul aturan baru apps/core/services/paket_weights.py sebagai satu sumber kebenaran: TOTAL_WEIGHT, MIN_WEIGHT, weight_supplied, total_weight,",
+     "Terapkan aturan bobot di apps/core/services/paket_questions.py: soal baru dan salinan memakai sisa bobot di dalam transaksi select_for_update; edit",
+     "Terapkan aturan bobot di apps/core/services/paket_import.py: kolom Bobot pada template .xlsx, pratinjau menampilkan total bobot impor, penanda baris",
+     "Tambah kolom Bobot pada form butir di apps/core/forms/paket.py (clean_points, rentang 0–100, default 0 untuk baris baru) dan tampilkan input bobot pada",
+     "Tambah checklist total bobot pada apps/core/services/paket_eligibility.py (counts_are_ready menerima total_weight) dan",
+     "Tambah view dan template editor bobot massal: apps/core/views/paket_weights.py dan apps/core/templates/core/moderation/paket_weights.html — semua bobot",
+     "Tambah endpoint \"Bagi rata bobot\": hx_paket_redistribute_weights di apps/core/views/paket.py — POST, @admin_only, hook PAKET_ITEMS_CHANGED tepat satu",
+     "Daftarkan kedua route baru di apps/dashboard/urls/moderation_master.py dan perbarui docs/refactor/url-snapshot.txt.",
+     "Tampilkan panel bobot di partials/paket_kelayakan_panel.html (Total bobot, Sisa bobot, tombol Atur bobot, tombol Bagi rata bobot) serta badge bobot",
+     "Perbaiki apps/dashboard/management/commands/seed_demo_paket.py agar paket demo langsung siap dipakai: butir dibuat dengan bobot 0 lalu dibagi rata",
+     "Update dokumentasi di docs/claude/modules/core.md.",
+     "Tambahkan test regresi di apps/core/tests/test_paket_weights.py, test_paket_status.py, test_paket_questions.py, dan"
+    ],
+    "Acceptance Criteria": [
+     "[ ] Setiap butir soal menyimpan bobot berupa persentase integer 0–100",
+     "[ ] Paket hanya berstatus Siap dipakai bila total bobot seluruh butir tepat 100%",
+     "[ ] Mengubah bobot satu soal tidak mengubah bobot soal lain",
+     "[ ] Bobot yang membuat total melewati 100% ditolak dengan pesan yang menyebut sisa bobot dan total akhir yang benar",
+     "[ ] Total bobot di bawah 100% tetap bisa disimpan dan paket berstatus Draf dengan checklist merah",
+     "[ ] Soal baru dan salinan memakai sisa bobot paket, dengan peringatan \"Total bobot paket sudah 100%. Soal baru berbobot 0%...\" saat paket sudah penuh",
+     "[ ] Editor bobot-massal menyimpan beberapa bobot sekaligus dan menolak input non-numerik atau di luar 0–100 dengan HTTP 400",
+     "[ ] Tombol \"Bagi rata bobot\" membagi 100% secara rata atas permintaan Admin dan hanya memicu sinkronisasi mirror kuis satu kali",
+     "[ ] Kolom Bobot pada template Excel terisi sesuai angka Admin; pratinjau menulis \"Bobot soal impor: N% (dari kolom Bobot)\"",
+     "[ ] Baris Excel campur (sebagian mengisi kolom Bobot) ditolak dengan pesan yang menyebut kolom Bobot",
+     "[ ] Bobot eksplisit dari Excel tetap utuh setelah commit (tidak dibagi rata diam-diam)",
+     "[ ] Migrasi core 0029 dan 0030 berhasil dijalankan dan mengubah bobot lama setiap paket menjadi total 100%",
+     "[ ] Dua route baru tercatat di docs/refactor/url-snapshot.txt (moderation:hx_paket_weights, moderation:hx_paket_redistribute_weights)",
+     "[ ] Perintah seed_demo_paket berjalan tanpa error dan paket demo langsung siap dipakai",
+     "[ ] Test regresi baru lulus dan test Paket Soal yang ada tetap hijau"
+    ]
+   }
+  },
+  "0015KI": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "2b95680c67cb",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "Current Condition": [
+     "Di production, form Tambah/Edit Paket Soal error di console: `Uncaught ReferenceError: onlyDasmen is not defined`. Dropdown \"Jenjang (opsional)\" (SD, SMP, SMA, SMK) tidak pernah muncul walau hanya kelompok DASMEN yang dicentang. Data Jenjang di production sudah benar.",
+     "Penyebab: container production me-bind-mount `/var/www/lms/staticfiles` ke `/app/staticfiles`. Mount itu menutup hasil `RUN collectstatic` di image, sehingga folder host tidak pernah diperbarui saat deploy. Production menyajikan template baru bersama JS/CSS lama dan `staticfiles.json` lama.",
+     "Bukti: `paket-soal.0c68572ee97a.js` di production identik byte-per-byte (12.622 byte, MD5 cocok) dengan versi commit `d82dcd99` (21 Okt 2026), sebelum `onlyDasmen` ditambahkan di 00151S. File ber-hash lain yang berubah sejak Oktober (`output.css`, `app.js`) juga basi.",
+     "Staging tidak terdampak karena berjalan di Kubernetes tanpa mount, sehingga whitenoise menyajikan static dari image."
+    ],
+    "Expected Result": [
+     "Setiap deploy menyajikan JS/CSS sesuai image yang berjalan, tanpa langkah manual.",
+     "Di form Tambah/Edit Paket, memilih hanya DASMEN menampilkan dropdown Jenjang berisi SD, SMP, SMA, SMK, dan console bebas error.",
+     "Perbaikan: `CMD` image menjadi `scripts/docker-start.sh`. Bila `/app/staticfiles` di-mount, script menjalankan `collectstatic --noinput --clear` sebelum gunicorn mulai. Tanpa mount (staging, lokal), langsung gunicorn sehingga waktu start tidak berubah.",
+     "Syarat deploy: build ulang image dan recreate container (bukan `docker restart` saja), serta `CMD` image tidak ditimpa `command:`/`entrypoint` di server."
+    ],
+    "Link Halaman": [
+     "https://siagapendis.kemenag.go.id/lms/moderation/paket-soal/"
+    ],
+    "Step to Reproduce": [
+     "Login sebagai Admin di production.",
+     "Buka /lms/moderation/paket-soal/ lalu klik Tambah Paket.",
+     "Pada \"Berlaku untuk jenjang\", hilangkan centang semua kelompok kecuali DASMEN.",
+     "Dropdown \"Jenjang (opsional)\" tidak muncul; console menampilkan `onlyDasmen is not defined`."
+    ],
+    "Evidence": [
+     "Screenshot console production: `Uncaught ReferenceError: onlyDasmen is not defined` (alpine.min.js).",
+     "Hash `paket-soal.0c68572ee97a.js` sama dengan versi commit `d82dcd99` (MD5 cocok), tanpa `onlyDasmen`.",
+     "`docker inspect ppkb-pai`: bind-mount `/var/www/lms/staticfiles` ke `/app/staticfiles`.",
+     "Branch `fix/docker-collectstatic-on-start`, commit `ee1889cb`."
+    ],
+    "Environment": [
+     "Production (staging tidak terdampak).",
+     "Catatan SP: SP 2 berdasarkan penentuan manual (tidak ada pattern SOP yang cocok) untuk level Senior: script shell kecil, perubahan Dockerfile, dan dokumentasi, dengan risiko rendah di kode aplikasi."
+    ]
+   }
+  },
+  "0015KW": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "f67961882686",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "Current Condition": [
+     "Pada fitur **Paket Soal - Kelola Soal**, ketika Admin mengimport file Excel yang berisi data soal beserta gambar, data soal berhasil masuk. Namun, **gambar yang ada di dalam file Excel tidak ikut terupload**, sehingga soal tampil tanpa gambar."
+    ],
+    "Expected Result": [
+     "Saat file Excel diimport, gambar yang tertanam pada file Excel ikut terupload dan tersimpan.",
+     "Gambar tampil pada soal yang bersangkutan sesuai posisi/baris data di Excel."
+    ],
+    "Link Halaman": [
+     "Paket Soal - Kelola Soal (fitur Import Excel)"
+    ],
+    "Step to Reproduce": [
+     "Login sebagai Admin di environment Staging.",
+     "Buka menu **Paket Soal**, lalu masuk ke **Kelola Soal**.",
+     "Siapkan file Excel berisi data soal yang menyertakan gambar.",
+     "Klik Import dan pilih file Excel tersebut.",
+     "Setelah import selesai, buka soal hasil import.",
+     "Gambar tidak muncul pada soal."
+    ],
+    "Evidence": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/fb7ac6b3-aab8-4a69-8107-84482fdd3e12.png)![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/ade2ec00-1921-4c4e-aeab-c7161a621dbd.png)"
+    ],
+    "Environment": [
+     "Staging"
+    ]
+   }
+  },
+  "0015N1": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "731827f82d97",
+   "sections": {
+    "Role User": [
+     "Admin (import hanya tersedia di portal moderation `/moderation/`)"
+    ],
+    "Current Condition": [
+     "File kisi-kisi Excel yang ditempel (copy-paste) dari Office/WPS menyimpan gambar sebagai shape ber-picture fill (`xdr:sp` + `a:blipFill`), sedangkan parser import hanya membaca picture asli (`xdr:pic`) — dari file laporan, hanya 1 dari 4 gambar (soal #18) yang terbaca; 3 soal lain ter-import tanpa gambar tanpa peringatan apa pun.",
+     "Setelah gambar berhasil terbaca, posisinya selalu ditempel di **akhir** sel Pertanyaan. Soal dengan layout Excel \"teks pembuka → gambar → teks lanjutan\" (ruang disiapkan sebagai run baris kosong) kehilangan posisi: teks lanjutan tampil sebelum gambar, gambar jatuh ke bagian paling bawah soal."
+    ],
+    "Expected Result": [
+     "Gambar dalam semua bentuk simpan (picture asli `xdr:pic` dan shape picture fill dari paste Office/WPS) terbaca dan terupload ke soal pada baris anchor-nya, melewati validasi format/ukuran yang sama dengan upload gambar editor.",
+     "Gambar shape dengan relasi media rusak/tidak dikenal **menolak berkas** dengan pesan yang jelas — gambar tidak pernah hilang diam-diam.",
+     "Posisi gambar mengikuti layout Excel: tag `<img>` disisipkan di run ≥2 baris kosong pertama pada sel Pertanyaan (slot ruang gambar di tengah teks); soal tanpa slot kosong tetap mendapat gambar di akhir sel seperti perilaku lama.",
+     "Validasi bobot/labels import dan alur pratinjau → commit tidak berubah."
+    ],
+    "Link Halaman": [
+     "`/moderation/paket-soal/<paket_id>/` (Kelola Soal, tombol Import Excel)",
+     "`/moderation/paket-soal/<paket_id>/import/` (halaman import: upload → pratinjau → commit)"
+    ],
+    "Step to Reproduce": [
+     "Login sebagai Admin",
+     "Buka Data Master › Paket Soal → pilih paket draft → Kelola Soal → Import Excel",
+     "Upload file kisi-kisi yang gambarnya ditempel (paste) dari Office/WPS (tersimpan sebagai shape picture fill di drawing XML sheet)",
+     "Lanjut pratinjau → commit import",
+     "Buka soal hasil import → hanya soal dengan picture asli yang bergambar, sisanya tanpa gambar",
+     "Untuk bug posisi: pakai file dengan gambar di tengah teks (sel berisi teks pembuka, beberapa baris kosong, teks lanjutan) → setelah import, gambar selalu berada di akhir teks soal"
+    ],
+    "Evidence": [
+     "Laporan user 0015KW: file `Kisi-kisi_Soal_DASMEN_SD_A.xlsx` berisi 4 gambar (baris 14, 15, 19, 20), hanya 1 yang muncul setelah import",
+     "Screenshot perbandingan: layout Excel (gambar di tengah dua blok teks) vs hasil render web (teks lanjutan di atas, gambar di bawah)"
+    ],
+    "Environment": [
+     "Both (Staging dan Production — tergantung file Excel yang diupload, bukan konfigurasi environment)",
+     "> Catatan SP: 3 (level Staff; estimasi manual — pekerjaan tidak cocok pattern tabel SP)."
+    ]
+   }
+  },
+  "0016H8": {
+   "asal": "salinan",
+   "disalin": "2026-12-30",
+   "sumber": "web",
+   "hash": "24f441d2cec4",
+   "sections": {
+    "Role User": [
+     "Admin",
+     "Instruktur"
+    ],
+    "Current Condition": [
+     "Pada fitur **Paket Soal → Kelola Soal → Import Excel**, terdapat kendala saat melakukan import kedua untuk menambahkan soal ke paket yang sudah berisi soal hasil import pertama.",
+     "Sistem menjalankan validasi yang mengharuskan adanya pengaturan bobot terkait soal dari import pertama, sehingga user harus mengatur bobot secara manual untuk menambahkan soal melalui import berikutnya."
+    ],
+    "Expected Result": [
+     "Import Excel kedua dan seterusnya dapat dilakukan tanpa pengaturan bobot manual. Bobot soal langsung dikonfigurasi otomatis secara merata."
+    ],
+    "Acceptance Criteria": [
+     "Admin dan Instruktur dapat melakukan import Excel tambahan pada paket soal yang sudah berisi soal tanpa terhalang validasi pengaturan bobot.",
+     "Setelah import berhasil, bobot dihitung ulang dan dibagi rata ke seluruh soal dalam paket, baik soal lama maupun soal baru.",
+     "Total bobot setelah dibagi rata tetap sesuai dengan ketentuan total bobot paket soal yang berlaku, termasuk jika hasil pembagiannya tidak bulat.",
+     "Soal yang sudah ada sebelumnya tidak hilang atau berubah selain nilai bobotnya.",
+     "Import Excel pertama tetap berjalan normal."
+    ],
+    "Link Halaman": [
+     "https://ppkb-pai.internal.impstudio.id/moderation/paket-soal/274/"
+    ],
+    "Step to Reproduce": [
+     "Login sebagai Admin atau Instruktur di environment Staging.",
+     "Buka menu **Paket Soal**, lalu pilih salah satu paket soal.",
+     "Masuk ke **Kelola Soal**.",
+     "Lakukan **Import Excel** pertama hingga soal berhasil ditambahkan.",
+     "Lakukan **Import Excel** kedua untuk menambah soal pada paket yang sama.",
+     "Perhatikan bahwa muncul validasi yang mengharuskan pengaturan bobot soal."
+    ],
+    "Evidence": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/9c24238d-a651-464f-9393-74b4d035e7e6.png)"
+    ],
+    "Environment": [
+     "Staging"
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-042",
+ "id": {}
+}

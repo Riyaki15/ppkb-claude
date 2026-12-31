@@ -1,0 +1,11 @@
+{
+ "format": 1,
+ "test": "0024",
+ "tanggal": "2026-12-30",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": null,
+ "tiket": {},
+ "tiket_tanpa_salinan": [],
+ "keputusan_terakhir": "KEP-039",
+ "id": {}
+}

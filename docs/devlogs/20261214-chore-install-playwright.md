@@ -40,9 +40,9 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 | 16 | `tests/e2e/0016-kelulusan-admin-test.spec.ts` | Menu Kelulusan Admin: daftar peserta lulus, pencarian, filter Jenjang dan Pelatihan, pagination (tiket [0016BM](https://sentric.impstudio.id/ticket/0016BM/)); Import data lulus (tiket [0016BN](https://sentric.impstudio.id/ticket/0016BN/)); Sinkronisasi ke SIAGA (tiket [0016BO](https://sentric.impstudio.id/ticket/0016BO/)); menu Kelulusan role Instruktur Nasional, lihat saja (tiket [0016BS](https://sentric.impstudio.id/ticket/0016BS/)); filter diterapkan otomatis tanpa tombol Cari (tiket [0016FA](https://sentric.impstudio.id/ticket/0016FA/), 2026-12-29: TC90-TC95) | Admin → Kelulusan → cari dan filter → pagination → Import data lulus (unduh template, unggah, pratinjau, pilih kursus, simpan) → Sinkronisasi ke SIAGA (konfirmasi, kirim, hasil, log); Instruktur Nasional → Kelulusan (baca saja) dan penolakan role lain | 40P / 31N / 16E (87 TC) | ✅ 87 pass (replan v4 2026-12-22: tiket 0016BS ditambah, TC72-TC89; sebelumnya replan v3: TC43-N dan TC65-P dihapus, TC16-P memakai "Belum dikirim"; tidak ada temuan terbuka) |
 | 17 | `tests/e2e/0017-guard-sertifikat-kuis-gagal-test.spec.ts` | Guard sertifikat untuk kuis gagal (0016GU) | Kursus Saya, halaman sertifikat, Generate Sertifikat | 2P / 5N / 1E | ✅ pass |
 | 18 | `tests/e2e/0018-impor-soal-angka-nol-test.spec.ts` | Impor soal Excel, angka 0 (tiket [0016FD](https://sentric.impstudio.id/ticket/0016FD/)) | Paket Soal → buat paket QA → Import Excel → periksa nilai di Edit Soal (Admin dan Instruktur) | 6P / 4N / 4E | ⚠️ 13 pass / 1 fail (TC14-E, Expected plan keliru; bukan bug) |
-| 19 | `tests/e2e/0020-master-jenjang-test.spec.ts` | Data Master Jenjang (00131I, 00159H) | CRUD, status, keunikan kode, hak akses, kode TK, payload SIAGA | 14P / 16N / 8E | ❌ fail (36 pass, TC23-N Fail lihat Bug #5, TC14-P Block) |
+| 19 | `tests/e2e/0020-master-jenjang-test.spec.ts` | Data Master Jenjang (00131I, 00159H) | CRUD, status, keunikan kode, hak akses, kode TK, payload SIAGA | 14P / 16N / 8E | ✅ pass (37 pass, TC14-P Block; Bug #5 diperbaiki) |
 | 20 | `tests/e2e/0021-master-kompetensi-test.spec.ts` | Data Master Kompetensi (regresi 00131J, 00133A, 0013FO, 0013CU, 0014A8, 00136V, 0013WK, 001466, 00134L, 0013RT, 00132C) | daftar → Nama Kompetensi → tambah/ubah/hapus → Mapping Materi → import ke kursus → soal paket → kuis kursus | 22P / 22N / 8E | ✅ pass (52/52; Bug #6 sudah diperbaiki) |
-| 21 | `tests/e2e/0022-master-wilayah-test.spec.ts` | Data Master Wilayah dan pemakainya (0013SJ, 0013SL, 0013J0, 0014C4) | wilayah read-only → sinkronisasi SIAGA → cakupan wilayah kursus → wilayah satminkal | 17P / 14N / 7E | ❌ fail (34 pass, TC08-P fail, 3 block) |
+| 21 | `tests/e2e/0022-master-wilayah-test.spec.ts` | Data Master Wilayah dan pemakainya (0013SJ, 0013SL, 0013J0, 0014C4) | wilayah read-only → sinkronisasi SIAGA → cakupan wilayah kursus → wilayah satminkal | 17P / 14N / 7E | ❌ fail (34 pass, TC06-P fail karena kode test, 3 block) |
 | 22 | `tests/e2e/0023-master-kategori-test.spec.ts` | Data Master Kategori (0014XB, 0012TD, 0014XC) | CRUD kategori → Jenis → opsi form kursus → payload dan kirim ulang SIAGA → hak akses | 15P / 13N / 10E | ❌ 37/38 (TC34-E Bug #9) |
 
 ---
@@ -70,7 +70,7 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 | Paket Soal role Instruktur (tiket 00166M) | menu di sidebar Instruktur Nasional/Provinsi/Kabupaten; daftar dan detail hanya jenjang akun (SD+DASMEN, SMP+DASMEN, SMA+DASMEN, TK-PAUD→PAUD); buat paket (jenjang otomatis, Pembuat Instruktur (nama)); edit milik sendiri; paket Admin dan instruktur lain baca-saja (Lihat Soal, Preview, Duplikat); Duplikat menjadi milik sendiri; request langsung edit/hapus/publish/detail ditolak 403; jenjang dan pembuat palsu diabaikan; validasi form (nama, kode, kode ganda, AKG tanpa kompetensi); XSS; instruktur tanpa jenjang | Jenjang SMK (belum ada akun); paket 'Semua jenjang'; hak Hapus pada paket yang sudah dipakai Quiz |
 | Menu Kursus role Instruktur (tiket 00167B) | menu Kursus di sidebar dan daftar sesuai tingkat × jenjang (I-1), detail baca-saja, Struktur Konten sama dengan Admin tanpa kontrol struktur, ubah isi pelajaran Admin (teks, link, PDF), tambah/ubah/arsip pelajaran tambahan milik sendiri dengan penanda, Sub Quiz Quiz milik sendiri, Sub Quiz Admin dan Instruktur lain baca-saja, Admin lihat/ubah/hapus konten Instruktur, info terakhir diperbarui, progres peserta tetap | jenjang dan tingkat tidak cocok, tanpa Tingkat, tanpa pengajar, URL langsung dan API baca ditolak, tanpa aksi Duplikasi/Edit/Atur Kelas, request tulis struktur dan hapus pelajaran Admin ditolak, ubah Sub Quiz Admin atau konten Instruktur lain ditolak, tambah ke kursus di luar akses ditolak, judul kosong, XSS | arsip tidak menggeser urutan, kelompok Semua per tingkat, judul 500 karakter, Admin hapus saat Instruktur mengedit, Instruktur dicabut dari pengajar, klik ganda | ⚠️ partial (0 Fail; nama/tanggal pembuat sudah tampil; tipe Sub Quiz Instruktur hanya Quiz sesuai keputusan (KEP-020 dikoreksi); TC43-E dan TC50-E kini Pass (peserta menyelesaikan pelajaran berurutan; Quiz Admin baca-saja adalah perilaku yang diharapkan); hard vs soft delete tidak terbedakan lewat UI) |
 | Fitur Kelulusan (tiket 0016BM, 0016BN, 0016BO, 0016BS) | daftar, kolom tabel, Program dengan "Kursus LMS: ...", pencarian nama dan no. akun, filter Jenjang dan Pelatihan, kombinasi, pagination 10/25/50, impor .csv dan .xlsx, simpan tanpa dan dengan kursus, ganti kursus, badge dan bilah status sinkron, modal konfirmasi, kirim sungguhan ke SIAGA, log pengiriman, filter Status sinkron; Instruktur Nasional: menu di sidebar, tabel/pencarian/filter/pagination sama dengan Admin (total sama untuk Nasional SD, SMP, SMA, TK-PAUD), tanpa tombol impor, sinkronisasi, bilah status, dan penanda belum dikirim, filter otomatis saat dropdown dipilih, Reset, pencarian lewat Enter (0016FA, Admin dan Instruktur) | pencarian kosong dan tanpa irisan, XSS dan SQLi di kolom Cari dan berkas impor, akses Peserta dan anonim, berkas bukan .xlsx/.csv, > 5 MB, nama/jenjang/program/mode salah, duplikat (dengan kursus, tanpa kursus, dalam berkas), Simpan nonaktif, hasil gagal dan tidak cocok (respons dicegat), Instruktur Provinsi, Kabupaten, tanpa Tingkat, Peserta, Fasilitator, Admin, dan anonim ditolak di /instruktur/kelulusan/, Nasional ditolak 403 di endpoint impor, sinkronisasi, halaman admin, dan log SIAGA (kontrol: Admin POST impor 400) | `%` dan `_` pada pencarian, halaman terakhir, page dan per_page di luar batas, no. akun berawalan nol, 1001 baris, berkas hanya header, Batal di pratinjau, kirim ulang tanpa data baru, parameter status sinkron diabaikan di halaman Instruktur, page/per_page/kursus tidak valid | ✅ 87/87 pass; tidak ada temuan terbuka (keputusan BA KEP-027/028/029 menutup Bug #4, Catatan #7, dan TC65-P Block) |
-| Data Master Jenjang (0020) | tambah, ubah, toggle, hapus, cari, referensi modul lain, kode TK, payload SIAGA | field wajib, duplikat, hak akses, hapus terpakai, XSS, SQLi | batas 20/100, pagination, ubah kode terpakai | ❌ blocked (Bug #5) |
+| Data Master Jenjang (0020) | tambah, ubah, toggle, hapus, cari, referensi modul lain, kode TK, payload SIAGA | field wajib, duplikat, hak akses, hapus terpakai, XSS, SQLi | batas 20/100, pagination, ubah kode terpakai | ⚠️ partial (TC14-P belum) |
 | Data Master Kompetensi (0021) | daftar, cari, filter, Nama Kompetensi, CRUD, materi dan sub materi, JP, import (Admin, Fasilitator), dropdown berjenjang soal paket dan kuis, kursus Semua | validasi wajib dan duplikat, hapus data terpakai, hak akses, XSS, SQLi, payload import dan relasi dimanipulasi | batas JP dan panjang, materi nonaktif, klik ganda, reset dropdown, urutan preview | ⚠️ partial (request import setelah kelas dimulai belum diuji) |
 | Data Master Wilayah (0022) | daftar, cari, filter, pagination, sinkronisasi, riwayat, cakupan wilayah kursus, satminkal | hak akses, request langsung, validasi cakupan, XSS, SQLi, POST satminkal | jeda sinkronisasi ulang, reset pilihan, jenis sinkron tidak dikenal | ⚠️ partial (3 TC block) |
 | Data Master Kategori (0023) | CRUD, sub-kategori, Jenis, pencarian, filter, hapus, kategori bawaan, jenis_program SIAGA | hak akses, request langsung, validasi nama dan jenis, XSS, SQLi | nama panjang, hapus terpakai, hapus induk, tanpa kirim ulang |
@@ -162,14 +162,14 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 - Pratinjau impor hanya menampilkan satu alasan per baris bermasalah dan menulis mode huruf kecil ("daring"). Kosmetik, tidak dilaporkan sebagai bug.
 
 
-### Bug #5 — Jenjang yang sedang dipakai Paket Soal bisa dihapus (tiket 00131I, TC23-N)
+### Bug #5 — Jenjang yang sedang dipakai Paket Soal bisa dihapus (tiket 00131I, TC23-N) — FIXED
 
 - **Severity:** High
 - **Reproduce:** buat jenjang uji DASMEN → buat Paket Soal berjenjang itu → Data Master → Jenjang → Hapus jenjang tersebut
 - **Expected:** penghapusan ditolak (Constraint: jenjang terpakai cukup dinonaktifkan)
 - **Actual:** terhapus tanpa pesan; paket kehilangan jenjang (kolom "—", form edit "Semua jenjang DASMEN"). Dampak ke peserta belum diuji
 - **Bukti:** `results/tests/0020-master-jenjang-test/` (screenshots `bug-tc23-*`, video TC23-N)
-- **Status:** open, tiket [0016I8](https://sentric.impstudio.id/ticket/0016I8/) (dibuat 2026-12-29, assignee Bagus Yuli Kurniawan)
+- **Status:** diperbaiki, terverifikasi 2026-12-30 (TC23-N Pass); tiket [0016I8](https://sentric.impstudio.id/ticket/0016I8/) masih in_review saat diverifikasi
 ---
 
 ### Bug #6 — Soal kuis kursus tidak bisa diubah maupun dihapus (0021, TC21-P) — FIXED
@@ -182,13 +182,13 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 - **Bukti:** `results/tests/0021-master-kompetensi-test/` (screenshot `positive-35-bug-edit-soal-kuis-404`, video dan trace `TC21-P-sebelum-fix`)
 - **Status:** closed, diperbaiki developer dan diverifikasi 2026-12-29: hapus soal 200 (TC21-P), simpan edit 200 (diperiksa terpisah di K-DASMEN dan K-SEMUA, akun admin)
 
-### Bug #7 — Riwayat sinkronisasi wilayah tanpa kolom "Diperbarui Oleh" (tiket 0013SL, TC08-P)
+### Bug #7 — Riwayat sinkronisasi wilayah tanpa kolom "Diperbarui Oleh" (tiket 0013SL, TC08-P) — FIXED
 
 - **Severity:** Medium
 - **Reproduce:** Admin → Data Master → Wilayah → lihat tabel Riwayat Sinkronisasi di kedua tab
 - **Expected:** ada kolom pelaksana "Diperbarui Oleh" (KEP-037)
 - **Actual:** kolom hanya No, Waktu, Status, Ditambah, Diperbarui, Gagal, Keterangan
-- **Status:** open, belum dibuatkan tiket
+- **Status:** diperbaiki, terverifikasi 30 Des 2026 (TC08-P Pass); tiket [0016IT](https://sentric.impstudio.id/ticket/0016IT/), status di Sentric tidak diubah QA dari sini
 
 ### Bug #8 — Tombol Sinkronisasi dari SIAGA tetap aktif saat proses berjalan (0022, TC32-E) — DICABUT (bukan bug)
 
@@ -251,12 +251,14 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 | 2026-12-22 | 0016-kelulusan-admin-test | Replan v3 atas keputusan BA lalu run penuh (`--workers=1`): 69 pass / 0 fail / 0 block, ±1,8 menit, tanpa retry. TC43-N dan TC65-P dihapus; Expected TC16-P, TC38-P, TC39-P, TC63-P, TC67-P memakai "Belum dikirim" | Tidak ada kegagalan; semua TC lolos pada run pertama setelah replan |
 | 2026-12-22 | 0016-kelulusan-admin-test | Replan v4 (tiket 0016BS, KEP-030) lalu run penuh (`--workers=1`): 87 pass / 0 fail / 0 block, ±2,8 menit, tanpa retry. 18 TC baru (TC72-P sampai TC89-E) lulus pada percobaan kedua setelah assertion TC78-P dan TC88-E dipersempit (penanda sinkron dicari di luar tabel, karena nama data seed "Belum Sinkron" ikut cocok); bukan temuan aplikasi. Kirim sungguhan ke SIAGA staging terjadi lagi (TC63-P) | TC78-P menambah 3 baris belum dikirim bila belum ada |
 | 2026-12-28 | 0020-master-jenjang-test | 36 pass / 1 fail / 1 block | Bug #5 ditemukan; TC14-P menunggu akun SIAGA guru TK |
+| 2026-12-30 | 0020-master-jenjang-test | 37 pass / 0 fail / 1 block | Bug #5 terverifikasi diperbaiki |
 | 2026-12-29 | 0021-master-kompetensi-test | 51 pass / 1 fail (4,9 menit, `--workers=1`) | Bug #6 ditemukan (TC21-P). Memakai 3 kursus uji 29 Des; data QA21 dan Bagian buatan spec dihapus kembali |
 | 2026-12-29 | 0021-master-kompetensi-test (run ulang) | 52 pass / 0 fail (5,6 menit, `--workers=1`) | Bug #6 diperbaiki developer; TC21-P Pass, simpan edit soal kuis juga diverifikasi (200) |
 | 2026-12-29 | 0022-master-wilayah-test | 32 pass / 2 fail / 4 block (±1,6 menit, `--workers=1`) | Bug #7 dan #8. Sinkronisasi nyata dijalankan beberapa kali (riwayat staging bertambah); kursus uji "QA0022 Cakupan Wilayah (diedit)" tertinggal |
 | 2026-12-29 | 0022-master-wilayah-test (TC06, TC07, TC32) | 3 pass; total jadi 33 pass / 1 fail / 4 block | TC32-E direvisi (KEP-039), Bug #8 dicabut |
 | 2026-12-29 | 0023-master-kategori-test | 37 pass / 1 fail (4,7 menit, `--workers=1`) | Bug #9. Run akhir: TC38-E sempat kena 503 nginx. Membuat kursus uji permanen QA23 KU-1 (tampil, terkirim ke SIAGA) dan QA23 KU-2 (draf) |
 | 2026-12-29 | 0022-master-wilayah-test (TC36-E) | pass; total jadi 34 pass / 1 fail / 3 block | Riwayat sudah 2 halaman |
+| 2026-12-30 | 0022-master-wilayah-test | 34 pass / 1 fail / 3 block (±5,4 menit, `--workers=1`) | Bug #7 (0016IT) terverifikasi diperbaiki. TC06-P fail karena kode test (riwayat mentok 10 baris per halaman) |
 
 ---
 
@@ -334,12 +336,13 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 - [ ] 0014: konfirmasi PO perilaku instruktur tanpa jenjang (pesan "Jenjang mengajar belum diatur…", tanpa tombol Tambah Paket); TC18-N mengikuti staging atas keputusan user 2026-12-18 tetapi belum ada baris `KEP-` di `docs/keputusan.md`
 - [ ] 0014: buat akun Instruktur jenjang SMK (G-01) lalu tambahkan ke TC29-E; tingkat akun I-7 (SMA) belum diverifikasi di Admin → Pengguna
 - [ ] 0014: hapus baris `results/*/*/screenshots/` dari `.gitignore` agar screenshot report ikut ter-push
-- [ ] 0020: setelah tiket 0016I8 diperbaiki, jalankan ulang TC23-N; uji juga relasi jenjang terpakai ke pengguna dan kursus
+- [ ] 0020: tutup tiket 0016I8 setelah review; uji juga relasi jenjang terpakai ke pengguna dan kursus
 - [ ] 0020: siapkan akun SIAGA guru TK untuk TC14-P
 - [ ] 0020: sesi admin, fasilitator, instruktur, peserta diperbarui 2026-12-28
 - [x] 0021: Bug #6 (edit/hapus soal kuis 404) diperbaiki developer dan terverifikasi 2026-12-29
 - [ ] 0021: uji request import setelah kelas dimulai (TC42-N) bila sudah ada kursus uji yang kelasnya dimulai
-- [ ] 0022: buat tiket untuk Bug #7
+- [x] 0022: uji ulang TC08-P untuk Bug #7 (tiket 0016IT), Pass 30 Des 2026
+- [ ] 0022: perbaiki assertion jumlah baris riwayat di TC06/TC07
 - [ ] 0023: Bug #9 sudah dibuat tiket 0016JL (2026-12-30), menunggu perbaikan; konfirmasi PO soal hapus induk (anak menjadi kategori utama)
 - [ ] 0022: akun level Kabupaten (TC16-P), akun satminkal kosong (TC38-E), bantuan developer untuk gagal SIAGA (TC23-N)
 - [ ] 0007: `course-form.ts` masih memakai nilai pusat/wilayah, staging kini nasional/provinsi/kabupaten

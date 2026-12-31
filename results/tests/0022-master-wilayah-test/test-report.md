@@ -117,12 +117,12 @@ password: lihat `tests/fixtures/credentials.ts` (gitignored); login memakai stor
 
 | Metric | Value |
 |--------|-------|
-| **Test Duration** | 96.9s (1 worker) |
+| **Test Duration** | 323.9s (1 worker) |
 | **Total Test Cases** | 38 |
 | **Browser** | Chromium (Desktop Chrome, 1280×720) |
 | **Playwright Version** | 1.65.2 |
 | **Node Version** | v22.14.0 |
-| **Execution Date** | 2026-12-29 |
+| **Execution Date** | 2026-12-30 |
 
 ## General Conclusion
 
@@ -134,7 +134,7 @@ password: lihat `tests/fixtures/credentials.ts` (gitignored); login memakai stor
 | Block | 3 |
 | **Total Test Case** | **38** |
 
-**Result**: 34 dari 38 TC Pass (89%); 1 Fail, 3 belum bisa dijalankan.
+**Result**: 34 dari 38 TC Pass (89%); 1 Fail karena cacat kode test (TC06-P), 3 belum bisa dijalankan.
 
 ## Tiket / Reference
 [#0013SJ](https://sentric.impstudio.id/ticket/0013SJ/), [#0013SL](https://sentric.impstudio.id/ticket/0013SL/), [#0013J0](https://sentric.impstudio.id/ticket/0013J0/), [#0014C4](https://sentric.impstudio.id/ticket/0014C4/)
@@ -150,52 +150,52 @@ Feature
 
 | Test Case ID | Test Scenario | Test Case | Test Case Description | Testing Steps | Expected Result | Actual Result | Comment | Type | Status | Priority | Ref |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| TC01-P | Data Wilayah read-only | Tab Provinsi tampil tanpa aksi ubah data | Admin melihat daftar provinsi (baseline capture: 34 data) | 1. Login Admin<br>2. Buka menu Data Master > Wilayah (`/moderation/wilayah/`), tab Provinsi | Kolom Kode dan Nama tampil berisi data; tidak ada tombol Tambah, Edit, Hapus; keterangan data bersumber dari sinkronisasi SIAGA tampil | Hasilnya sama | 2.1s | Positive | Pass | P2 | Flow 1, Flow 2, Flow 3, AC-1, AC-5 |
-| TC02-P | Data Wilayah read-only | Tab Kabupaten/Kota tampil tanpa aksi ubah data | Admin melihat daftar kabupaten/kota (baseline: 514 data) | 1. Buka `/moderation/wilayah/`<br>2. Klik tab Kabupaten/Kota | Kolom Kode, Nama, Provinsi Induk terisi; tidak ada tombol Tambah, Edit, Hapus; keterangan sumber data SIAGA tampil | Hasilnya sama | 1.2s | Positive | Pass | P2 | Flow 2, Flow 3, AC-2, AC-5 |
-| TC03-P | Pencarian | Cari provinsi berdasarkan nama dan kode | EP: kata kunci nama dan kata kunci kode | 1. Tab Provinsi<br>2. Isi pencarian dengan sebagian nama provinsi lalu Cari<br>3. Reset, isi pencarian dengan kode provinsi lalu Cari | Hasil hanya memuat provinsi yang cocok dengan nama atau kode; Reset mengembalikan seluruh data | Hasilnya sama | 1.8s | Positive | Pass | P2 | Flow 4, AC-3 |
-| TC04-P | Filter | Filter kabupaten/kota per provinsi induk dan pencarian | Kombinasi filter induk dan kata kunci | 1. Tab Kabupaten/Kota<br>2. Pilih satu provinsi pada filter induk lalu Cari<br>3. Tambahkan sebagian nama kota lalu Cari | Semua baris berprovinsi induk terpilih; dengan kata kunci hanya baris yang cocok kedua kriteria | Hasilnya sama | 1.9s | Positive | Pass | P2 | Flow 4, AC-3 |
+| TC01-P | Data Wilayah read-only | Tab Provinsi tampil tanpa aksi ubah data | Admin melihat daftar provinsi (baseline capture: 34 data) | 1. Login Admin<br>2. Buka menu Data Master > Wilayah (`/moderation/wilayah/`), tab Provinsi | Kolom Kode dan Nama tampil berisi data; tidak ada tombol Tambah, Edit, Hapus; keterangan data bersumber dari sinkronisasi SIAGA tampil | Hasilnya sama | 1.5s | Positive | Pass | P2 | Flow 1, Flow 2, Flow 3, AC-1, AC-5 |
+| TC02-P | Data Wilayah read-only | Tab Kabupaten/Kota tampil tanpa aksi ubah data | Admin melihat daftar kabupaten/kota (baseline: 514 data) | 1. Buka `/moderation/wilayah/`<br>2. Klik tab Kabupaten/Kota | Kolom Kode, Nama, Provinsi Induk terisi; tidak ada tombol Tambah, Edit, Hapus; keterangan sumber data SIAGA tampil | Hasilnya sama | 1.3s | Positive | Pass | P2 | Flow 2, Flow 3, AC-2, AC-5 |
+| TC03-P | Pencarian | Cari provinsi berdasarkan nama dan kode | EP: kata kunci nama dan kata kunci kode | 1. Tab Provinsi<br>2. Isi pencarian dengan sebagian nama provinsi lalu Cari<br>3. Reset, isi pencarian dengan kode provinsi lalu Cari | Hasil hanya memuat provinsi yang cocok dengan nama atau kode; Reset mengembalikan seluruh data | Hasilnya sama | 2.1s | Positive | Pass | P2 | Flow 4, AC-3 |
+| TC04-P | Filter | Filter kabupaten/kota per provinsi induk dan pencarian | Kombinasi filter induk dan kata kunci | 1. Tab Kabupaten/Kota<br>2. Pilih satu provinsi pada filter induk lalu Cari<br>3. Tambahkan sebagian nama kota lalu Cari | Semua baris berprovinsi induk terpilih; dengan kata kunci hanya baris yang cocok kedua kriteria | Hasilnya sama | 1.6s | Positive | Pass | P2 | Flow 4, AC-3 |
 | TC05-P | Pagination | Pindah halaman daftar wilayah | 25 baris per halaman | 1. Tab Provinsi<br>2. Klik halaman 2<br>3. Ulangi di tab Kabupaten/Kota | Rentang data dan baris berubah sesuai halaman; tidak ada baris ganda antar halaman; tab tetap sama | Hasilnya sama | 1.9s | Positive | Pass | P3 | Flow 4, AC-3 |
-| TC06-P | Sinkronisasi SIAGA | Sinkronisasi provinsi berhasil | Sinkronisasi nyata di staging (upsert) | 1. Tab Provinsi, catat total data dan jumlah baris riwayat<br>2. Klik Sinkronisasi dari SIAGA<br>3. Klik Ya, sinkronkan | Dialog konfirmasi muncul; notifikasi berhasil berisi jumlah ditambah, diperbarui, gagal; baris riwayat baru berstatus Berhasil di posisi teratas dengan waktu eksekusi; total data tidak berkurang | Hasilnya sama | 2.1s | Positive | Pass | P1 | Flow 8, Flow 9, Flow 10, Flow 11, AC-4, AC-7, AC-8, AC-9 |
-| TC07-P | Sinkronisasi SIAGA | Sinkronisasi kabupaten/kota berhasil | Prioritas diturunkan ke P2: jalur sama dengan TC06-P. Sinkronisasi nyata di staging | 1. Tab Kabupaten/Kota, catat provinsi induk beberapa baris<br>2. Klik Sinkronisasi dari SIAGA lalu Ya, sinkronkan | Notifikasi berhasil; riwayat bertambah di tab Kabupaten/Kota; relasi provinsi induk baris yang dicatat tidak berubah | Hasilnya sama (relasi provinsi induk dicek pada 5 baris pertama) | 2.8s | Positive | Pass | P2 | Flow 8, Flow 9, Flow 10, Flow 11, AC-4, AC-7, AC-8 |
-| TC08-P | Riwayat Sinkronisasi | Kolom riwayat lengkap termasuk Diperbarui Oleh | KEP-037. Capture 2026-12-29: kolom Diperbarui Oleh belum ada | 1. Buka tab Provinsi, lihat tabel Riwayat Sinkronisasi<br>2. Ulangi di tab Kabupaten/Kota | Kolom No, Waktu (tanggal dan jam), Status, Ditambah, Diperbarui, Gagal, Keterangan, dan Diperbarui Oleh (berisi nama pelaksana) tampil di kedua tab | Kolom "Diperbarui Oleh" tidak ada di riwayat tab Provinsi maupun Kabupaten/Kota; kolom yang tampil: No, Waktu, Status, Ditambah, Diperbarui, Gagal, Keterangan (Bug #7) | 1.9s | Positive | Fail | P2 | KEP-037, AC-9 |
-| TC09-P | Riwayat Sinkronisasi | Riwayat terpisah per tab, terbaru di atas, dan read-only | Dijalankan setelah TC06-P dan TC07-P | 1. Bandingkan riwayat tab Provinsi dan tab Kabupaten/Kota | Riwayat tiap tab hanya memuat sinkronisasi jenisnya, urut waktu menurun, tanpa aksi edit atau hapus | Hasilnya sama | 1.7s | Positive | Pass | P2 | AC-10, AC-6 |
-| TC10-P | Cakupan Wilayah kursus | Simpan kursus bercakupan Nasional | Prioritas diturunkan ke P2: cakupan default paling sederhana | 1. Buka `/moderation/all-courses/create/`<br>2. Isi field wajib, pilih Nasional<br>3. Simpan, buka lagi halaman edit | Tidak ada input wilayah tambahan; tersimpan; edit menampilkan Nasional terpilih | Hasilnya sama | 3.4s | Positive | Pass | P2 | Flow 12, Flow 13, Flow 14, AC-13, AC-16 |
-| TC11-P | Cakupan Wilayah kursus | Simpan kursus bercakupan Provinsi (2 provinsi) | Prioritas diturunkan ke P2: pola simpan sama dengan TC12-P | 1. Edit kursus uji<br>2. Pilih Provinsi, centang 2 provinsi<br>3. Simpan, buka lagi halaman edit | Daftar provinsi dari master tampil dan bisa dipilih lebih dari 1; edit menampilkan Provinsi dengan 2 provinsi tercentang | Hasilnya sama | 3.2s | Positive | Pass | P2 | Flow 15, Flow 20, Flow 21, AC-14, AC-18 |
-| TC12-P | Cakupan Wilayah kursus | Simpan kursus bercakupan Kabupaten/Kota | Belum ada kursus staging bercakupan ini | 1. Edit kursus uji<br>2. Pilih Kabupaten/Kota, pilih 1 provinsi induk<br>3. Centang 2 kabupaten/kota<br>4. Simpan, buka lagi halaman edit | Hanya 1 provinsi induk bisa dipilih; daftar kabupaten/kota milik provinsi itu; edit menampilkan induk dan 2 kabupaten/kota tercentang | Hasilnya sama | 3.3s | Positive | Pass | P1 | Flow 16, Flow 17, Flow 18, Flow 19, Flow 20, Flow 21, AC-15, AC-18 |
-| TC13-P | Cakupan Wilayah kursus | Ganti cakupan tersimpan menghapus wilayah lama | State: Kab/Kota > Provinsi > Nasional | 1. Edit kursus uji dari TC12-P, ganti ke Provinsi (1 provinsi), simpan<br>2. Ganti ke Nasional, simpan<br>3. Kembali pilih Provinsi lalu Kabupaten/Kota tanpa menyimpan | Tiap simpan hanya menyisakan wilayah sesuai cakupan; setelah Nasional tidak ada provinsi atau kabupaten/kota lama yang tercentang | Hasilnya sama | 7.8s | Positive | Pass | P1 | AC-19, AC-18 |
-| TC14-P | Cakupan Wilayah kursus | Kursus lama tetap bisa dibuka dan diedit | Data lama tanpa cakupan eksplisit (default) | 1. Buka halaman edit beberapa kursus lama<br>2. Pada kursus uji, ubah judul lalu simpan | Halaman terbuka tanpa error dengan cakupan terpilih (default Nasional); simpan berhasil | Hasilnya sama (3 kursus lama dibuka tanpa disimpan, simpan diuji pada kursus QA0022) | 4.8s | Positive | Pass | P2 | AC-20 |
-| TC15-P | Wilayah Satminkal | Akun Wilayah menampilkan Provinsi saja | Akun 671d26eb (capture) | 1. Buka Kelola Pengguna<br>2. Edit akun level Wilayah (`/moderation/users/<uuid>/edit/`) | Kartu Wilayah Satminkal di antara Data Pribadi dan Data Profesional berisi Provinsi saja, tanpa input; ada keterangan mengikuti data SIAGA; bagian alamat domisili berjudul Alamat | Hasilnya sama | 1.0s | Positive | Pass | P2 | Flow 22, Flow 23, AC-22, AC-27 |
+| TC06-P | Sinkronisasi SIAGA | Sinkronisasi provinsi berhasil | Sinkronisasi nyata di staging (upsert) | 1. Tab Provinsi, catat total data dan jumlah baris riwayat<br>2. Klik Sinkronisasi dari SIAGA<br>3. Klik Ya, sinkronkan | Dialog konfirmasi muncul; notifikasi berhasil berisi jumlah ditambah, diperbarui, gagal; baris riwayat baru berstatus Berhasil di posisi teratas dengan waktu eksekusi; total data tidak berkurang | Sinkronisasi berhasil (riwayat 30 Des 2026 14:55), tetapi test gagal: ia menunggu jumlah baris riwayat bertambah, padahal halaman pertama sudah penuh (10 baris). Cacat kode test, bukan bug aplikasi | 129.1s | Positive | Fail | P1 | Flow 8, Flow 9, Flow 10, Flow 11, AC-4, AC-7, AC-8, AC-9 |
+| TC07-P | Sinkronisasi SIAGA | Sinkronisasi kabupaten/kota berhasil | Prioritas diturunkan ke P2: jalur sama dengan TC06-P. Sinkronisasi nyata di staging | 1. Tab Kabupaten/Kota, catat provinsi induk beberapa baris<br>2. Klik Sinkronisasi dari SIAGA lalu Ya, sinkronkan | Notifikasi berhasil; riwayat bertambah di tab Kabupaten/Kota; relasi provinsi induk baris yang dicatat tidak berubah | Hasilnya sama (relasi provinsi induk dicek pada 5 baris pertama) | 41.6s | Positive | Pass | P2 | Flow 8, Flow 9, Flow 10, Flow 11, AC-4, AC-7, AC-8 |
+| TC08-P | Riwayat Sinkronisasi | Kolom riwayat lengkap termasuk Diperbarui Oleh | KEP-037. Capture 2026-12-29: kolom Diperbarui Oleh belum ada | 1. Buka tab Provinsi, lihat tabel Riwayat Sinkronisasi<br>2. Ulangi di tab Kabupaten/Kota | Kolom No, Waktu (tanggal dan jam), Status, Ditambah, Diperbarui, Gagal, Keterangan, dan Diperbarui Oleh (berisi nama pelaksana) tampil di kedua tab | Hasilnya sama (kolom Diperbarui Oleh tampil di kedua tab, berisi "admin") | 2.5s | Positive | Pass | P2 | KEP-037, AC-9 |
+| TC09-P | Riwayat Sinkronisasi | Riwayat terpisah per tab, terbaru di atas, dan read-only | Dijalankan setelah TC06-P dan TC07-P | 1. Bandingkan riwayat tab Provinsi dan tab Kabupaten/Kota | Riwayat tiap tab hanya memuat sinkronisasi jenisnya, urut waktu menurun, tanpa aksi edit atau hapus | Hasilnya sama | 2.5s | Positive | Pass | P2 | AC-10, AC-6 |
+| TC10-P | Cakupan Wilayah kursus | Simpan kursus bercakupan Nasional | Prioritas diturunkan ke P2: cakupan default paling sederhana | 1. Buka `/moderation/all-courses/create/`<br>2. Isi field wajib, pilih Nasional<br>3. Simpan, buka lagi halaman edit | Tidak ada input wilayah tambahan; tersimpan; edit menampilkan Nasional terpilih | Hasilnya sama | 4.5s | Positive | Pass | P2 | Flow 12, Flow 13, Flow 14, AC-13, AC-16 |
+| TC11-P | Cakupan Wilayah kursus | Simpan kursus bercakupan Provinsi (2 provinsi) | Prioritas diturunkan ke P2: pola simpan sama dengan TC12-P | 1. Edit kursus uji<br>2. Pilih Provinsi, centang 2 provinsi<br>3. Simpan, buka lagi halaman edit | Daftar provinsi dari master tampil dan bisa dipilih lebih dari 1; edit menampilkan Provinsi dengan 2 provinsi tercentang | Hasilnya sama | 4.3s | Positive | Pass | P2 | Flow 15, Flow 20, Flow 21, AC-14, AC-18 |
+| TC12-P | Cakupan Wilayah kursus | Simpan kursus bercakupan Kabupaten/Kota | Belum ada kursus staging bercakupan ini | 1. Edit kursus uji<br>2. Pilih Kabupaten/Kota, pilih 1 provinsi induk<br>3. Centang 2 kabupaten/kota<br>4. Simpan, buka lagi halaman edit | Hanya 1 provinsi induk bisa dipilih; daftar kabupaten/kota milik provinsi itu; edit menampilkan induk dan 2 kabupaten/kota tercentang | Hasilnya sama | 4.7s | Positive | Pass | P1 | Flow 16, Flow 17, Flow 18, Flow 19, Flow 20, Flow 21, AC-15, AC-18 |
+| TC13-P | Cakupan Wilayah kursus | Ganti cakupan tersimpan menghapus wilayah lama | State: Kab/Kota > Provinsi > Nasional | 1. Edit kursus uji dari TC12-P, ganti ke Provinsi (1 provinsi), simpan<br>2. Ganti ke Nasional, simpan<br>3. Kembali pilih Provinsi lalu Kabupaten/Kota tanpa menyimpan | Tiap simpan hanya menyisakan wilayah sesuai cakupan; setelah Nasional tidak ada provinsi atau kabupaten/kota lama yang tercentang | Hasilnya sama | 13.0s | Positive | Pass | P1 | AC-19, AC-18 |
+| TC14-P | Cakupan Wilayah kursus | Kursus lama tetap bisa dibuka dan diedit | Data lama tanpa cakupan eksplisit (default) | 1. Buka halaman edit beberapa kursus lama<br>2. Pada kursus uji, ubah judul lalu simpan | Halaman terbuka tanpa error dengan cakupan terpilih (default Nasional); simpan berhasil | Hasilnya sama (3 kursus lama dibuka tanpa disimpan, simpan diuji pada kursus QA0022) | 7.7s | Positive | Pass | P2 | AC-20 |
+| TC15-P | Wilayah Satminkal | Akun Wilayah menampilkan Provinsi saja | Akun 671d26eb (capture) | 1. Buka Kelola Pengguna<br>2. Edit akun level Wilayah (`/moderation/users/<uuid>/edit/`) | Kartu Wilayah Satminkal di antara Data Pribadi dan Data Profesional berisi Provinsi saja, tanpa input; ada keterangan mengikuti data SIAGA; bagian alamat domisili berjudul Alamat | Hasilnya sama | 1.2s | Positive | Pass | P2 | Flow 22, Flow 23, AC-22, AC-27 |
 | TC16-P | Wilayah Satminkal | Akun Kabupaten menampilkan Provinsi dan Kabupaten/Kota | ⛔ butuh akun SSO level Kabupaten; tidak ditemukan di 344 akun staging | 1. Edit akun level Kabupaten | Kartu Wilayah Satminkal menampilkan Provinsi dan Kabupaten/Kota secara read-only | Belum dijalankan: tidak ada akun level Kabupaten | - | Positive | Block | P2 | Flow 23, AC-21 |
-| TC17-P | Wilayah Satminkal | Simpan profil tidak mengubah wilayah satminkal | Menyimpan akun nyata dengan nilai form tidak diubah | 1. Edit akun level Wilayah, catat provinsi satminkal<br>2. Klik Simpan Perubahan<br>3. Buka ulang halaman | Tersimpan; provinsi satminkal tetap sama dan tampil kembali | Hasilnya sama | 1.5s | Positive | Pass | P1 | Flow 25, AC-26, AC-25 |
+| TC17-P | Wilayah Satminkal | Simpan profil tidak mengubah wilayah satminkal | Menyimpan akun nyata dengan nilai form tidak diubah | 1. Edit akun level Wilayah, catat provinsi satminkal<br>2. Klik Simpan Perubahan<br>3. Buka ulang halaman | Tersimpan; provinsi satminkal tetap sama dan tampil kembali | Hasilnya sama | 1.8s | Positive | Pass | P1 | Flow 25, AC-26, AC-25 |
 
 ### Negative (TCxx-N)
 
 | Test Case ID | Test Scenario | Test Case | Test Case Description | Testing Steps | Expected Result | Actual Result | Comment | Type | Status | Priority | Ref |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| TC18-N | Sinkronisasi SIAGA | Batal pada dialog konfirmasi | Tidak ada proses bila dibatalkan | 1. Klik Sinkronisasi dari SIAGA<br>2. Klik Batal | Dialog tertutup, tidak ada request POST, riwayat tidak bertambah | Hasilnya sama | 1.2s | Negative | Pass | P2 | Flow 8 |
-| TC19-N | Hak akses | Fasilitator dan Instruktur ditolak membuka Data Wilayah | Kedua tab | 1. Login Fasilitator, buka URL wilayah kedua tab<br>2. Ulangi dengan Instruktur | 403; tidak ada menu Wilayah di navigasi | Hasilnya sama | 1.9s | Negative | Pass | P1 | Flow 1 |
-| TC20-N | Hak akses | Tanpa login ditolak | Konteks tanpa sesi | 1. Buka `/moderation/wilayah/` tanpa login | Diarahkan ke halaman login; data wilayah tidak tampil | Hasilnya sama | 1.2s | Negative | Pass | P1 | Flow 1 |
-| TC21-N | Hak akses | Role non-Admin tidak bisa memicu sinkronisasi | Request langsung dengan token CSRF sah (error guessing: akses langsung ke endpoint) | 1. Login Instruktur/Fasilitator<br>2. Kirim POST `/moderation/wilayah/sinkronisasi/` jenis=provinsi<br>3. Cek riwayat sebagai Admin | 403; riwayat tidak bertambah | Hasilnya sama | 4.4s | Negative | Pass | P1 | - |
-| TC22-N | Data Wilayah read-only | Tulis data wilayah lewat request langsung ditolak | Prioritas diturunkan ke P2: tidak ada endpoint ubah yang dikenal (error guessing) | 1. Login Admin<br>2. Kirim POST, PUT, DELETE ke `/moderation/wilayah/` | Ditolak (403/404/405), tanpa error 500; data tidak berubah | Hasilnya sama | 1.2s | Negative | Pass | P2 | AC-1, AC-2 |
+| TC18-N | Sinkronisasi SIAGA | Batal pada dialog konfirmasi | Tidak ada proses bila dibatalkan | 1. Klik Sinkronisasi dari SIAGA<br>2. Klik Batal | Dialog tertutup, tidak ada request POST, riwayat tidak bertambah | Hasilnya sama | 1.6s | Negative | Pass | P2 | Flow 8 |
+| TC19-N | Hak akses | Fasilitator dan Instruktur ditolak membuka Data Wilayah | Kedua tab | 1. Login Fasilitator, buka URL wilayah kedua tab<br>2. Ulangi dengan Instruktur | 403; tidak ada menu Wilayah di navigasi | Hasilnya sama | 2.3s | Negative | Pass | P1 | Flow 1 |
+| TC20-N | Hak akses | Tanpa login ditolak | Konteks tanpa sesi | 1. Buka `/moderation/wilayah/` tanpa login | Diarahkan ke halaman login; data wilayah tidak tampil | Hasilnya sama | 1.5s | Negative | Pass | P1 | Flow 1 |
+| TC21-N | Hak akses | Role non-Admin tidak bisa memicu sinkronisasi | Request langsung dengan token CSRF sah (error guessing: akses langsung ke endpoint) | 1. Login Instruktur/Fasilitator<br>2. Kirim POST `/moderation/wilayah/sinkronisasi/` jenis=provinsi<br>3. Cek riwayat sebagai Admin | 403; riwayat tidak bertambah | Hasilnya sama | 3.4s | Negative | Pass | P1 | - |
+| TC22-N | Data Wilayah read-only | Tulis data wilayah lewat request langsung ditolak | Prioritas diturunkan ke P2: tidak ada endpoint ubah yang dikenal (error guessing) | 1. Login Admin<br>2. Kirim POST, PUT, DELETE ke `/moderation/wilayah/` | Ditolak (403/404/405), tanpa error 500; data tidak berubah | Hasilnya sama | 1.4s | Negative | Pass | P2 | AC-1, AC-2 |
 | TC23-N | Sinkronisasi SIAGA | SIAGA gagal diakses | ⛔ butuh developer membuat SIAGA tidak dapat diakses di staging | 1. Matikan/putus koneksi SIAGA (developer)<br>2. Jalankan sinkronisasi | Notifikasi gagal; data lama utuh; riwayat mencatat status Gagal dengan pesan error | Belum dijalankan: butuh developer membuat SIAGA tidak bisa diakses | - | Negative | Block | P1 | AC-11, Flow 11 |
-| TC24-N | Validasi cakupan | Cakupan Provinsi tanpa provinsi | EP: pilihan kosong | 1. Form kursus uji, pilih Provinsi<br>2. Simpan tanpa mencentang | Tidak tersimpan; pesan validasi wajib minimal 1 provinsi | Hasilnya sama | 3.2s | Negative | Pass | P2 | AC-17 |
-| TC25-N | Validasi cakupan | Cakupan Kabupaten/Kota tanpa provinsi induk | EP: induk kosong | 1. Pilih Kabupaten/Kota<br>2. Simpan tanpa memilih induk | Tidak tersimpan; pesan validasi wajib pilih provinsi | Hasilnya sama | 3.0s | Negative | Pass | P2 | AC-17 |
-| TC26-N | Validasi cakupan | Provinsi induk dipilih tanpa kabupaten/kota | EP: daftar kota kosong | 1. Pilih Kabupaten/Kota dan 1 induk<br>2. Simpan tanpa mencentang kota | Tidak tersimpan; pesan validasi wajib minimal 1 kabupaten/kota | Hasilnya sama | 3.0s | Negative | Pass | P2 | AC-17 |
-| TC27-N | Validasi server | Kabupaten/kota di luar provinsi induk ditolak | Manipulasi nilai form, Constraint 5 tiket 0013J0 (error guessing: request dimanipulasi) | 1. Pilih induk provinsi A<br>2. Ubah nilai kota yang dikirim menjadi kode kota provinsi B<br>3. Simpan | Ditolak dengan pesan validasi, tanpa error 500; data tersimpan sebelumnya tidak berubah | Hasilnya sama | 4.4s | Negative | Pass | P1 | - |
-| TC28-N | Keamanan input | Payload SQL dan XSS pada pencarian wilayah | Light-touch | 1. Cari dengan `' OR '1'='1`<br>2. Cari dengan `<script>alert(1)</script>` | Tidak ada dialog alert, error 500, atau pesan SQL; payload tampil literal pada input dan hasil kosong | Hasilnya sama | 1.5s | Negative | Pass | P1 | Flow 4 |
-| TC29-N | Hak akses | Non-Admin ditolak membuka Edit Data Profil pengguna | Fasilitator dan Instruktur | 1. Login non-Admin<br>2. Buka `/moderation/users/<uuid>/edit/` akun level Wilayah | 403 atau dialihkan; wilayah satminkal tidak tampil | Hasilnya sama | 1.0s | Negative | Pass | P1 | Flow 22 |
-| TC30-N | Wilayah Satminkal | Level lain tidak menampilkan kartu wilayah | Peserta SIAGA e2e66f7f dan akun lokal b4db31cc. Level guru/pengawas/pusat belum terkonfirmasi | 1. Edit akun SIAGA level lain<br>2. Edit akun lokal | Kartu Wilayah Satminkal tidak tampil | Hasilnya sama | 1.0s | Negative | Pass | P2 | AC-23 |
-| TC31-N | Wilayah Satminkal | Nilai satminkal lewat POST diabaikan | Field tambahan disisipkan ke form | 1. Edit akun level Wilayah<br>2. Sisipkan field satminkal_provinsi berisi provinsi lain ke form<br>3. Simpan, buka ulang | Provinsi satminkal tidak berubah | Hasilnya sama | 1.5s | Negative | Pass | P1 | AC-25, Flow 25 |
+| TC24-N | Validasi cakupan | Cakupan Provinsi tanpa provinsi | EP: pilihan kosong | 1. Form kursus uji, pilih Provinsi<br>2. Simpan tanpa mencentang | Tidak tersimpan; pesan validasi wajib minimal 1 provinsi | Hasilnya sama | 4.0s | Negative | Pass | P2 | AC-17 |
+| TC25-N | Validasi cakupan | Cakupan Kabupaten/Kota tanpa provinsi induk | EP: induk kosong | 1. Pilih Kabupaten/Kota<br>2. Simpan tanpa memilih induk | Tidak tersimpan; pesan validasi wajib pilih provinsi | Hasilnya sama | 3.8s | Negative | Pass | P2 | AC-17 |
+| TC26-N | Validasi cakupan | Provinsi induk dipilih tanpa kabupaten/kota | EP: daftar kota kosong | 1. Pilih Kabupaten/Kota dan 1 induk<br>2. Simpan tanpa mencentang kota | Tidak tersimpan; pesan validasi wajib minimal 1 kabupaten/kota | Hasilnya sama | 4.2s | Negative | Pass | P2 | AC-17 |
+| TC27-N | Validasi server | Kabupaten/kota di luar provinsi induk ditolak | Manipulasi nilai form, Constraint 5 tiket 0013J0 (error guessing: request dimanipulasi) | 1. Pilih induk provinsi A<br>2. Ubah nilai kota yang dikirim menjadi kode kota provinsi B<br>3. Simpan | Ditolak dengan pesan validasi, tanpa error 500; data tersimpan sebelumnya tidak berubah | Hasilnya sama | 4.1s | Negative | Pass | P1 | - |
+| TC28-N | Keamanan input | Payload SQL dan XSS pada pencarian wilayah | Light-touch | 1. Cari dengan `' OR '1'='1`<br>2. Cari dengan `<script>alert(1)</script>` | Tidak ada dialog alert, error 500, atau pesan SQL; payload tampil literal pada input dan hasil kosong | Hasilnya sama | 1.6s | Negative | Pass | P1 | Flow 4 |
+| TC29-N | Hak akses | Non-Admin ditolak membuka Edit Data Profil pengguna | Fasilitator dan Instruktur | 1. Login non-Admin<br>2. Buka `/moderation/users/<uuid>/edit/` akun level Wilayah | 403 atau dialihkan; wilayah satminkal tidak tampil | Hasilnya sama | 1.1s | Negative | Pass | P1 | Flow 22 |
+| TC30-N | Wilayah Satminkal | Level lain tidak menampilkan kartu wilayah | Peserta SIAGA e2e66f7f dan akun lokal b4db31cc. Level guru/pengawas/pusat belum terkonfirmasi | 1. Edit akun SIAGA level lain<br>2. Edit akun lokal | Kartu Wilayah Satminkal tidak tampil | Hasilnya sama | 1.2s | Negative | Pass | P2 | AC-23 |
+| TC31-N | Wilayah Satminkal | Nilai satminkal lewat POST diabaikan | Field tambahan disisipkan ke form | 1. Edit akun level Wilayah<br>2. Sisipkan field satminkal_provinsi berisi provinsi lain ke form<br>3. Simpan, buka ulang | Provinsi satminkal tidak berubah | Hasilnya sama | 1.8s | Negative | Pass | P1 | AC-25, Flow 25 |
 
 ### Edge Case (TCxx-E)
 
 | Test Case ID | Test Scenario | Test Case | Test Case Description | Testing Steps | Expected Result | Actual Result | Comment | Type | Status | Priority | Ref |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| TC32-E | Sinkronisasi SIAGA | Sinkronisasi ulang segera setelah dijalankan ditolak | Sinkronisasi nyata di staging; server memberi jeda antar sinkronisasi (KEP-039) | 1. Tab Provinsi: klik Sinkronisasi dari SIAGA lalu Ya, sinkronkan<br>2. Segera klik Sinkronisasi dari SIAGA lalu Ya, sinkronkan lagi | Sinkronisasi kedua ditolak dengan pesan sinkronisasi baru saja dijalankan beserta sisa detik tunggu; riwayat tidak bertambah untuk percobaan kedua | Hasilnya sama (sinkronisasi kedua ditolak: "Sinkronisasi baru saja dijalankan. Tunggu 29 detik lagi."; riwayat bertambah 1 baris) | 47.1s | Edge Case | Pass | P1 | AC-12, KEP-039 |
-| TC33-E | Pencarian | Pencarian tanpa hasil | Empty state | 1. Cari kata yang tidak ada<br>2. Klik Reset | Pesan tidak ada data wilayah yang cocok; Reset mengembalikan data | Hasilnya sama | 1.3s | Edge Case | Pass | P3 | AC-3 |
-| TC34-E | Cakupan Wilayah kursus | Ganti cakupan sebelum simpan mereset pilihan | Kedua arah | 1. Pilih Provinsi, centang 1<br>2. Pindah ke Kabupaten/Kota lalu kembali ke Provinsi | Pilihan cakupan sebelumnya kosong (0 dipilih) | Hasilnya sama | 1.9s | Edge Case | Pass | P2 | AC-19 |
-| TC35-E | Cakupan Wilayah kursus | Ganti provinsi induk mereset kabupaten/kota | Daftar dimuat ulang | 1. Pilih induk A, centang 2 kota<br>2. Ganti ke induk B | Daftar berisi kota milik B; tidak ada yang tercentang | Hasilnya sama | 1.9s | Edge Case | Pass | P2 | AC-19 |
-| TC36-E | Riwayat Sinkronisasi | Pagination riwayat | Riwayat sudah lebih dari 10 baris setelah beberapa sinkronisasi (10 baris per halaman) | 1. Buka riwayat dengan data lebih dari satu halaman<br>2. Pindah halaman | Kontrol pagination tampil; urutan terbaru dulu berlanjut antar halaman | Hasilnya sama (halaman 1 berisi 10 baris, urutan terbaru dulu berlanjut ke halaman 2) | 2.1s | Edge Case | Pass | P3 | AC-10 |
+| TC32-E | Sinkronisasi SIAGA | Sinkronisasi ulang segera setelah dijalankan ditolak | Sinkronisasi nyata di staging; server memberi jeda antar sinkronisasi (KEP-039) | 1. Tab Provinsi: klik Sinkronisasi dari SIAGA lalu Ya, sinkronkan<br>2. Segera klik Sinkronisasi dari SIAGA lalu Ya, sinkronkan lagi | Sinkronisasi kedua ditolak dengan pesan sinkronisasi baru saja dijalankan beserta sisa detik tunggu; riwayat tidak bertambah untuk percobaan kedua | Hasilnya sama (sinkronisasi kedua ditolak: "Sinkronisasi baru saja dijalankan. Tunggu 29 detik lagi."; riwayat bertambah 1 baris) | 46.7s | Edge Case | Pass | P1 | AC-12, KEP-039 |
+| TC33-E | Pencarian | Pencarian tanpa hasil | Empty state | 1. Cari kata yang tidak ada<br>2. Klik Reset | Pesan tidak ada data wilayah yang cocok; Reset mengembalikan data | Hasilnya sama | 1.7s | Edge Case | Pass | P3 | AC-3 |
+| TC34-E | Cakupan Wilayah kursus | Ganti cakupan sebelum simpan mereset pilihan | Kedua arah | 1. Pilih Provinsi, centang 1<br>2. Pindah ke Kabupaten/Kota lalu kembali ke Provinsi | Pilihan cakupan sebelumnya kosong (0 dipilih) | Hasilnya sama | 2.3s | Edge Case | Pass | P2 | AC-19 |
+| TC35-E | Cakupan Wilayah kursus | Ganti provinsi induk mereset kabupaten/kota | Daftar dimuat ulang | 1. Pilih induk A, centang 2 kota<br>2. Ganti ke induk B | Daftar berisi kota milik B; tidak ada yang tercentang | Hasilnya sama | 2.5s | Edge Case | Pass | P2 | AC-19 |
+| TC36-E | Riwayat Sinkronisasi | Pagination riwayat | Riwayat sudah lebih dari 10 baris setelah beberapa sinkronisasi (10 baris per halaman) | 1. Buka riwayat dengan data lebih dari satu halaman<br>2. Pindah halaman | Kontrol pagination tampil; urutan terbaru dulu berlanjut antar halaman | Hasilnya sama (halaman 1 berisi 10 baris, urutan terbaru dulu berlanjut ke halaman 2) | 1.4s | Edge Case | Pass | P3 | AC-10 |
 | TC37-E | Sinkronisasi SIAGA | Jenis sinkronisasi tidak dikenal ditolak | (error guessing: nilai hidden field dimanipulasi) | 1. Login Admin<br>2. Kirim POST sinkronisasi dengan jenis=kecamatan | Ditolak tanpa error 500; data dan riwayat tidak berubah | Hasilnya sama | 9.8s | Edge Case | Pass | P2 | - |
 | TC38-E | Wilayah Satminkal | Nilai kosong menampilkan keterangan | ⛔ butuh akun level Wilayah/Kabupaten dengan satminkal kosong | 1. Edit akun tersebut | Kartu menampilkan Belum ada data dari SIAGA | Belum dijalankan: tidak ada akun dengan satminkal kosong | - | Edge Case | Block | P2 | Flow 24, AC-24 |
 
@@ -251,7 +251,7 @@ Feature
 
 ![positive-06-hasil-kota](./screenshots/positive-06-hasil-kota.png)
 
-#### TC08-P — Kolom riwayat (Fail)
+#### TC08-P — Kolom riwayat
 
 ![positive-08-riwayat-provinsi](./screenshots/positive-08-riwayat-provinsi.png)
 
@@ -296,20 +296,20 @@ Feature
 
 ## Test Execution Details
 
-### TC01-P: Tab Provinsi tampil tanpa aksi ubah data (2.1s)
+### TC01-P: Tab Provinsi tampil tanpa aksi ubah data (1.5s)
 1. ✅ Login Admin
 2. ✅ Buka menu Data Master > Wilayah (`/moderation/wilayah/`), tab Provinsi
 
-### TC02-P: Tab Kabupaten/Kota tampil tanpa aksi ubah data (1.2s)
+### TC02-P: Tab Kabupaten/Kota tampil tanpa aksi ubah data (1.3s)
 1. ✅ Buka `/moderation/wilayah/`
 2. ✅ Klik tab Kabupaten/Kota
 
-### TC03-P: Cari provinsi berdasarkan nama dan kode (1.8s)
+### TC03-P: Cari provinsi berdasarkan nama dan kode (2.1s)
 1. ✅ Tab Provinsi
 2. ✅ Isi pencarian dengan sebagian nama provinsi lalu Cari
 3. ✅ Reset, isi pencarian dengan kode provinsi lalu Cari
 
-### TC04-P: Filter kabupaten/kota per provinsi induk dan pencarian (1.9s)
+### TC04-P: Filter kabupaten/kota per provinsi induk dan pencarian (1.6s)
 1. ✅ Tab Kabupaten/Kota
 2. ✅ Pilih satu provinsi pada filter induk lalu Cari
 3. ✅ Tambahkan sebagian nama kota lalu Cari
@@ -319,137 +319,137 @@ Feature
 2. ✅ Klik halaman 2
 3. ✅ Ulangi di tab Kabupaten/Kota
 
-### TC06-P: Sinkronisasi provinsi berhasil (2.1s)
+### TC06-P: Sinkronisasi provinsi berhasil (129.1s)
 1. ✅ Tab Provinsi, catat total data dan jumlah baris riwayat
 2. ✅ Klik Sinkronisasi dari SIAGA
-3. ✅ Klik Ya, sinkronkan
+3. ❌ Klik Ya, sinkronkan
 
-### TC07-P: Sinkronisasi kabupaten/kota berhasil (2.8s)
+Hasil: Sinkronisasi berhasil (riwayat 30 Des 2026 14:55), tetapi test gagal: ia menunggu jumlah baris riwayat bertambah, padahal halaman pertama sudah penuh (10 baris). Cacat kode test, bukan bug aplikasi
+
+### TC07-P: Sinkronisasi kabupaten/kota berhasil (41.6s)
 1. ✅ Tab Kabupaten/Kota, catat provinsi induk beberapa baris
 2. ✅ Klik Sinkronisasi dari SIAGA lalu Ya, sinkronkan
 
-### TC08-P: Kolom riwayat lengkap termasuk Diperbarui Oleh (1.9s)
+### TC08-P: Kolom riwayat lengkap termasuk Diperbarui Oleh (2.5s)
 1. ✅ Buka tab Provinsi, lihat tabel Riwayat Sinkronisasi
-2. ❌ Ulangi di tab Kabupaten/Kota
+2. ✅ Ulangi di tab Kabupaten/Kota
 
-Hasil: Kolom "Diperbarui Oleh" tidak ada di riwayat tab Provinsi maupun Kabupaten/Kota; kolom yang tampil: No, Waktu, Status, Ditambah, Diperbarui, Gagal, Keterangan (Bug #7)
-
-### TC09-P: Riwayat terpisah per tab, terbaru di atas, dan read-only (1.7s)
+### TC09-P: Riwayat terpisah per tab, terbaru di atas, dan read-only (2.5s)
 1. ✅ Bandingkan riwayat tab Provinsi dan tab Kabupaten/Kota
 
-### TC10-P: Simpan kursus bercakupan Nasional (3.4s)
+### TC10-P: Simpan kursus bercakupan Nasional (4.5s)
 1. ✅ Buka `/moderation/all-courses/create/`
 2. ✅ Isi field wajib, pilih Nasional
 3. ✅ Simpan, buka lagi halaman edit
 
-### TC11-P: Simpan kursus bercakupan Provinsi (2 provinsi) (3.2s)
+### TC11-P: Simpan kursus bercakupan Provinsi (2 provinsi) (4.3s)
 1. ✅ Edit kursus uji
 2. ✅ Pilih Provinsi, centang 2 provinsi
 3. ✅ Simpan, buka lagi halaman edit
 
-### TC12-P: Simpan kursus bercakupan Kabupaten/Kota (3.3s)
+### TC12-P: Simpan kursus bercakupan Kabupaten/Kota (4.7s)
 1. ✅ Edit kursus uji
 2. ✅ Pilih Kabupaten/Kota, pilih 1 provinsi induk
 3. ✅ Centang 2 kabupaten/kota
 4. ✅ Simpan, buka lagi halaman edit
 
-### TC13-P: Ganti cakupan tersimpan menghapus wilayah lama (7.8s)
+### TC13-P: Ganti cakupan tersimpan menghapus wilayah lama (13.0s)
 1. ✅ Edit kursus uji dari TC12-P, ganti ke Provinsi (1 provinsi), simpan
 2. ✅ Ganti ke Nasional, simpan
 3. ✅ Kembali pilih Provinsi lalu Kabupaten/Kota tanpa menyimpan
 
-### TC14-P: Kursus lama tetap bisa dibuka dan diedit (4.8s)
+### TC14-P: Kursus lama tetap bisa dibuka dan diedit (7.7s)
 1. ✅ Buka halaman edit beberapa kursus lama
 2. ✅ Pada kursus uji, ubah judul lalu simpan
 
-### TC15-P: Akun Wilayah menampilkan Provinsi saja (1.0s)
+### TC15-P: Akun Wilayah menampilkan Provinsi saja (1.2s)
 1. ✅ Buka Kelola Pengguna
 2. ✅ Edit akun level Wilayah (`/moderation/users/<uuid>/edit/`)
 
 ### TC16-P: Akun Kabupaten menampilkan Provinsi dan Kabupaten/Kota (Block)
 ⛔ Belum dijalankan: tidak ada akun level Kabupaten
 
-### TC17-P: Simpan profil tidak mengubah wilayah satminkal (1.5s)
+### TC17-P: Simpan profil tidak mengubah wilayah satminkal (1.8s)
 1. ✅ Edit akun level Wilayah, catat provinsi satminkal
 2. ✅ Klik Simpan Perubahan
 3. ✅ Buka ulang halaman
 
-### TC18-N: Batal pada dialog konfirmasi (1.2s)
+### TC18-N: Batal pada dialog konfirmasi (1.6s)
 1. ✅ Klik Sinkronisasi dari SIAGA
 2. ✅ Klik Batal
 
-### TC19-N: Fasilitator dan Instruktur ditolak membuka Data Wilayah (1.9s)
+### TC19-N: Fasilitator dan Instruktur ditolak membuka Data Wilayah (2.3s)
 1. ✅ Login Fasilitator, buka URL wilayah kedua tab
 2. ✅ Ulangi dengan Instruktur
 
-### TC20-N: Tanpa login ditolak (1.2s)
+### TC20-N: Tanpa login ditolak (1.5s)
 1. ✅ Buka `/moderation/wilayah/` tanpa login
 
-### TC21-N: Role non-Admin tidak bisa memicu sinkronisasi (4.4s)
+### TC21-N: Role non-Admin tidak bisa memicu sinkronisasi (3.4s)
 1. ✅ Login Instruktur/Fasilitator
 2. ✅ Kirim POST `/moderation/wilayah/sinkronisasi/` jenis=provinsi
 3. ✅ Cek riwayat sebagai Admin
 
-### TC22-N: Tulis data wilayah lewat request langsung ditolak (1.2s)
+### TC22-N: Tulis data wilayah lewat request langsung ditolak (1.4s)
 1. ✅ Login Admin
 2. ✅ Kirim POST, PUT, DELETE ke `/moderation/wilayah/`
 
 ### TC23-N: SIAGA gagal diakses (Block)
 ⛔ Belum dijalankan: butuh developer membuat SIAGA tidak bisa diakses
 
-### TC24-N: Cakupan Provinsi tanpa provinsi (3.2s)
+### TC24-N: Cakupan Provinsi tanpa provinsi (4.0s)
 1. ✅ Form kursus uji, pilih Provinsi
 2. ✅ Simpan tanpa mencentang
 
-### TC25-N: Cakupan Kabupaten/Kota tanpa provinsi induk (3.0s)
+### TC25-N: Cakupan Kabupaten/Kota tanpa provinsi induk (3.8s)
 1. ✅ Pilih Kabupaten/Kota
 2. ✅ Simpan tanpa memilih induk
 
-### TC26-N: Provinsi induk dipilih tanpa kabupaten/kota (3.0s)
+### TC26-N: Provinsi induk dipilih tanpa kabupaten/kota (4.2s)
 1. ✅ Pilih Kabupaten/Kota dan 1 induk
 2. ✅ Simpan tanpa mencentang kota
 
-### TC27-N: Kabupaten/kota di luar provinsi induk ditolak (4.4s)
+### TC27-N: Kabupaten/kota di luar provinsi induk ditolak (4.1s)
 1. ✅ Pilih induk provinsi A
 2. ✅ Ubah nilai kota yang dikirim menjadi kode kota provinsi B
 3. ✅ Simpan
 
-### TC28-N: Payload SQL dan XSS pada pencarian wilayah (1.5s)
+### TC28-N: Payload SQL dan XSS pada pencarian wilayah (1.6s)
 1. ✅ Cari dengan `' OR '1'='1`
 2. ✅ Cari dengan `<script>alert(1)</script>`
 
-### TC29-N: Non-Admin ditolak membuka Edit Data Profil pengguna (1.0s)
+### TC29-N: Non-Admin ditolak membuka Edit Data Profil pengguna (1.1s)
 1. ✅ Login non-Admin
 2. ✅ Buka `/moderation/users/<uuid>/edit/` akun level Wilayah
 
-### TC30-N: Level lain tidak menampilkan kartu wilayah (1.0s)
+### TC30-N: Level lain tidak menampilkan kartu wilayah (1.2s)
 1. ✅ Edit akun SIAGA level lain
 2. ✅ Edit akun lokal
 
-### TC31-N: Nilai satminkal lewat POST diabaikan (1.5s)
+### TC31-N: Nilai satminkal lewat POST diabaikan (1.8s)
 1. ✅ Edit akun level Wilayah
 2. ✅ Sisipkan field satminkal_provinsi berisi provinsi lain ke form
 3. ✅ Simpan, buka ulang
 
-### TC32-E: Sinkronisasi ulang segera setelah dijalankan ditolak (47.1s)
+### TC32-E: Sinkronisasi ulang segera setelah dijalankan ditolak (46.7s)
 1. ✅ Tab Provinsi: klik Sinkronisasi dari SIAGA lalu Ya, sinkronkan
 2. ✅ Segera klik Sinkronisasi dari SIAGA lalu Ya, sinkronkan lagi
 
 ![jeda sinkronisasi](./screenshots/edge-32-jeda-sinkron.png)
 
-### TC33-E: Pencarian tanpa hasil (1.3s)
+### TC33-E: Pencarian tanpa hasil (1.7s)
 1. ✅ Cari kata yang tidak ada
 2. ✅ Klik Reset
 
-### TC34-E: Ganti cakupan sebelum simpan mereset pilihan (1.9s)
+### TC34-E: Ganti cakupan sebelum simpan mereset pilihan (2.3s)
 1. ✅ Pilih Provinsi, centang 1
 2. ✅ Pindah ke Kabupaten/Kota lalu kembali ke Provinsi
 
-### TC35-E: Ganti provinsi induk mereset kabupaten/kota (1.9s)
+### TC35-E: Ganti provinsi induk mereset kabupaten/kota (2.5s)
 1. ✅ Pilih induk A, centang 2 kota
 2. ✅ Ganti ke induk B
 
-### TC36-E: Pagination riwayat (2.1s)
+### TC36-E: Pagination riwayat (1.4s)
 1. ✅ Buka riwayat dengan data lebih dari satu halaman
 2. ✅ Pindah halaman
 
@@ -488,8 +488,8 @@ Hasil: Kolom "Diperbarui Oleh" tidak ada di riwayat tab Provinsi maupun Kabupate
 ## Quality Metrics
 
 - **Success Rate**: 34/35 TC yang dijalankan (97%)
-- **Flakiness**: tidak terdeteksi pada final run
-- **Retry Required**: 0. TC32-E direvisi setelah run penuh (KEP-039) lalu dijalankan ulang bersama TC06-P dan TC07-P; ketiganya Pass. Kode test juga diperbaiki untuk checkbox Instruktur Pengajar (nilai nasional/provinsi/kabupaten) dan TC05-P (tab default tanpa parameter URL)
+- **Flakiness**: tidak ada. TC06-P gagal konsisten selama riwayat lebih dari 10 baris (cacat kode test)
+- **Retry Required**: 0 (run penuh 30 Des 2026). Screenshot `positive-06-hasil-provinsi.png` tidak diperbarui pada run ini karena TC06-P berhenti sebelum mengambilnya
 
 ---
 
@@ -501,7 +501,7 @@ Hasil: Kolom "Diperbarui Oleh" tidak ada di riwayat tab Provinsi maupun Kabupate
 3. Wilayah Satminkal tidak berubah walau nilainya disisipkan lewat POST
 
 ### 🔍 Observations
-1. **Bug #7 (Medium)** — riwayat sinkronisasi tidak punya kolom "Diperbarui Oleh" (KEP-037, TC08-P)
+1. Bug #7 (kolom "Diperbarui Oleh") sudah diperbaiki dan terverifikasi 30 Des 2026 (TC08-P Pass). TC06-P perlu perbaikan kode test: cek baris teratas saja, bukan jumlah baris
 2. Sinkronisasi ulang yang terlalu cepat ditolak server dengan pesan sisa waktu tunggu (KEP-039, TC32-E). Temuan sebelumnya soal tombol yang tetap aktif (Bug #8) dicabut
 3. Sinkronisasi berjalan di latar belakang; semua run berakhir Berhasil dengan 0 ditambah, 0 diperbarui, 0 gagal, sehingga penambahan data baru (AC-4) belum teramati
 4. Dialog konfirmasi tab Kabupaten/Kota menyebut "kota", sedangkan label lain "Kabupaten/Kota"
@@ -516,22 +516,22 @@ Hasil: Kolom "Diperbarui Oleh" tidak ada di riwayat tab Provinsi maupun Kabupate
 
 ## Conclusion
 
-Data Master Wilayah dan fitur pemakainya lolos pada 34 dari 38 TC. Ada 1 temuan terbuka (Bug #7) dan 3 TC belum bisa dijalankan.
+Data Master Wilayah dan fitur pemakainya lolos pada 34 dari 38 TC. Tidak ada temuan aplikasi yang terbuka; TC06-P perlu perbaikan kode test dan 3 TC belum bisa dijalankan.
 
 ### Key Results:
 ✅ Read-only dan hak akses sesuai harapan
 ✅ Cakupan Wilayah kursus tersimpan, tereset, dan tervalidasi dengan benar
-❌ Kolom "Diperbarui Oleh" belum ada
+✅ Kolom "Diperbarui Oleh" sudah tampil
 
 ### Quality Assessment:
-- **Functionality**: ⚠️ 1 temuan terbuka
+- **Functionality**: ✅ Tidak ada temuan terbuka
 - **Performance**: ✅ Tidak ada timeout pada final run
 - **User Experience**: ✅ Sinkronisasi ulang diberi pesan waktu tunggu
 
-**Overall Status**: Perlu perbaikan Bug #7 sebelum tiket 0013SL dianggap terpenuhi
+**Overall Status**: Bug #7 selesai; perbaiki TC06-P dan lengkapi 3 TC yang terblokir
 
 ---
 
 **Test File Location**: `tests/e2e/0022-master-wilayah-test.spec.ts`
-**Test Report Generated**: 2026-12-29
+**Test Report Generated**: 2026-12-30
 **QA Engineer**: Rakib
