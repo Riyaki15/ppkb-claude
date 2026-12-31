@@ -1,0 +1,622 @@
+{
+ "format": 1,
+ "test": "0026",
+ "tanggal": "2026-12-31",
+ "catatan": "Baseline sumber acuan saat test plan terakhir disusun/direvisi — dibuat scripts/test-report/plan-sumber.js; jangan diedit manual.",
+ "tiket_utama": "00136F",
+ "tiket": {
+  "00136F": {
+   "asal": "salinan",
+   "disalin": "2026-12-31",
+   "sumber": "web",
+   "hash": "f185f440acbc",
+   "sections": {
+    "User Story": [
+     "Sebagai pengelola kursus, saya ingin form pembuatan kursus memiliki judul yang sesuai, field Moda, dan pilihan Kelompok Jenjang \"Semua\". Dengan begitu saya bisa mengelompokkan kursus berdasarkan moda pembelajaran dan membuat kursus yang berlaku untuk semua kelompok jenjang, misalnya Seleksi Administrasi."
+    ],
+    "Role User": [
+     "Pengelola kursus / admin yang mengelola data kursus."
+    ],
+    "Link Halaman": [
+     "Halaman Buat Kursus (form tambah kursus)",
+     "Halaman Utama Semua Kursus (tabel daftar kursus)"
+    ],
+    "Current Condition": [
+     "Judul halaman Buat Kursus tertulis \"Edit Kursus\", padahal halaman ini dipakai untuk menambah kursus baru.",
+     "Belum ada field Moda pada form kursus.",
+     "Tabel Semua Kursus di halaman utama belum memiliki kolom Moda.",
+     "Kelompok Jenjang wajib diisi dan tidak punya pilihan \"Semua\". Kursus yang berlaku untuk semua kelompok jenjang, seperti Seleksi Administrasi, tidak bisa dibuat dengan benar."
+    ],
+    "Evidence Expect Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/711a1162-711b-4189-8624-214ab30bd961.png)"
+    ],
+    "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/e54bea0e-0dd4-4f33-ba4d-aa7a91828665/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/3d61ab69-328f-4915-949b-2274a5c3a49a.png)": [],
+    "Goal / Expected Result": [
+     "Judul halaman Buat Kursus diubah dari \"Edit Kursus\" menjadi \"Tambah Kursus\".",
+     "Form kursus memiliki field dropdown **Moda** dengan pilihan **Luring**, **Daring**, dan **Semua**.",
+     "Tabel Semua Kursus di halaman utama memiliki kolom **Moda** yang menampilkan Luring, Daring, atau Semua. Kolom ini diletakkan di sebelah kiri kolom Kategori.",
+     "Dropdown Kelompok Jenjang memiliki pilihan **Semua**, sehingga kursus yang berlaku untuk semua kelompok jenjang bisa dibuat. Pilihan ini tidak mengharuskan user memilih satu jenjang tertentu.",
+     "Data tersimpan dan tampil dengan benar setelah kursus dibuat atau diubah."
+    ],
+    "To Do": [
+     "Ubah judul halaman dari \"Edit Kursus\" menjadi \"Tambah Kursus\".",
+     "Tambahkan kolom `moda` pada data kursus (migrasi database, enum atau string: Luring/Daring/Semua) dan tentukan nilai default untuk data lama.",
+     "Tambahkan dropdown Moda pada form dan validasinya di frontend dan backend.",
+     "Tambahkan kolom Moda di tabel Semua Kursus, di sebelah kiri kolom Kategori.",
+     "Tambahkan opsi \"Semua\" pada Kelompok Jenjang dan sesuaikan validasi wajib isi serta cara penyimpanannya.",
+     "Sesuaikan tempat lain yang memakai Kelompok Jenjang, seperti filter dan relasi, agar kursus dengan jenjang \"Semua\" ikut terbaca.",
+     "Lakukan pengujian pembuatan, perubahan, dan tampilan kursus untuk tiap pilihan Moda dan Kelompok Jenjang."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0015VS": {
+   "asal": "salinan",
+   "disalin": "2026-12-31",
+   "sumber": "web",
+   "hash": "8d80ae0f6bf3",
+   "sections": {
+    "User Story": [
+     "Sebagai admin, saya ingin dapat memilih satu atau lebih jenjang di bawah kelompok DASMEN (diambil dari Master Jenjang) menggunakan multiple checkbox saat menambah atau mengubah data Kursus, agar kursus dapat ditargetkan ke jenjang DASMEN tertentu secara lebih spesifik."
+    ],
+    "Role User": [
+     "Admin"
+    ],
+    "Link Halaman": [
+     "Halaman Tambah Kursus: https://siagapendis.kemenag.go.id/lms/moderation/all-courses/create/",
+     "Halaman Edit Kursus: https://siagapendis.kemenag.go.id/lms/moderation/all-courses/b88ba375-a357-4ac5-b4c9-72df41703a0d/edit/"
+    ],
+    "Current Condition": [
+     "Pada form Tambah dan Edit Kursus di role Admin, hanya tersedia dropdown **Kelompok Jenjang** (`PAUD`, `DASMEN`, `DIKSUS`, `SEMUA`).",
+     "Ketika Admin memilih **DASMEN**, di bawah dropdown hanya muncul teks keterangan (`Berlaku untuk jenjang aktif: SD, SMP, SMA, SMK.`) tanpa field pilihan jenjang spesifik.",
+     "Admin belum dapat memilih jenjang DASMEN tertentu (misalnya hanya SD dan SMP) saat membuat atau mengubah kursus."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/fee59935-745b-4002-8651-5ba5eca0bc31.png)"
+    ],
+    "Goal / Expected Result": [
+     "Di bawah field **Kelompok Jenjang** (di atas field **Sasaran**) pada form Tambah dan Edit Kursus role Admin, ketika Admin memilih **DASMEN**, muncul field pilihan **Jenjang** berisi daftar jenjang aktif di bawah kelompok **DASMEN** (mis. SD, SMP, SMA, SMK).",
+     "Pilihan jenjang menggunakan komponen **multiple checkbox** dengan model/gaya tampilan yang sama seperti field **Sasaran** (grid 2 kolom pill checkbox, dapat memilih lebih dari satu).",
+     "Daftar pilihan jenjang diambil secara dinamis dari Master Jenjang (`master_jenjang` dengan `group = DASMEN` dan `is_active = True`), tanpa hardcode.",
+     "Ketika **Kelompok Jenjang** yang dipilih bukan **DASMEN** (PAUD, DIKSUS, atau Semua), field multiple checkbox jenjang DASMEN disembunyikan dan pilihan jenjang dibersihkan saat data disimpan.",
+     "Pilihan jenjang DASMEN yang dicentang tersimpan dengan benar pada data kursus dan tampil kembali dalam keadaan tercentang saat halaman Edit Kursus dibuka ulang.",
+     "Perubahan data pada Master Jenjang (penambahan, perubahan nama, atau penonaktifan jenjang kelompok DASMEN) otomatis tercermin pada pilihan checkbox di form Kursus.",
+     "Fitur yang sudah ada pada form dan manajemen Kursus (termasuk field Sasaran, validasi form lain, dan penyimpanan kursus) tetap berjalan normal tanpa regresi."
+    ],
+    "To Do": [
+     "Tambahkan relasi `ManyToManyField` dari model `Course` (`apps/courses/models/course.py`, tabel `courses`) ke `core.Jenjang` (tabel `master_jenjang`) beserta migration database.",
+     "Sesuaikan form kursus admin (`apps/courses/forms/course.py`) untuk mengambil queryset jenjang aktif kelompok `DASMEN` (`Jenjang.objects.filter(group=KelompokJenjang.DASMEN, is_active=True)`), menangani validasi, serta membersihkan relasi jenjang apabila `kelompok_jenjang` bukan `DASMEN`.",
+     "Tambahkan blok multiple checkbox jenjang di bawah field **Kelompok Jenjang** pada `apps/courses/templates/courses/moderation/course_form.html` dengan model UI yang sama seperti `apps/courses/templates/courses/partials/sasaran_fields.html` (pill checkbox, grid 2 kolom), yang tampil kondisional saat `kelompok === 'DASMEN'`.",
+     "Pastikan data jenjang terpilih tersimpan saat create/edit dan ter-render kembali (pre-checked) saat halaman Edit Kursus dibuka.",
+     "Sesuaikan tampilan daftar/detail atau filter Kursus jika menampilkan informasi jenjang agar konsisten dengan jenjang DASMEN terpilih.",
+     "Tambahkan/perbarui pengujian untuk create, edit, perpindahan Kelompok Jenjang (dari/ke DASMEN), dan sinkronisasi Master Jenjang, serta pastikan tidak ada regresi."
+    ],
+    "Tabel & Kolom Terkait": [
+     "`courses` (`apps/courses/models/course.py`): `kelompok_jenjang` (existing), relasi M2M baru ke `master_jenjang`",
+     "`master_jenjang` (`apps/core/models/jenjang.py`): `code`, `name`, `group`, `is_active`"
+    ]
+   }
+  },
+  "00158T": {
+   "asal": "salinan",
+   "disalin": "2026-12-31",
+   "sumber": "web",
+   "hash": "c4f9f96af51e",
+   "sections": {
+    "User Story": [
+     "Sebagai Admin atau Fasilitator, saya ingin mengisi inputan **Calon Instruktur** (Instruktur Provinsi, Instruktur Nasional, atau Instruktur Kabupaten) saat menambah dan mengedit kursus, serta pada aksi di halaman Atur Sasaran & Cakupan Wilayah. Dengan begitu, jenjang calon instruktur untuk setiap kursus tercatat dengan jelas."
+    ],
+    "Role User": [
+     "Admin",
+     "Fasilitator"
+    ],
+    "Link Halaman": [
+     "Form Tambah Kursus (Admin & Fasilitator)",
+     "Form Edit Kursus (Admin & Fasilitator)",
+     "Halaman Atur Sasaran & Cakupan Wilayah (aksi pada halaman)"
+    ],
+    "Current Condition": [
+     "Form tambah dan edit kursus belum memiliki inputan **Calon Instruktur**. Aksi pada halaman Atur Sasaran & Cakupan Wilayah juga belum memilikinya. Jenjang calon instruktur belum bisa dicatat pada kursus."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/cef2a1cf-434b-4ea9-b8f0-6d9203b0aff9.png)"
+    ],
+    "Goal / Expected Result": [
+     "Form tambah dan edit kursus untuk role Admin dan Fasilitator memiliki inputan **Calon Instruktur** dengan tiga pilihan: Instruktur Provinsi, Instruktur Nasional, dan Instruktur Kabupaten.",
+     "Inputan bersifat **opsional**. Pengguna boleh memilih atau tidak, dan form tetap bisa disimpan tanpa memilih.",
+     "Pada halaman edit, nilai Calon Instruktur yang sudah tersimpan tampil terisi. Nilai itu dapat diubah atau dikosongkan.",
+     "Nilai yang dipilih tersimpan dengan benar di database dan tampil kembali saat kursus dibuka.",
+     "Inputan Calon Instruktur juga tersedia pada aksi di halaman Atur Sasaran & Cakupan Wilayah. Nilainya tersimpan dan tampil kembali dengan benar.",
+     "Role selain Admin dan Fasilitator tidak terpengaruh. Inputan tidak tampil dan perilaku yang ada tidak berubah."
+    ],
+    "To Do": [
+     "Tambahkan field Calon Instruktur (nullable) pada penyimpanan data kursus, termasuk migrasi database bila diperlukan.",
+     "Tambahkan inputan Calon Instruktur (opsional, tiga pilihan, dan bisa dikosongkan) pada form tambah kursus untuk Admin dan Fasilitator.",
+     "Tambahkan inputan yang sama pada form edit kursus dan isi otomatis dengan nilai yang tersimpan.",
+     "Tambahkan validasi di backend: nilai harus salah satu dari tiga pilihan atau kosong.",
+     "Pastikan nilai tersimpan dan tampil kembali saat kursus dibuka.",
+     "Tambahkan inputan Calon Instruktur pada aksi di halaman Atur Sasaran & Cakupan Wilayah, lengkap dengan penyimpanan dan penampilan ulang nilainya.",
+     "Batasi tampilan inputan hanya untuk role Admin dan Fasilitator, dan pastikan role lain tidak terpengaruh.",
+     "Uji skenario berikut: simpan tanpa memilih, memilih tiap opsi, mengubah nilai, mengosongkan nilai, dan akses oleh role lain."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0015SJ": {
+   "asal": "salinan",
+   "disalin": "2026-12-31",
+   "sumber": "web",
+   "hash": "f56125e56138",
+   "sections": {
+    "User Story": [
+     "Sebagai **admin** dan **fasilitator**, saya ingin menambahkan Dokumen Panduan (PDF atau video YouTube) beserta Informasi Dokumen Panduan pada kursus, agar peserta dapat langsung melihat panduan kursus saat membuka halaman kursus."
+    ],
+    "Role User": [
+     "Admin",
+     "Fasilitator",
+     "Peserta (melihat dokumen panduan di halaman kursus)"
+    ],
+    "Link Halaman": [
+     "Halaman tambah kursus (role admin)",
+     "Halaman edit kursus (role admin)",
+     "Halaman tambah kursus (role fasilitator)",
+     "Halaman edit kursus (role fasilitator)",
+     "Halaman peserta: `/courses/{slug-kursus}`, contoh `/courses/lms-ppkb-pai-paud/`"
+    ],
+    "Current Condition": [
+     "Form tambah dan edit kursus pada role admin maupun fasilitator belum memiliki input Dokumen Panduan maupun Informasi Dokumen Panduan. Halaman kursus peserta juga belum menampilkan pop up dokumen panduan."
+    ],
+    "Evidence Current Condition": [
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/2f6004e7-7c23-41b8-9e33-52e4009884d3.png)",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/4bd21d8f-2700-4b54-a7b9-54ad5d6b6738.png)",
+     "![](https://sentric.impstudio.id/project/b032f257-7bcb-4aca-bb34-31b392800c80/milestone/9bae0f62-8a3a-4c2a-968e-57b997dad3d7/tiket/media/tiket/b032f257-7bcb-4aca-bb34-31b392800c80/images/93e4dead-1c48-468e-91c8-aa548ffb6057.png)"
+    ],
+    "Goal / Expected Result": [
+     "Form tambah dan edit kursus (admin & fasilitator) memiliki field **Dokumen Panduan** yang bersifat **opsional**, dengan pilihan tipe:",
+     "**PDF**: upload file, ukuran maksimal **5MB**, hanya format .pdf.",
+     "**Video**: menampilkan input **YouTube URL** (divalidasi sebagai URL YouTube yang valid).",
+     "Admin/fasilitator dapat menginput PDF dan juga video (fitur tambah, dapat menambahkan lebih dari satu dokumen panduan).",
+     "Terdapat field **Informasi Dokumen Panduan** berupa textfield yang bersifat **opsional**.",
+     "Pada halaman edit, dokumen dan informasi yang sudah tersimpan tampil dan dapat diganti atau dihapus.",
+     "Validasi error muncul jika file bukan PDF, ukuran melebihi 5MB, atau URL bukan YouTube.",
+     "Jika Dokumen Panduan dan/atau Informasi Dokumen Panduan diisi, maka saat peserta membuka halaman kursus (contoh `/courses/lms-ppkb-pai-paud/`) langsung muncul **pop up** yang menampilkan informasi dan dokumen panduan:",
+     "PDF dapat dilihat dan **diunduh**.",
+     "Video dapat dibuka dengan klik **URL video** YouTube.",
+     "Jika keduanya tidak diisi, pop up tidak ditampilkan."
+    ],
+    "To Do": [
+     "Tambah penyimpanan data dokumen panduan (tipe, file PDF/URL YouTube) dan informasi dokumen panduan pada kursus (migrasi database & model).",
+     "Tambah komponen input Dokumen Panduan (pilihan PDF/Video, tombol tambah) pada form tambah kursus role admin dan fasilitator.",
+     "Tambah komponen yang sama pada form edit kursus role admin dan fasilitator, termasuk menampilkan data tersimpan.",
+     "Tambah field textfield Informasi Dokumen Panduan (opsional).",
+     "Implementasi validasi frontend & backend: PDF maksimal 5MB, hanya .pdf, YouTube URL valid, semua opsional.",
+     "Implementasi upload, penyimpanan, dan penghapusan file PDF di backend.",
+     "Tampilkan pop up dokumen panduan di halaman peserta `/courses/{slug}` saat halaman dibuka jika data tersedia (PDF dengan tombol download, video dengan link YouTube).",
+     "Pengujian: tambah/edit di kedua role, batas ukuran file, validasi URL, kondisi kosong, dan tampilan pop up peserta."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0015U5": {
+   "asal": "salinan",
+   "disalin": "2026-12-31",
+   "sumber": "web",
+   "hash": "f947358e3df2",
+   "sections": {
+    "Role User": [
+     "Admin, Fasilitator, Peserta"
+    ],
+    "Current Condition": [
+     "Tombol **Unduh** PDF pada popup Dokumen Panduan (`apps/courses/templates/courses/partials/guide_modal.html`) memakai `<a href=\"{{ guide.file.url }}\" download>`. Karena storage production memakai `S3Boto3Storage` (cross-origin), browser mengabaikan atribut `download` sehingga klik Unduh hanya membuka URL S3 tanpa mengunduh file dan tanpa pengecekan akses visibilitas kursus.",
+     "Validasi frontend (`static/js/file-size-guard.js`) hanya mengecek ukuran file (`data-max-size`), belum mengecek ekstensi `.pdf` maupun format URL YouTube. Selain itu, `submit.disabled = tooLarge` hanya mengecek input terakhir yang diubah sehingga pada kondisi multi-baris, tombol submit dapat menjadi tidak sinkron (aktif kembali saat baris lain valid, atau tetap terkunci saat baris bermasalah dihapus/diganti ke Video).",
+     "Pada `apps/courses/templates/courses/partials/guide_row.html`, input `<input type=\"url\">` dan `<input type=\"file\">` hanya disembunyikan lewat `x-show` tanpa `:disabled`. Jika user mengetik teks non-URL lalu mengganti tipe baris ke PDF atau menekan Hapus, validasi HTML5 native pada input tersembunyi memblokir submit form secara diam-diam.",
+     "Pada `apps/courses/services/authoring.py` (`delete_draft_course`), penghapusan kursus draft tidak menjadwalkan `schedule_media_cleanup` untuk file PDF pada `CourseGuide` sehingga file PDF tertinggal (orphan) di storage."
+    ],
+    "Expected Result": [
+     "Tersedia endpoint same-origin `/courses/<slug>/panduan/<uuid:guide_id>/` yang memeriksa `visible_courses_for(request.user)` dan mengembalikan `FileResponse` dengan `Content-Disposition: attachment` saat `?download=1` (`inline` untuk Lihat) serta header `X-Content-Type-Options: nosniff`, sehingga tombol Unduh bekerja konsisten di lokal maupun S3.",
+     "Validasi frontend memeriksa ekstensi `.pdf`, batas 5 MB, dan URL YouTube yang valid untuk setiap baris aktif, serta menghitung status tombol submit dari keseluruhan baris aktif di form.",
+     "Input file dan URL pada baris yang sedang tidak aktif (ganti tipe atau dihapus) otomatis `disabled` sehingga tidak memblokir submit form.",
+     "Menghapus kursus draft menjadwalkan `schedule_media_cleanup` untuk semua file PDF `CourseGuide` milik kursus tersebut setelah transaksi commit."
+    ],
+    "Link Halaman": [
+     "`/moderation/courses/create/` dan `/moderation/courses/<course_id>/edit/`",
+     "`/fasilitator/courses/create/` dan `/fasilitator/courses/<course_id>/edit/`",
+     "`/courses/<slug>/`"
+    ],
+    "Step to Reproduce": [
+     "**Download PDF di S3:** Buka `/courses/<slug>/` yang memiliki dokumen panduan PDF lalu klik tombol **Unduh** pada popup (pada URL S3 cross-origin, browser tidak memicu download).",
+     "**Multi-row submit guard:** Pada form tambah/edit kursus, tambah 2 baris Dokumen Panduan; pilih file > 5 MB di baris 1 (submit terkunci), lalu pilih file PDF valid di baris 2 (submit kembali aktif) atau hapus baris 1 (submit tetap terkunci).",
+     "**Hidden URL validation:** Tambah baris Dokumen Panduan bertipe Video, ketik teks bukan URL (mis. `abc`), lalu ubah tipe ke PDF atau klik Hapus, kemudian submit form (form gagal submit tanpa pesan error terlihat).",
+     "**Orphan PDF draft:** Buat kursus draft dengan dokumen panduan PDF, lalu hapus kursus draft tersebut; file PDF tetap ada di storage."
+    ],
+    "Evidence": [
+     "Hasil pengecekan implementasi commit `0ddb7a9a` pada branch `develop` (`guide_modal.html`, `guide_row.html`, `file-size-guard.js`, `authoring.py`, `config/settings/base.py:300`)."
+    ],
+    "Environment": [
+     "Staging"
+    ]
+   }
+  },
+  "0015WU": {
+   "asal": "salinan",
+   "disalin": "2026-12-31",
+   "sumber": "web",
+   "hash": "8819094982c9",
+   "sections": {
+    "Role user": [
+     "Admin dan Fasilitator"
+    ],
+    "User Stories": [
+     "Sebagai Admin, saya ingin menduplikasi kursus mana pun beserta seluruh konten dan pengaturannya (tanpa peserta) agar dapat menyiapkan angkatan/kelas baru dengan cepat tanpa menyusun ulang kurikulum dari awal.",
+     "Sebagai Fasilitator, saya ingin menduplikasi kursus milik saya sendiri beserta seluruh konten dan pengaturannya (tanpa peserta) agar dapat menggunakan kembali struktur materi dan evaluasi untuk kelas berikutnya."
+    ],
+    "Goal / Expected result": [
+     "Tersedia tombol aksi **Duplikasi** di tabel daftar kursus Admin (`/moderation/all-courses/`) dan Fasilitator (`/fasilitator/courses/`).",
+     "Seluruh pengaturan kursus (metadata, M2M sasaran/wilayah/jenjang/instruktur, dokumen panduan) dan kurikulum 4 level (grup kompetensi, bagian, materi, pelajaran, sub-pelajaran, jadwal sesi, instruktur/fasilitator, penugasan, umpan balik, benar/salah, kuis + varian paket aktif + soal/pilihan, serta wawancara + sesi + ruang) tersalin utuh dalam satu transaksi atomik.",
+     "Seluruh data peserta, progres belajar, submission tugas, attempt kuis, jawaban umpan balik/benar-salah, slot/hasil wawancara, sertifikat, ulasan, diskusi, catatan, pesanan, log SIAGA, pelajaran tidak aktif, dan varian paket yang dilepas tidak ikut tersalin.",
+     "Kursus hasil duplikasi berstatus `Draft` dan `Nonaktif`, dimiliki oleh pelaku duplikasi, tidak beku, dan `continues_from` dikosongkan."
+    ],
+    "URL": [
+     "`/moderation/all-courses/` (list Admin — tombol aksi Duplikasi)",
+     "`/moderation/all-courses/<uuid:course_id>/copy/` (POST — duplikasi kursus oleh Admin, `moderation:all_courses_copy`)",
+     "`/fasilitator/courses/` (list Fasilitator — tombol aksi Duplikasi)",
+     "`/fasilitator/courses/<uuid:course_id>/copy/` (POST — duplikasi kursus oleh Fasilitator, `fasilitator:course_copy`)"
+    ],
+    "Flow": [
+     "Duplikasi Kursus oleh Admin (`/moderation/all-courses/`)",
+     "Di kolom Aksi setiap baris kursus, tampil tombol **Duplikasi** setelah tombol **Konten**.",
+     "Klik tombol **Duplikasi** → muncul dialog konfirmasi: *Duplikasi kursus '<judul>' beserta seluruh konten dan pengaturannya (tanpa peserta)?*",
+     "Konfirmasi → kirim `POST /moderation/all-courses/<uuid:course_id>/copy/`.",
+     "Sistem menyalin penuh kursus sebagai `Draft` nonaktif milik Admin dengan akhiran judul  `(Duplikasi)`.",
+     "Redirect ke `/moderation/all-courses/` dengan flash message sukses: *Kursus '<judul baru>' berhasil diduplikasi sebagai Draft.*",
+     "Duplikasi Kursus oleh Fasilitator (`/fasilitator/courses/`)",
+     "Di kolom Aksi setiap baris kursus milik Fasilitator, tampil tombol **Duplikasi** setelah tombol **Konten**.",
+     "Klik tombol **Duplikasi** → muncul dialog konfirmasi yang sama.",
+     "Konfirmasi → kirim `POST /fasilitator/courses/<uuid:course_id>/copy/`.",
+     "Sistem menyalin penuh kursus sebagai `Draft` nonaktif milik Fasilitator tersebut dengan akhiran judul  `(Duplikasi)`.",
+     "Redirect ke `/fasilitator/courses/` dengan flash message sukses."
+    ],
+    "Constraint": [
+     "Hanya menerima metode `POST` (akses `GET` mengembalikan `405 Method Not Allowed`).",
+     "Endpoint Admin (`moderation:all_courses_copy`) hanya dapat diakses role Admin (`@admin_only`), dapat menduplikasi kursus milik siapa pun.",
+     "Endpoint Fasilitator (`fasilitator:course_copy`) hanya dapat diakses role Fasilitator/Admin (`@fasilitator_required`), dibatasi hanya untuk kursus milik sendiri (`get_owned_course`; kursus milik orang lain mengembalikan `404`).",
+     "Role lain (mis. Peserta) mendapat `403 Forbidden`.",
+     "Kursus berstatus beku (`is_frozen=True`) tetap boleh diduplikasi (operasi baca pada sumber), dan hasil duplikasinya tidak beku (`is_frozen=False`).",
+     "Panjang judul hasil duplikasi tetap maksimal 200 karakter (judul asli dipangkas aman sebelum akhiran  `(Duplikasi)`).",
+     "Relasi `continues_from` dikosongkan (`None`) agar hasil duplikasi tidak menempel pada rangkaian program kursus lama.",
+     "File PDF `CourseGuide` yang berbagi path antar-kursus dilindungi oleh `media_cleanup.media_in_use()` agar tidak terhapus dari storage saat salah satu kursus menghapus/mengganti panduannya.",
+     "Arsitektur layer L2 (`courses`) → L3 (`quizzes`) / L4 (`interviews`) dijaga lewat hook `courses.COURSE_LESSONS_COPIED` tanpa import lintas layer terbalik."
+    ],
+    "To Do": [
+     "Tambah konstanta hook `COURSE_LESSONS_COPIED` di `apps/courses/hooks.py`.",
+     "Perbarui `apps/courses/services/media_cleanup.py::media_in_use` agar juga memeriksa referensi `CourseGuide.file`.",
+     "Buat service `apps/courses/services/course_copy.py::copy_course` untuk deep-copy atomik pengaturan kursus, M2M, panduan, dan kurikulum 4 level + lampiran course.",
+     "Buat handler hook `apps/quizzes/services/course_copy_hooks.py::copy_course_quizzes` (salin `Quiz`, `QuizPaketVariant` aktif, `Question` live, `Choice`) dan daftarkan di `apps/quizzes/apps.py`.",
+     "Buat handler hook `apps/interviews/services/course_copy_hooks.py::copy_course_interviews` (salin `Interview`, `InterviewSession`, `InterviewRoom`) dan daftarkan di `apps/interviews/apps.py`.",
+     "Tambah view POST `admin_course_copy` (`apps/courses/views/admin_course.py`) dan `course_copy` (`apps/courses/views/course_manage.py`).",
+     "Daftarkan URL `moderation:all_courses_copy` dan `fasilitator:course_copy`, serta perbarui `docs/refactor/url-snapshot.txt`.",
+     "Tambah tombol aksi **Duplikasi** + dialog konfirmasi di `apps/courses/templates/courses/moderation/partials/course_row.html` dan `apps/courses/templates/courses/fasilitator/partials/course_row.html`.",
+     "Tambah unit & integration test di `apps/dashboard/tests/test_course_copy.py` serta perbarui dokumentasi `docs/claude/modules/courses.md`, `CLAUDE.md`, dan devlog."
+    ],
+    "Acceptance Criteria": [
+     "Tombol **Duplikasi** tampil di kolom Aksi halaman Semua Kursus (Admin) dan Kursus Saya (Fasilitator) sesuai gaya visual tombol existing.",
+     "Klik tombol **Duplikasi** menampilkan dialog konfirmasi sebelum mengirim request POST.",
+     "Duplikasi menyalin penuh seluruh field pengaturan kursus, relasi M2M (`instrukturs`, `sasaran`, `provinsi`, `kota`, `jenjang`), dan `CourseGuide`.",
+     "Duplikasi menyalin penuh kurikulum 4 level (`CourseKompetensi`, `Section`, `Materi` + sesi & pengajar, `Lesson` aktif + sub-pelajaran + sesi & pengajar), `Assignment`, `FeedbackStatement`, serta `TrueFalseStatement` & `TrueFalseCategory`.",
+     "Duplikasi menyalin `Quiz` (seluruh setting), `QuizPaketVariant` aktif, `Question` live, dan `Choice` tanpa menyalin `QuizAttempt` maupun varian yang sudah dilepas.",
+     "Duplikasi menyalin `Interview`, `InterviewSession`, dan `InterviewRoom` tanpa menyalin `InterviewSlot` maupun `InterviewResult`.",
+     "Data peserta (`Enrollment`, `LessonProgress`, `AssignmentSubmission`, `QuizAttempt`, `FeedbackAnswer`, `TrueFalseSubmission`, `Certificate`, `Review`, dll.) tidak ikut tersalin (`enrollment_count = 0`).",
+     "Kursus hasil duplikasi berstatus `Draft`, `is_active = False`, `is_frozen = False`, `continues_from = None`, dimiliki oleh pelaku duplikasi, dan berakhiran judul  `(Duplikasi)` (aman untuk judul 200 karakter).",
+     "Menghapus/mengganti PDF panduan di kursus asal tidak menghapus file yang masih dipakai kursus hasil duplikasi (`media_in_use`).",
+     "Admin dapat menduplikasi kursus mana pun; Fasilitator hanya dapat menduplikasi kursus miliknya (kursus orang lain `404`); role lain ditolak `403`; request `GET` ditolak `405`.",
+     "Seluruh test terarah, render check, `ruff`, `check_layers --strict`, `check_standards`, dan `url-snapshot.txt` lolos tanpa error."
+    ]
+   }
+  },
+  "0014EI": {
+   "asal": "salinan",
+   "disalin": "2026-12-31",
+   "sumber": "web",
+   "hash": "1ce6d78e425d",
+   "sections": {
+    "Role User": [
+     "Admin",
+     "Fasilitator"
+    ],
+    "User Stories": [
+     "Sebagai admin atau fasilitator, saya ingin mengisi field \"Kelanjutan Program Dari\" saat menambah atau mengedit kursus, supaya saya bisa menunjukkan bahwa kursus tersebut merupakan kelanjutan dari program kursus lain.",
+     "Sebagai admin atau fasilitator, saya ingin melihat riwayat informasi di samping inputan tersebut, yang dapat diklik kemudian masuk ke halaman modal/popup, supaya saya bisa memahami alur dan urutan program kelanjutan beserta program lain yang berkaitan."
+    ],
+    "Goal / Expected Result": [
+     "Form tambah dan edit kursus memiliki field \"Kelanjutan Program Dari\" untuk memilih kursus induk (program sebelumnya).",
+     "Di samping field tersedia tombol/ikon riwayat yang membuka modal berisi alur dan urutan program kelanjutan beserta program lain yang berkaitan."
+    ],
+    "URL": [
+     "Halaman tambah kursus (URL menyesuaikan route yang sudah ada)",
+     "Halaman edit kursus (URL menyesuaikan route yang sudah ada)"
+    ],
+    "Fields": [
+     "**Kelanjutan Program Dari** — select/dropdown dengan pencarian, berisi daftar kursus lain. Opsional (boleh kosong).",
+     "**Riwayat** — tombol/ikon informasi di samping field. Klik untuk membuka modal.",
+     "**Modal Riwayat Program** — menampilkan urutan program dari yang paling awal sampai yang terbaru, dengan kursus saat ini ditandai, serta program lain yang berkaitan."
+    ],
+    "Flow": [
+     "Admin/fasilitator membuka form tambah atau edit kursus.",
+     "User memilih kursus pada field \"Kelanjutan Program Dari\" (opsional).",
+     "User menyimpan form. Data kelanjutan program tersimpan bersama kursus.",
+     "User mengklik tombol riwayat di samping field.",
+     "Modal terbuka dan menampilkan alur serta urutan program kelanjutan beserta program lain yang berkaitan.",
+     "User menutup modal dan kembali ke form tanpa kehilangan data yang sudah diisi."
+    ],
+    "Constraint": [
+     "Hanya admin dan fasilitator yang dapat mengisi field dan melihat riwayat.",
+     "Kursus tidak boleh memilih dirinya sendiri sebagai kelanjutan.",
+     "Cegah relasi melingkar (misalnya A lanjutan B, B lanjutan A, atau rantai yang kembali ke awal).",
+     "Pada mode tambah kursus, riwayat hanya menampilkan rantai dari kursus yang dipilih, karena kursus baru belum tersimpan.",
+     "Jika field kosong, modal menampilkan keterangan bahwa belum ada riwayat program."
+    ],
+    "To Do": [
+     "Tambah penyimpanan relasi kelanjutan program pada data kursus (kolom referensi ke kursus induk) beserta migrasi.",
+     "Tambah validasi backend: tidak boleh diri sendiri dan tidak boleh melingkar.",
+     "Tambah field \"Kelanjutan Program Dari\" pada form tambah dan edit kursus.",
+     "Buat endpoint untuk mengambil riwayat/rantai program kelanjutan beserta program terkait.",
+     "Buat tombol riwayat di samping field dan komponen modal riwayat.",
+     "Tangani kondisi kosong dan loading pada modal.",
+     "Uji pada skenario tambah, edit, rantai panjang, dan relasi melingkar."
+    ],
+    "Acceptance Criteria": [
+     "Field \"Kelanjutan Program Dari\" tampil di form tambah dan edit kursus untuk admin dan fasilitator.",
+     "Nilai field tersimpan dan terisi kembali saat kursus diedit.",
+     "Field dapat dikosongkan dan kursus tetap berhasil disimpan.",
+     "Kursus tidak dapat memilih dirinya sendiri, dan relasi melingkar ditolak dengan pesan error yang jelas.",
+     "Tombol riwayat tampil di samping field dan dapat diklik.",
+     "Modal menampilkan alur dan urutan program secara benar, dengan kursus saat ini ditandai, serta program lain yang berkaitan.",
+     "Modal dapat ditutup tanpa memengaruhi data form.",
+     "Jika belum ada riwayat, modal menampilkan pesan kosong."
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0014FE": {
+   "asal": "salinan",
+   "disalin": "2026-12-31",
+   "sumber": "web",
+   "hash": "a364a4ab79c2",
+   "sections": {
+    "User Story": [
+     "Sebagai peserta, saya ingin tombol \"Mulai Belajar\" hanya muncul saat program kursus sudah dimulai dan mendapat pemberitahuan jadwal program, agar saya tahu kapan program bisa diakses dan kapan akan ditutup",
+     "Sebagai admin, saya ingin status kursus otomatis nonaktif setelah tanggal berakhir agar tidak perlu diubah manual"
+    ],
+    "Role User": [
+     "Peserta (student)",
+     "Admin"
+    ],
+    "Link Halaman": [
+     "/courses/<slug>/ (detail kursus — tombol \"Mulai Belajar\" + alert jadwal)",
+     "/learn/<slug>/ (player — alert \"segera ditutup\")",
+     "/enrollment/enroll/<course_id>/ (daftar kursus gratis)",
+     "/moderation/all-courses/ (status Aktif kursus)",
+     "/moderation/log-siaga/ (log pengiriman SIAGA dari nonaktif otomatis)"
+    ],
+    "Current Condition": [
+     "Tombol \"Mulai Belajar\" tetap tampil dan materi kursus gratis bisa dibuka walaupun tanggal mulai belum tiba; kursus gratis sengaja dikecualikan dari gerbang tanggal mulai (bypasses_start_gate)",
+     "Kursus berbayar yang belum mulai menampilkan tombol \"Mulai Belajar\" yang membuka modal \"Kursus Belum Dimulai\"",
+     "Belum ada pemberitahuan tanggal mulai maupun reminder program akan ditutup",
+     "Status kursus tidak otomatis nonaktif setelah tanggal berakhir, harus diubah manual oleh admin"
+    ],
+    "Evidence Current Condition": [
+     "(screenshot halaman detail kursus gratis dengan tanggal mulai di masa depan)"
+    ],
+    "Goal / Expected Result": [
+     "Sebelum tanggal mulai: peserta terdaftar tidak melihat tombol \"Mulai Belajar\" (semua kursus, gratis maupun berbayar) dan melihat alert \"Program ini dapat diakses sesuai tanggal mulai yang sudah ditentukan pada program kursus: <tanggal mulai>.\"",
+     "Sebelum tanggal mulai: akses player, endpoint pelajaran, dan kuis lewat URL langsung ditolak dan dialihkan ke halaman detail (kursus gratis ke detail polos, kursus berbayar ke ?belum_mulai=1)",
+     "Pada tanggal mulai dan seterusnya: tombol \"Mulai Belajar\" tampil normal",
+     "H-3 sampai tanggal berakhir: alert \"Program ini akan segera ditutup pada <tanggal berakhir>.\" di halaman detail dan player",
+     "H+1 dari tanggal berakhir: kursus otomatis nonaktif (task harian 00:10 WIB) dan program dikirim sebagai unpublish ke SIAGA dengan trigger log \"Otomatis (tanggal selesai)\"",
+     "Alert hanya tampil untuk peserta yang terdaftar pada kursus terkait",
+     "Tombol daftar kursus gratis (label \"Mulai Belajar\") tetap tampil sebelum tanggal mulai; setelah daftar peserta kembali ke halaman detail",
+     "Kursus tanpa tanggal tidak berubah perilakunya"
+    ],
+    "To Do": [
+     "enrollment/services/enroll.py: jadikan is_waiting_for_start satu-satunya gerbang tanggal mulai; hapus bypasses_start_gate, must_wait_after_enroll, has_submitted_pre_registration yang tidak terpakai",
+     "Terapkan gerbang di enroll (sebelum mulai → redirect ke detail, HTMX: 204 + HX-Redirect), player + 4 endpoint hx_ player, dan quizzes.views.attempt.gated_quiz",
+     "Course.not_started_redirect_url: kursus gratis → detail polos, berbayar → ?belum_mulai=1",
+     "Buat service courses/services/course_schedule.py: ScheduleNotice + schedule_notice (not_started / closing, CLOSING_REMINDER_DAYS = 3, timezone.localdate Asia/Jakarta) dan deactivate_ended_courses (end_date < hari ini, transaction.atomic + select_for_update, queue_program_sync)",
+     "Tambah SiagaProgramSyncLog.Trigger.SCHEDULE (\"jadwal\", \"Otomatis (tanggal selesai)\") + migration 0037 (choices)",
+     "Tambah task deactivate_ended_courses_task di courses/tasks.py + jadwal beat harian 00:10 di config/settings/beat.py (CELERY_BEAT_SCHEDULE dipindah dari base.py)",
+     "Buat komponen templates/components/course_schedule_alert.html; tampilkan di courses/detail.html (peserta terdaftar) dan enrollment/lessons/player.html",
+     "purchase_panel.html: sembunyikan tombol \"Mulai Belajar\" untuk peserta terdaftar sebelum mulai (hapus tombol pembuka modal)",
+     "Test: jadwal per tanggal, nonaktif H+1 + log SIAGA, task + beat, tombol/alert detail dan player, gerbang kursus gratis (player, hx_, kuis, enroll); balik test lama yang mengharapkan kursus gratis lolos gerbang",
+     "Update CLAUDE.md, docs/claude/modules/{courses,enrollment}.md, devlog"
+    ],
+    "Acceptance Criteria": [
+     "[ ] Peserta terdaftar sebelum tanggal mulai tidak melihat tombol \"Mulai Belajar\" (kursus gratis dan berbayar)",
+     "[ ] Alert \"belum dimulai\" berisi tanggal mulai tampil di halaman detail untuk peserta terdaftar",
+     "[ ] Membuka player/pelajaran/kuis sebelum tanggal mulai lewat URL langsung dialihkan ke halaman detail",
+     "[ ] Pada tanggal mulai, tombol \"Mulai Belajar\" tampil dan alert \"belum dimulai\" hilang",
+     "[ ] Alert \"segera ditutup\" tampil H-3 sampai tanggal berakhir di detail dan player, tidak tampil di H-4 maupun H+1",
+     "[ ] Pengunjung yang belum terdaftar tidak melihat alert dan tetap bisa mendaftar kursus gratis sebelum tanggal mulai",
+     "[ ] Task harian menonaktifkan kursus dengan tanggal berakhir < hari ini; kursus yang berakhir hari ini tetap aktif",
+     "[ ] Kursus yang terlewat (beat sempat mati) tetap dinonaktifkan pada run berikutnya; run berulang tidak mengubah apa pun",
+     "[ ] Bila sync SIAGA aktif, nonaktif otomatis tercatat di log SIAGA sebagai unpublish dengan trigger \"Otomatis (tanggal selesai)\" tanpa pelaku",
+     "[ ] Kursus tanpa tanggal mulai/berakhir tidak terdampak",
+     "[ ] Pemilik kursus, staff, dan admin tetap bisa membuka materi sebelum tanggal mulai",
+     "[ ] Migration courses 0037 diterapkan dan Celery beat berjalan di server"
+    ],
+    "Informasi Tambahan": [
+     "**Judul:** [CR] Kursus - Jadwal Program - Gerbang Tanggal Mulai, Alert Jadwal, dan Nonaktif Otomatis",
+     "**Priority:** High",
+     "**Story Point:** 5 (Senior — ditentukan manual: tidak cocok penuh dengan pattern tabel SP; job harian memakai Celery beat yang sudah ada, jadi lebih ringan dari pattern \"Background Job\" SP 5 Senior, ditambah perubahan gerbang di beberapa view + alert)"
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  },
+  "0014FI": {
+   "asal": "salinan",
+   "disalin": "2026-12-31",
+   "sumber": "web",
+   "hash": "5f608df8d8ae",
+   "sections": {
+    "Role User": [
+     "Fasilitator"
+    ],
+    "User Stories": [
+     "Sebagai fasilitator, saya ingin mengisi field \"Kelanjutan Program Dari\" saat menambah atau mengedit kursus agar bisa menunjukkan kursus tersebut adalah lanjutan dari kursus saya yang lain",
+     "Sebagai fasilitator, saya ingin membuka riwayat program dari tombol di samping field agar memahami alur dan urutan program beserta program lain yang berkaitan"
+    ],
+    "Goal / Expected Result": [
+     "Form tambah dan edit kursus memiliki field \"Kelanjutan Program Dari\" (opsional) berupa dropdown dengan pencarian",
+     "Kursus membentuk pohon program: satu induk, banyak lanjutan",
+     "Tombol Riwayat membuka modal berisi urutan program dari kursus pertama, kursus ini ditandai, cabang lain tampil sebagai program terkait",
+     "Relasi melingkar dan memilih diri sendiri ditolak dengan pesan jelas"
+    ],
+    "URL": [
+     "/fasilitator/courses/create/ (tambah kursus)",
+     "/fasilitator/courses/<uuid:course_id>/edit/ (edit kursus)",
+     "/fasilitator/courses/hx/riwayat-program/ (isi modal riwayat, mode tambah)",
+     "/fasilitator/courses/<uuid:course_id>/hx/riwayat-program/ (isi modal riwayat, mode edit)"
+    ],
+    "Fields": [
+     "continues_from: ForeignKey ke Course (self), nullable, on_delete SET_NULL, related_name \"continuations\", label \"Kelanjutan Program Dari\"",
+     "Course.continues_from → Course (induk); Course.continuations = daftar lanjutan"
+    ],
+    "Flow": [
+     "Field \"Kelanjutan Program Dari\" tepat di bawah Judul Kursus",
+     "Dropdown berisi kursus milik fasilitator, dengan pencarian; badge Draft/Nonaktif",
+     "Kursus itu sendiri dan semua lanjutannya tidak ditampilkan",
+     "Pilihan \"Tidak ada (kursus awal)\" dan tombol kosongkan",
+     "Simpan → nilai tersimpan dan terisi kembali saat diedit",
+     "Klik tombol Riwayat → modal terbuka dengan status memuat",
+     "Menampilkan pohon sesuai pilihan dropdown saat ini (walau belum disimpan)",
+     "Urutan: rantai pertama sampai ujung, lalu cabang lain; saudara urut waktu dibuat",
+     "Tiap baris: nomor urut, indentasi per tingkat, judul, status, tanggal mulai, label relasi (Kursus ini / Program sebelumnya / Lanjutan / Program terkait)",
+     "Mode tambah: kursus baru tampil sebagai \"Kursus baru (belum disimpan)\" di bawah induk yang dipilih",
+     "Tanpa induk dan tanpa lanjutan → \"Belum ada riwayat program.\"",
+     "Tutup lewat ×, tombol Tutup, Escape, atau klik di luar → isian form tidak berubah"
+    ],
+    "Constraint": [
+     "Hanya fasilitator (dan admin) yang bisa mengakses; role lain 403, anonim diarahkan ke login",
+     "Induk baru wajib kursus milik pemilik kursus",
+     "Kursus tidak boleh memilih dirinya sendiri; relasi melingkar ditolak",
+     "Validasi diulang di dalam transaksi simpan dengan select_for_update (edit bersamaan tidak membentuk siklus)",
+     "Kelas beku: field terkunci (baca saja), tombol Riwayat tetap aktif",
+     "Kursus induk dihapus → lanjutannya menjadi kursus awal",
+     "Kursus milik fasilitator lain → 404 pada endpoint riwayat"
+    ],
+    "To Do": [
+     "Tambah field continues_from di model Course + migration",
+     "Buat service program_lineage: opsi induk, validasi (diri sendiri, siklus, pemilik), lock + validasi ulang, penyusun pohon riwayat",
+     "Tambah ProgramLineageError di services/exceptions.py dan continues_from di FROZEN_FIELDS",
+     "Panggil validasi berlock di service simpan kursus (tambah + edit)",
+     "Update CourseForm: field, kwarg owner, opsi tersaring, clean_continues_from",
+     "Update view tambah/edit fasilitator (owner, tangani ProgramLineageError)",
+     "Buat view hx_program_lineage + 2 route fasilitator, perbarui snapshot URL",
+     "Buat partial field + picker (static/js/course-parent-picker.js), partial modal, partial isi riwayat",
+     "Include field dan modal di form kursus fasilitator",
+     "Tulis unit test service, form, dan endpoint"
+    ],
+    "Acceptance Criteria": [
+     "[ ] Field \"Kelanjutan Program Dari\" tampil di form tambah dan edit kursus fasilitator",
+     "[ ] Nilai field tersimpan dan terisi kembali saat kursus diedit",
+     "[ ] Field dapat dikosongkan dan kursus tetap berhasil disimpan",
+     "[ ] Dropdown hanya berisi kursus milik fasilitator, tanpa kursus itu sendiri dan lanjutannya",
+     "[ ] Memilih diri sendiri ditolak dengan pesan \"Kursus tidak dapat menjadi kelanjutan dari dirinya sendiri.\"",
+     "[ ] Relasi melingkar ditolak dengan pesan \"Relasi melingkar: ...\"",
+     "[ ] Tombol Riwayat tampil di samping field dan dapat diklik (termasuk saat kelas beku)",
+     "[ ] Modal menampilkan urutan A → B → C → D → E lalu cabang C2, dengan kursus ini ditandai",
+     "[ ] Mode tambah menampilkan \"Kursus baru (belum disimpan)\" di bawah induk yang dipilih",
+     "[ ] Modal menampilkan pesan kosong bila belum ada riwayat",
+     "[ ] Modal dapat ditutup tanpa memengaruhi data form",
+     "[ ] Peserta mendapat 403 dan kursus fasilitator lain 404 pada endpoint riwayat"
+    ],
+    "Tabel & Kolom Terkait": [
+     "**Course** — tabel kursus; field baru self-referencing untuk relasi induk-lanjutan:",
+     "`continues_from` (FK → Course.id)"
+    ]
+   }
+  },
+  "0014FJ": {
+   "asal": "salinan",
+   "disalin": "2026-12-31",
+   "sumber": "web",
+   "hash": "829a8ec5e3cd",
+   "sections": {
+    "Role User": [
+     "Admin"
+    ],
+    "User Stories": [
+     "Sebagai admin, saya ingin mengisi field \"Kelanjutan Program Dari\" saat menambah atau mengedit kursus mana pun agar urutan program kursus terdokumentasi",
+     "Sebagai admin, saya ingin melihat riwayat program kursus mana pun agar memahami alur program beserta program lain yang berkaitan"
+    ],
+    "Goal / Expected Result": [
+     "Form tambah dan edit kursus admin memiliki field \"Kelanjutan Program Dari\" dan tombol Riwayat yang sama dengan fasilitator",
+     "Opsi induk mengikuti pemilik kursus yang diedit, bukan akun admin",
+     "Relasi program tetap utuh saat kursus dihibahkan ke fasilitator lain"
+    ],
+    "URL": [
+     "/moderation/all-courses/create/ (tambah kursus)",
+     "/moderation/all-courses/<uuid:course_id>/edit/ (edit kursus)",
+     "/moderation/all-courses/hx/riwayat-program/ (isi modal riwayat, mode tambah)",
+     "/moderation/all-courses/<uuid:course_id>/hx/riwayat-program/ (isi modal riwayat, mode edit)"
+    ],
+    "Fields": [
+     "continues_from: ForeignKey ke Course (self), nullable — memakai field dari tiket Fasilitator"
+    ],
+    "Flow": [
+     "**Form Tambah Kursus (/moderation/all-courses/create/):**Opsi induk = kursus milik admin sendiri (kursus baru dimiliki admin)",
+     "Simpan → nilai tersimpan",
+     "**Form Edit Kursus (/moderation/all-courses/<id>/edit/):**Admin bisa mengedit kursus milik fasilitator mana pun",
+     "Opsi induk = kursus milik pemilik kursus tersebut (mis. edit kursus fasilitator Budi → opsi kursus Budi)",
+     "Tombol Riwayat → modal yang sama dengan fasilitator",
+     "**Kursus dihibahkan (Atur Kelas /moderation/courses/<id>/atur-kelas/):**Pemilik diganti → relasi kelanjutan tidak berubah, urutan program tetap",
+     "Saat diedit pemilik baru, induk lama tetap terpilih dan tidak hilang ketika disimpan",
+     "Riwayat tetap menampilkan pohon lengkap lintas pemilik"
+    ],
+    "Constraint": [
+     "Route moderation hanya untuk admin",
+     "Induk baru wajib kursus milik pemilik kursus yang diedit; induk yang sudah tersimpan tetap sah walau kini milik akun lain",
+     "Diri sendiri dan relasi melingkar ditolak (aturan sama dengan tiket Fasilitator)",
+     "Kelas beku: field terkunci, tombol Riwayat tetap aktif"
+    ],
+    "To Do": [
+     "Daftarkan 2 route moderation untuk hx_program_lineage + perbarui snapshot URL",
+     "Update view admin_course_create (owner = admin) dan admin_course_edit (tangani ProgramLineageError)",
+     "Include field dan modal di form kursus admin",
+     "Pastikan opsi & validasi memakai pemilik kursus yang diedit, dan induk tersimpan tetap sah setelah hibah",
+     "Tulis unit test admin (opsi pemilik, simpan, hibah lewat Atur Kelas)"
+    ],
+    "Acceptance Criteria": [
+     "[ ] Field \"Kelanjutan Program Dari\" tampil di form tambah dan edit kursus admin",
+     "[ ] Tambah kursus: opsi berisi kursus milik admin sendiri",
+     "[ ] Edit kursus fasilitator: opsi berisi kursus milik fasilitator tersebut, bukan milik admin",
+     "[ ] Nilai tersimpan, terisi kembali, dan dapat dikosongkan",
+     "[ ] Diri sendiri dan relasi melingkar ditolak dengan pesan jelas",
+     "[ ] Tombol Riwayat menampilkan modal urutan program untuk kursus mana pun",
+     "[ ] Setelah kursus dihibahkan lewat Atur Kelas, relasi dan urutan program tidak berubah",
+     "[ ] Menyimpan kursus hasil hibah tidak menghapus induk lama"
+    ],
+    "Tabel & Kolom Terkait": []
+   }
+  }
+ },
+ "tiket_tanpa_salinan": [
+  "00131V",
+  "00131Z",
+  "0013J1",
+  "0013UT",
+  "0013UN",
+  "0013XK",
+  "00158Q",
+  "00159U",
+  "001380",
+  "0013K7",
+  "0013K4",
+  "0013XO",
+  "0013XL",
+  "00143U",
+  "0015TP",
+  "0014JV"
+ ],
+ "keputusan_terakhir": "KEP-042",
+ "id": {}
+}

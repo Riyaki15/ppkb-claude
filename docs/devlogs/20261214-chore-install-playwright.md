@@ -44,6 +44,7 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 | 20 | `tests/e2e/0021-master-kompetensi-test.spec.ts` | Data Master Kompetensi (regresi 00131J, 00133A, 0013FO, 0013CU, 0014A8, 00136V, 0013WK, 001466, 00134L, 0013RT, 00132C) | daftar → Nama Kompetensi → tambah/ubah/hapus → Mapping Materi → import ke kursus → soal paket → kuis kursus | 22P / 22N / 8E | ✅ pass (52/52; Bug #6 sudah diperbaiki) |
 | 21 | `tests/e2e/0022-master-wilayah-test.spec.ts` | Data Master Wilayah dan pemakainya (0013SJ, 0013SL, 0013J0, 0014C4) | wilayah read-only → sinkronisasi SIAGA → cakupan wilayah kursus → wilayah satminkal | 17P / 14N / 7E | ❌ fail (34 pass, TC06-P fail karena kode test, 3 block) |
 | 22 | `tests/e2e/0023-master-kategori-test.spec.ts` | Data Master Kategori (0014XB, 0012TD, 0014XC) | CRUD kategori → Jenis → opsi form kursus → payload dan kirim ulang SIAGA → hak akses | 15P / 13N / 10E | ❌ 37/38 (TC34-E Bug #9) |
+| 23 | `tests/e2e/0026-regresi-kursus-admin-fasilitator-test.spec.ts` | Regresi Kursus Admin & Fasilitator: daftar, form, pengelolaan (26 tiket) | Daftar/form dua role → Aktif/SIAGA → panduan → rangkaian program → duplikasi → jadwal → hak akses | 27P / 15N / 11E | ❌ 43/53 (9 Fail, 1 Block; Bug #10, #11, #12) |
 
 ---
 
@@ -202,6 +203,28 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 - **Actual:** HTTP 500; data tidak tersimpan
 - **Expected:** pesan validasi panjang nama
 
+### Bug #10 — Unggah PDF Dokumen Panduan menghasilkan Server Error (500) (0026, TC12-P, tiket 0015SJ)
+
+- Severity: tinggi. Admin dan Fasilitator, saat tambah maupun edit kursus.
+- Tiket Sentric: 0016KM (dibuat 2026-12-31, assignee Bagus Yuli Kurniawan).
+- Reproduksi: form kursus → + Tambah Dokumen Panduan → pilih PDF valid (< 5MB) → Simpan.
+- Aktual: Server Error (500). Video YouTube dan teks informasi tersimpan normal. Terdampak: TC13-P, TC46-E, TC48-E, TC49-E.
+
+### Bug #11 — Duplikasi Kursus ikut menyalin pelajaran yang sudah dihapus (0026, TC23-P, tiket 0015WU)
+
+- Severity: tinggi.
+- Reproduksi: Admin → Semua Kursus → Duplikasi "Kursus DASMEN SD 22 Des 2026 3".
+- Aktual: salinan berisi 23 pelajaran, sumber 14; 9 pelajaran tambahan Instruktur yang sudah dihapus muncul lagi.
+- Diharapkan: pelajaran tidak aktif tidak ikut tersalin.
+- Urutan pelajaran di salinan juga berbeda dari sumber.
+- Tiket Sentric: 0016KN (dibuat 2026-12-31, assignee Bagus Yuli Kurniawan).
+
+### Bug #12 — PDF panduan lama tidak bisa dilihat maupun diunduh (404) (0026, TC14-P)
+
+- Severity: sedang. Kursus "Kursus buat panduan", tombol Lihat dan Unduh mengembalikan 404 untuk Admin dan peserta.
+- Penyebab belum diketahui; perlu dicek developer bersama Bug #10.
+- Tiket Sentric: 0016KO (dibuat 2026-12-31, assignee Muhammad Fauzan Saputra).
+
 ## Riwayat Run
 
 | Tanggal | Test | Hasil | Catatan |
@@ -259,6 +282,7 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 | 2026-12-29 | 0023-master-kategori-test | 37 pass / 1 fail (4,7 menit, `--workers=1`) | Bug #9. Run akhir: TC38-E sempat kena 503 nginx. Membuat kursus uji permanen QA23 KU-1 (tampil, terkirim ke SIAGA) dan QA23 KU-2 (draf) |
 | 2026-12-29 | 0022-master-wilayah-test (TC36-E) | pass; total jadi 34 pass / 1 fail / 3 block | Riwayat sudah 2 halaman |
 | 2026-12-30 | 0022-master-wilayah-test | 34 pass / 1 fail / 3 block (±5,4 menit, `--workers=1`) | Bug #7 (0016IT) terverifikasi diperbaiki. TC06-P fail karena kode test (riwayat mentok 10 baris per halaman) |
+| 2026-12-31 | 0026-regresi-kursus-admin-fasilitator-test | 43 pass / 9 fail / 1 block (15 menit, `--workers=1`; TC16-P diulang sekali) | Bug #10, #11, #12. TC05-P dan TC41-N: Expected plan diduga keliru. Meninggalkan kursus QA26 di staging (3 salinan DASMEN (Duplikasi) sudah dihapus); jenjang SMK sempat Tidak Aktif ±15 menit karena kesalahan kode test, sudah dipulihkan |
 
 ---
 
@@ -354,3 +378,8 @@ Kolom `TC Count` format: `{Positive}P / {Negative}N / {Edge}E` — jumlah test c
 - Kode: kolom Status di `rows()` kedua POM Pengawasan bergeser ke indeks 4 (Jenjang di indeks 2), `clickPage()` ditambah; flow `runTC28P`–`runTC37E`; spec ditambah grup "Kolom Jenjang (tiket 0016C1)".
 - Hasil run (`--workers=1`): 36 pass setelah TC35-E dihapus (KEP-032: peserta tanpa jenjang tidak mungkin ada). Tidak ada Fail.
 - Fasilitator hanya melihat kursus miliknya (data uji Kursus Baru Fasil 5).
+
+- [ ] 0026: perbaiki Bug #10, #11, #12 lalu uji ulang TC12, TC13, TC14, TC23, TC46, TC48, TC49
+- [ ] 0026: putuskan Expected TC05-P (status Draft) dan TC41-N (judul dengan <script>)
+- [ ] 0026: jalankan TC27-P setelah 00:10 WIB, lalu nonaktifkan "QA26 AUTOOFF 2026-12-31"
+- [ ] 0026: konfirmasi PO soal Jenjang DASMEN wajib dan Harga/KKM di halaman Detail
